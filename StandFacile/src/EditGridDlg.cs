@@ -366,7 +366,7 @@ namespace StandFacile
                 tmpArticolo[i].iQuantita_Scaricata = 0;
                 tmpArticolo[i].iQuantitaOrdine = 0;
                 tmpArticolo[i].iIndexListino = 0;
-                tmpArticolo[i].iGruppoStampa = 0;
+                tmpArticolo[i].iCategoriaArticoli = 0;
                 tmpArticolo[i].iQuantitaVenduta = 0;
                 tmpArticolo[i].iQtaEsportata = 0;
                 tmpArticolo[i].iDisponibilita = DISP_OK;

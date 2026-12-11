@@ -240,10 +240,10 @@ namespace StandFacile
 
 
 #if STAND_CUCINA
-            lblLogo.Enabled = false;
+            TP_lblLogo.Enabled = false;
             LogoBmpCombo.Enabled = false;
 #else
-            lblLogo.Enabled = true;
+            TP_lblLogo.Enabled = true;
             LogoBmpCombo.Enabled = true;
 #endif
 

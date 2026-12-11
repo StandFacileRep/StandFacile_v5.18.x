@@ -31,9 +31,9 @@ namespace StandFacile
     ///  Listino.txt File prezzi<br/>
     ///  Cx_Dati'mmdd'.txt File dati di riepilogo giornaliero<br/>
     ///  Cx_TTyyyy.txt scontrino completo<br/>
-    ///  Cx_CTyyyy_Gz.txt copia di riepilogo per gruppi: pietanze, bibite, etc<br/>
+    ///  Cx_CTyyyy_Gz.txt copia di riepilogo per categorie: pietanze, bibite, etc<br/>
     ///  legenda: x è il numero della cassa, mm il mese, dd il giorno,<br/>
-    ///          yyyy è un numero progressivo, z il gruppo di articoli<br/>
+    ///          yyyy è un numero progressivo, z la categoria di articoli<br/>
     /// </summary>
     public partial class DataManager
     {
@@ -50,7 +50,7 @@ namespace StandFacile
 
             *****  formati :  *****
 
-            Inizializza la struct TArticolo[] con i tipi di pietanza, prezzi, gruppi
+            Inizializza la struct TArticolo[] con i tipi di pietanza, prezzi, categorie
             di stampa. Questi dati vengono caricati dal file 'Listino.TXT',
 
              Formato del File:
@@ -61,12 +61,12 @@ namespace StandFacile
 
             # HD0..HD3 sono 2 stringhe di Header e 2 di Footer
 
-            # GS0..#GS5 testo specifico per i diversi gruppi di stampa a cui gli
+            # GS0..#GS5 testo specifico per le diverse categorie di stampa a cui gli
              Articoli possono appartenere che verrà stampato nelle copie, ad esempio :
 
             "##### COPIA BIBITE #####",  "##### COPIA CUCINA #####",
-            "##### COPIA GRUPPO1 #####", "##### COPIA GRUPPO2 #####",
-            "##### COPIA GRUPPO3 #####", "##### COPIA GRUPPO4 #####"
+            "##### CATEGORIA N.1 #####", "##### CATEGORIA N.2 #####",
+            "##### CATEGORIA N.3 #####", "##### CATEGORIA N.4 #####"
             "##### CONTATORI #####"
 
             # GS indica Gruppo SET
@@ -99,7 +99,7 @@ namespace StandFacile
              iPrezzoScontato viene sempre calcolato,
              iScontoPerc viene letto solo se presente e non calcolato
 
-             - 'iGruppoStampa' può valere da 0 a NUM_SEP_PRINT_GROUPS-1 in modo da
+             - 'iCategoriaArticoli' può valere da 0 a NUM_SEP_PRINT_GROUPS-1 in modo da
              distinguere diversi ragruppamenti di pietanze omogenee nella stampa
              delle copie
 
@@ -807,12 +807,12 @@ namespace StandFacile
                     }
 
                     /****************************************
-                     *	   ricerca del Gruppo di stampa
+                     * ricerca della Categoria di Articoli
                      ****************************************/
                     iDest = ToInt32(sInStr);
                     if ((iDest >= 0) && (iDest < NUM_COPIES_GRPS))
                     {
-                        SF_Data.Articolo[iRiga].iGruppoStampa = iDest;
+                        SF_Data.Articolo[iRiga].iCategoriaArticoli = iDest;
                         SF_Data.Articolo[iRiga].iPrezzoUnitario = iPrzTmp;
 
                         if ((iDest != (int)DEST_TYPE.DEST_TIPO9_NOWEB) && (iDest != (int)DEST_TYPE.DEST_BUONI))
@@ -823,7 +823,7 @@ namespace StandFacile
                     else if (iDest == NUM_COPIES_GRPS)
                     {
                         // compatibilità Listino 5.9.6
-                        SF_Data.Articolo[iRiga].iGruppoStampa = NUM_SEP_PRINT_GROUPS;
+                        SF_Data.Articolo[iRiga].iCategoriaArticoli = NUM_SEP_PRINT_GROUPS;
                         SF_Data.Articolo[iRiga].iPrezzoUnitario = iPrzTmp;
                     }
                     else

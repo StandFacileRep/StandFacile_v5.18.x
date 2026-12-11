@@ -107,9 +107,9 @@ namespace StandFacile
 
         private void BtnOK_Click(object sender, EventArgs e)
         {
-            #pragma warning disable IDE0059
+#pragma warning disable IDE0059
 
-            int i, iGrp, iDebug, iDispGroups;
+            int i, iCat, iDebug, iDispGroups;
 
             iDispGroups = 0;
 
@@ -129,9 +129,9 @@ namespace StandFacile
                     continue;
                 else
                 {
-                    iGrp = DB_Data.Articolo[i].iGruppoStampa;
+                    iCat = DB_Data.Articolo[i].iCategoriaArticoli;
 
-                    if (!_pCheckBoxCopia[iGrp].Checked)
+                    if (!_pCheckBoxCopia[iCat].Checked)
                         DB_Data.Articolo[i].iDisponibilita = DISP_OK;
                     else if (DB_Data.Articolo[i].iDisponibilita != DISP_OK) // debug
                         iDebug = DB_Data.Articolo[i].iDisponibilita;        // articoli di cui si mantiene la disponibilità precedente

@@ -1221,7 +1221,7 @@ namespace StandFacile_DB
                         {
                             DB_Data.Articolo[i].iQuantitaOrdine = Convert.ToInt32(dataTable.Rows[i]["iQuantita_Ordine"]);
                             DB_Data.Articolo[i].iPrezzoUnitario = Convert.ToInt32(dataTable.Rows[i]["iPrezzo_Unitario"]);
-                            DB_Data.Articolo[i].iGruppoStampa = Convert.ToInt32(dataTable.Rows[i]["iGruppo_Stampa"]);
+                            DB_Data.Articolo[i].iCategoriaArticoli = Convert.ToInt32(dataTable.Rows[i]["iGruppo_Stampa"]);
                         }
 
                         // aggiorna solo se non è già stato annullato !!!

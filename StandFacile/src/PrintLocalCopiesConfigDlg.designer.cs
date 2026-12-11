@@ -204,7 +204,7 @@
             this.LC_checkBox_AvoidPrintGroups.Name = "LC_checkBox_AvoidPrintGroups";
             this.LC_checkBox_AvoidPrintGroups.Size = new System.Drawing.Size(239, 18);
             this.LC_checkBox_AvoidPrintGroups.TabIndex = 4;
-            this.LC_checkBox_AvoidPrintGroups.Text = "evita stampa per gruppi non selezionati";
+            this.LC_checkBox_AvoidPrintGroups.Text = "evita stampa per categorie non selezionate";
             this.LC_checkBox_AvoidPrintGroups.UseVisualStyleBackColor = true;
             // 
             // LC_labelWarn2
@@ -227,7 +227,7 @@
             this.LC_checkBox_CUT.Name = "LC_checkBox_CUT";
             this.LC_checkBox_CUT.Size = new System.Drawing.Size(221, 18);
             this.LC_checkBox_CUT.TabIndex = 2;
-            this.LC_checkBox_CUT.Text = "stampa con taglio di separaz. gruppi";
+            this.LC_checkBox_CUT.Text = "stampa con taglio di separaz. categorie";
             this.LC_checkBox_CUT.UseVisualStyleBackColor = true;
             // 
             // LC_checkBoxUnitItems
@@ -300,9 +300,9 @@
             this.checkBoxCopia_7.Font = new System.Drawing.Font("Tahoma", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.checkBoxCopia_7.Location = new System.Drawing.Point(265, 92);
             this.checkBoxCopia_7.Name = "checkBoxCopia_7";
-            this.checkBoxCopia_7.Size = new System.Drawing.Size(194, 17);
+            this.checkBoxCopia_7.Size = new System.Drawing.Size(191, 17);
             this.checkBoxCopia_7.TabIndex = 7;
-            this.checkBoxCopia_7.Text = "##### COPIA GRUPPO8 #####";
+            this.checkBoxCopia_7.Text = "##### CATEGORIA N.8 #####";
             this.checkBoxCopia_7.UseVisualStyleBackColor = true;
             // 
             // checkBoxCopia_6
@@ -311,9 +311,9 @@
             this.checkBoxCopia_6.Font = new System.Drawing.Font("Tahoma", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.checkBoxCopia_6.Location = new System.Drawing.Point(265, 54);
             this.checkBoxCopia_6.Name = "checkBoxCopia_6";
-            this.checkBoxCopia_6.Size = new System.Drawing.Size(194, 17);
+            this.checkBoxCopia_6.Size = new System.Drawing.Size(191, 17);
             this.checkBoxCopia_6.TabIndex = 6;
-            this.checkBoxCopia_6.Text = "##### COPIA GRUPPO7 #####";
+            this.checkBoxCopia_6.Text = "##### CATEGORIA N.7 #####";
             this.checkBoxCopia_6.UseVisualStyleBackColor = true;
             // 
             // checkBoxCopia_5
@@ -322,9 +322,9 @@
             this.checkBoxCopia_5.Font = new System.Drawing.Font("Tahoma", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.checkBoxCopia_5.Location = new System.Drawing.Point(265, 16);
             this.checkBoxCopia_5.Name = "checkBoxCopia_5";
-            this.checkBoxCopia_5.Size = new System.Drawing.Size(194, 17);
+            this.checkBoxCopia_5.Size = new System.Drawing.Size(191, 17);
             this.checkBoxCopia_5.TabIndex = 5;
-            this.checkBoxCopia_5.Text = "##### COPIA GRUPPO6 #####";
+            this.checkBoxCopia_5.Text = "##### CATEGORIA N.6 #####";
             this.checkBoxCopia_5.UseVisualStyleBackColor = true;
             // 
             // checkBoxCopia_4
@@ -333,9 +333,9 @@
             this.checkBoxCopia_4.Font = new System.Drawing.Font("Tahoma", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.checkBoxCopia_4.Location = new System.Drawing.Point(16, 168);
             this.checkBoxCopia_4.Name = "checkBoxCopia_4";
-            this.checkBoxCopia_4.Size = new System.Drawing.Size(194, 17);
+            this.checkBoxCopia_4.Size = new System.Drawing.Size(191, 17);
             this.checkBoxCopia_4.TabIndex = 4;
-            this.checkBoxCopia_4.Text = "##### COPIA GRUPPO5 #####";
+            this.checkBoxCopia_4.Text = "##### CATEGORIA N.5 #####";
             this.checkBoxCopia_4.UseVisualStyleBackColor = true;
             // 
             // checkBoxCopia_3
@@ -344,9 +344,9 @@
             this.checkBoxCopia_3.Font = new System.Drawing.Font("Tahoma", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.checkBoxCopia_3.Location = new System.Drawing.Point(16, 130);
             this.checkBoxCopia_3.Name = "checkBoxCopia_3";
-            this.checkBoxCopia_3.Size = new System.Drawing.Size(194, 17);
+            this.checkBoxCopia_3.Size = new System.Drawing.Size(191, 17);
             this.checkBoxCopia_3.TabIndex = 3;
-            this.checkBoxCopia_3.Text = "##### COPIA GRUPPO4 #####";
+            this.checkBoxCopia_3.Text = "##### CATEGORIA N.4 #####";
             this.checkBoxCopia_3.UseVisualStyleBackColor = true;
             // 
             // checkBoxCopia_2
@@ -355,9 +355,9 @@
             this.checkBoxCopia_2.Font = new System.Drawing.Font("Tahoma", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.checkBoxCopia_2.Location = new System.Drawing.Point(16, 92);
             this.checkBoxCopia_2.Name = "checkBoxCopia_2";
-            this.checkBoxCopia_2.Size = new System.Drawing.Size(194, 17);
+            this.checkBoxCopia_2.Size = new System.Drawing.Size(191, 17);
             this.checkBoxCopia_2.TabIndex = 2;
-            this.checkBoxCopia_2.Text = "##### COPIA GRUPPO3 #####";
+            this.checkBoxCopia_2.Text = "##### CATEGORIA N.3 #####";
             this.checkBoxCopia_2.UseVisualStyleBackColor = true;
             // 
             // checkBoxCopia_1
@@ -366,9 +366,9 @@
             this.checkBoxCopia_1.Font = new System.Drawing.Font("Tahoma", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.checkBoxCopia_1.Location = new System.Drawing.Point(16, 54);
             this.checkBoxCopia_1.Name = "checkBoxCopia_1";
-            this.checkBoxCopia_1.Size = new System.Drawing.Size(194, 17);
+            this.checkBoxCopia_1.Size = new System.Drawing.Size(191, 17);
             this.checkBoxCopia_1.TabIndex = 1;
-            this.checkBoxCopia_1.Text = "##### COPIA GRUPPO2 #####";
+            this.checkBoxCopia_1.Text = "##### CATEGORIA N.2 #####";
             this.checkBoxCopia_1.UseVisualStyleBackColor = true;
             // 
             // checkBoxCopia_0
@@ -377,9 +377,9 @@
             this.checkBoxCopia_0.Font = new System.Drawing.Font("Tahoma", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.checkBoxCopia_0.Location = new System.Drawing.Point(16, 16);
             this.checkBoxCopia_0.Name = "checkBoxCopia_0";
-            this.checkBoxCopia_0.Size = new System.Drawing.Size(194, 17);
+            this.checkBoxCopia_0.Size = new System.Drawing.Size(191, 17);
             this.checkBoxCopia_0.TabIndex = 0;
-            this.checkBoxCopia_0.Text = "##### COPIA GRUPPO1 #####";
+            this.checkBoxCopia_0.Text = "##### CATEGORIA N.1 #####";
             this.checkBoxCopia_0.UseVisualStyleBackColor = true;
             // 
             // LC_checkBoxSingleRowItems
@@ -400,9 +400,9 @@
             this.LC_checkBoxSelectedOnly.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.LC_checkBoxSelectedOnly.Location = new System.Drawing.Point(17, 126);
             this.LC_checkBoxSelectedOnly.Name = "LC_checkBoxSelectedOnly";
-            this.LC_checkBoxSelectedOnly.Size = new System.Drawing.Size(149, 18);
+            this.LC_checkBoxSelectedOnly.Size = new System.Drawing.Size(209, 18);
             this.LC_checkBoxSelectedOnly.TabIndex = 3;
-            this.LC_checkBoxSelectedOnly.Text = "stampa solo selezionati";
+            this.LC_checkBoxSelectedOnly.Text = "stampa solo categorie selezionate";
             this.LC_checkBoxSelectedOnly.UseVisualStyleBackColor = true;
             this.LC_checkBoxSelectedOnly.CheckedChanged += new System.EventHandler(this.CheckBoxNoPrice_CheckedChanged);
             // 
@@ -430,10 +430,10 @@
             this.LC_LinkLbl_Mnu_CCR.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.LC_LinkLbl_Mnu_CCR.Location = new System.Drawing.Point(280, 161);
             this.LC_LinkLbl_Mnu_CCR.Name = "LC_LinkLbl_Mnu_CCR";
-            this.LC_LinkLbl_Mnu_CCR.Size = new System.Drawing.Size(244, 14);
+            this.LC_LinkLbl_Mnu_CCR.Size = new System.Drawing.Size(261, 14);
             this.LC_LinkLbl_Mnu_CCR.TabIndex = 0;
             this.LC_LinkLbl_Mnu_CCR.TabStop = true;
-            this.LC_LinkLbl_Mnu_CCR.Text = "\"Config. Gruppi di Articoli e Stampe in rete\"";
+            this.LC_LinkLbl_Mnu_CCR.Text = "\"Config. Categorie di Articoli e Stampe in rete\"";
             this.LC_LinkLbl_Mnu_CCR.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.LinkLbl_Mnu_CCR_LinkClicked);
             // 
             // LC_label2
@@ -445,7 +445,7 @@
             this.LC_label2.Name = "LC_label2";
             this.LC_label2.Size = new System.Drawing.Size(493, 16);
             this.LC_label2.TabIndex = 3;
-            this.LC_label2.Text = "per modifica testo descrittivo dei gruppi, raggruppamento per colore, stampa in r" +
+            this.LC_label2.Text = "per modifica testo descrittivo delle categorie, raggruppamento per colore, stampa in r" +
     "ete,";
             // 
             // LC_label3
@@ -566,7 +566,7 @@
             this.MinimizeBox = false;
             this.Name = "PrintLocalCopiesConfigDlg";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "Configurazione Gruppi e Stampante per le copie Locali";
+            this.Text = "Configurazione Categorie e Stampante per le copie Locali";
             this.printersGroupBox.ResumeLayout(false);
             this.LC_panelLocalCopies.ResumeLayout(false);
             this.LC_panelLocalCopies.PerformLayout();

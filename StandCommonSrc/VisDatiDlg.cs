@@ -407,13 +407,13 @@ namespace StandFacile
 #if STANDFACILE
                                 (!String.IsNullOrEmpty(DB_Data.Articolo[i].sTipo) && OptionsDlg._rOptionsDlg.GetZeroPriceEnabled()) ||
 #endif
-                                (DB_Data.Articolo[i].iGruppoStampa == (int)DEST_TYPE.DEST_COUNTER)) &&
+                                (DB_Data.Articolo[i].iCategoriaArticoli == (int)DEST_TYPE.DEST_COUNTER)) &&
 
                                 (!CkBoxSkipZero.Checked || (DB_Data.Articolo[i].iQuantitaVenduta > 0)))
                             {
                                 sParz = IntToEuro(DB_Data.Articolo[i].iPrezzoUnitario * DB_Data.Articolo[i].iQuantitaVenduta);
 
-                                if (DB_Data.Articolo[i].iGruppoStampa == (int)DEST_TYPE.DEST_BUONI)
+                                if (DB_Data.Articolo[i].iCategoriaArticoli == (int)DEST_TYPE.DEST_BUONI)
                                 {
                                     sParz = "-" + sParz;
                                     sInStr = String.Format(_DAT_FMT_32_DAT + " (*)\r\n", DB_Data.Articolo[i].sTipo,
@@ -469,13 +469,13 @@ namespace StandFacile
 #if STANDFACILE
                                 (!String.IsNullOrEmpty(DB_Data.Articolo[i].sTipo) && OptionsDlg._rOptionsDlg.GetZeroPriceEnabled()) ||
 #endif
-                                (DB_Data.Articolo[i].iGruppoStampa == (int)DEST_TYPE.DEST_COUNTER)) &&
+                                (DB_Data.Articolo[i].iCategoriaArticoli == (int)DEST_TYPE.DEST_COUNTER)) &&
 
                                 (!CkBoxSkipZero.Checked || (DB_Data.Articolo[i].iQuantitaVenduta > 0)))
                             {
                                 sParz = IntToEuro(DB_Data.Articolo[i].iPrezzoUnitario * DB_Data.Articolo[i].iQuantitaVenduta);
 
-                                if (DB_Data.Articolo[i].iGruppoStampa == (int)DEST_TYPE.DEST_BUONI)
+                                if (DB_Data.Articolo[i].iCategoriaArticoli == (int)DEST_TYPE.DEST_BUONI)
                                 {
                                     sParz = "-" + sParz;
                                     sInStr = String.Format(_DAT_FMT_32_DAT + " (*)\r\n", DB_Data.Articolo[i].sTipo,
@@ -529,13 +529,13 @@ namespace StandFacile
 #if STANDFACILE
                                 (!String.IsNullOrEmpty(DB_Data.Articolo[i].sTipo) && OptionsDlg._rOptionsDlg.GetZeroPriceEnabled()) ||
 #endif
-                                (DB_Data.Articolo[i].iGruppoStampa == (int)DEST_TYPE.DEST_COUNTER)) &&
+                                (DB_Data.Articolo[i].iCategoriaArticoli == (int)DEST_TYPE.DEST_COUNTER)) &&
 
                                 (!CkBoxSkipZero.Checked || (DB_Data.Articolo[i].iQuantitaVenduta > 0)))
                             {
                                 sParz = IntToEuro(DB_Data.Articolo[i].iPrezzoUnitario * DB_Data.Articolo[i].iQuantitaVenduta);
 
-                                if (DB_Data.Articolo[i].iGruppoStampa == (int)DEST_TYPE.DEST_BUONI)
+                                if (DB_Data.Articolo[i].iCategoriaArticoli == (int)DEST_TYPE.DEST_BUONI)
                                 {
                                     sParz = "-" + sParz;
                                     sInStr = String.Format(_DAT_FMT_32_REP_RED + " (*)\r\n", DB_Data.Articolo[i].sTipo, DB_Data.Articolo[i].iQuantitaVenduta, sParz);
@@ -585,13 +585,13 @@ namespace StandFacile
 #if STANDFACILE
                                 (!String.IsNullOrEmpty(DB_Data.Articolo[i].sTipo) && OptionsDlg._rOptionsDlg.GetZeroPriceEnabled()) ||
 #endif
-                                (DB_Data.Articolo[i].iGruppoStampa == (int)DEST_TYPE.DEST_COUNTER)) &&
+                                (DB_Data.Articolo[i].iCategoriaArticoli == (int)DEST_TYPE.DEST_COUNTER)) &&
 
                                 (!CkBoxSkipZero.Checked || (DB_Data.Articolo[i].iQuantitaVenduta > 0)))
                             {
                                 sParz = IntToEuro(DB_Data.Articolo[i].iPrezzoUnitario * DB_Data.Articolo[i].iQuantitaVenduta);
 
-                                if (DB_Data.Articolo[i].iGruppoStampa == (int)DEST_TYPE.DEST_BUONI)
+                                if (DB_Data.Articolo[i].iCategoriaArticoli == (int)DEST_TYPE.DEST_BUONI)
                                 {
                                     sParz = "-" + sParz;
                                     sInStr = String.Format(_DAT_FMT_32_REP_RED + " (*)\r\n", DB_Data.Articolo[i].sTipo, DB_Data.Articolo[i].iQuantitaVenduta, sParz);

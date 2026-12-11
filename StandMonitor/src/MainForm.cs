@@ -65,8 +65,8 @@ namespace StandFacile
         /// <summary>ottiene flag modo esperto</summary>
         public bool GetEsperto() { return MnuEsperto.Checked; }
 
-        /// <summary>ottiene il flag MnuVisGruppi.Checked</summary>
-        public bool GetVisGruppi() { return MnuVisGruppi.Checked; }
+        /// <summary>ottiene il flag MnuVisCategorie.Checked</summary>
+        public bool GetVisCategorie() { return MnuVisCategorie.Checked; }
 
         /// <summary>ottiene il flag MnuRidColumns.Checked</summary>
         public bool GetRedColums() { return MnuRidColumns.Checked; }
@@ -486,7 +486,7 @@ namespace StandFacile
 
                                 row["sTipo_Articolo"] = DB_Data.Articolo[iArrayIndex].sTipo;
                                 row["iQuantita_Venduta"] = DB_Data.Articolo[iArrayIndex].iQuantitaVenduta;
-                                row["sGruppo_Stampa"] = sConstGruppiShort[DB_Data.Articolo[iArrayIndex].iGruppoStampa];
+                                row["sGruppo_Stampa"] = sConstCategoriesShort[DB_Data.Articolo[iArrayIndex].iCategoriaArticoli];
                                 row["sDisponibilita"] = sDisp;
 
                                 iDiffQtaVendutaScaricata = DB_Data.Articolo[iArrayIndex].iQuantitaVenduta - DB_Data.Articolo[iArrayIndex].iQuantita_Scaricata;
@@ -697,7 +697,7 @@ namespace StandFacile
                 DBGrid.Columns[4].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
             }
 
-            if (MnuVisGruppi.Checked)
+            if (MnuVisCategorie.Checked)
             {
                 DBGrid.Columns[1].Visible = true;
                 DBGrid.Columns[4].Visible = true;
@@ -712,7 +712,7 @@ namespace StandFacile
                     DBGrid.Columns[1].Visible = true;
             }
 
-            if (MnuVisGruppi.Checked)
+            if (MnuVisCategorie.Checked)
             {
                 DBGrid.Columns[0].Width = (int)(fWidth * 0.40f);
                 DBGrid.Columns[1].Width = (int)(fWidth * 0.18f);
@@ -800,12 +800,12 @@ namespace StandFacile
             Close();
         }
 
-        private void MnuVisGruppi_Click(object sender, EventArgs e)
+        private void MnuVisCategorie_Click(object sender, EventArgs e)
         {
-            MnuVisGruppi.Checked = !MnuVisGruppi.Checked;
+            MnuVisCategorie.Checked = !MnuVisCategorie.Checked;
 
             // priorità
-            if (MnuVisGruppi.Checked)
+            if (MnuVisCategorie.Checked)
                 MnuRidColumns.Checked = false;
 
             _bFirstTimeSort = true;

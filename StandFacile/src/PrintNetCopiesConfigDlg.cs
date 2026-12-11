@@ -94,16 +94,16 @@ namespace StandFacile
             _pBtnPrintCheck[8] = BtnPrintCheck_8;
             _pBtnPrintCheck[9] = BtnPrintCheck_9;
 
-            _pCheckBoxCopia[0] = checkBoxCopia_0;
-            _pCheckBoxCopia[1] = checkBoxCopia_1;
-            _pCheckBoxCopia[2] = checkBoxCopia_2;
-            _pCheckBoxCopia[3] = checkBoxCopia_3;
-            _pCheckBoxCopia[4] = checkBoxCopia_4;
-            _pCheckBoxCopia[5] = checkBoxCopia_5;
-            _pCheckBoxCopia[6] = checkBoxCopia_6;
-            _pCheckBoxCopia[7] = checkBoxCopia_7;
-            _pCheckBoxCopia[8] = checkBoxCopia_8;
-            _pCheckBoxCopia[9] = checkBoxCopia_9;
+            _pCheckBoxCopia[0] = checkBoxCategoria_0;
+            _pCheckBoxCopia[1] = checkBoxCategoria_1;
+            _pCheckBoxCopia[2] = checkBoxCategoria_2;
+            _pCheckBoxCopia[3] = checkBoxCategoria_3;
+            _pCheckBoxCopia[4] = checkBoxCategoria_4;
+            _pCheckBoxCopia[5] = checkBoxCategoria_5;
+            _pCheckBoxCopia[6] = checkBoxCategoria_6;
+            _pCheckBoxCopia[7] = checkBoxCategoria_7;
+            _pCheckBoxCopia[8] = checkBoxCategoria_8;
+            _pCheckBoxCopia[9] = checkBoxCategoria_9;
 
             _pCheckBox_BCD[0] = checkBoxBCD_0;
             _pCheckBox_BCD[1] = checkBoxBCD_1;
@@ -340,7 +340,7 @@ namespace StandFacile
 
             for (i = 0; i < NUM_EDIT_GROUPS; i++)
             {
-                _pPrintCopyText[i].Text = sConstCopiesGroupsText[i];
+                _pPrintCopyText[i].Text = sConstCategoriesGroupsText[i];
 
                 _iGroupsColor[i] = 0;
                 _pCheckBoxCopia[i].BackColor = GetColor(_iGroupsColor[i])[0];
@@ -393,7 +393,7 @@ namespace StandFacile
 
                     bFirstColorPrinterFound[i] = true;
 
-                    // estende le selezioni a tutti i gruppi dello stesso colore
+                    // estende le selezioni a tutti le categorie dello stesso colore
                     // solo per colori diversi dal grigio rende non modificabili
                     // le stampanti successiva alla prima, associate allo stesso colore e spuntate
                     if ((i < NUM_EDIT_GROUPS) && (_iGroupsColor[i] > 0))
@@ -483,7 +483,7 @@ namespace StandFacile
                     {
                         _pCheckBoxCopia[i].Checked = !_pCheckBoxCopia[i].Checked;
 
-                        // estende selezione a tutti i gruppi dello stesso colore
+                        // estende selezione a tutte le categorie dello stesso colore
                         for (int j = 0; j < NUM_EDIT_GROUPS; j++)
                             if ((_iGroupsColor[i] == _iGroupsColor[j]) && (_iGroupsColor[i] > 0) && (i != j))
                                 _pCheckBoxCopia[j].Checked = _pCheckBoxCopia[i].Checked;
@@ -570,7 +570,7 @@ namespace StandFacile
 
             _bListinoModificato = false;
 
-            // controllo lunghezza minima del testo di descrizione dei gruppi
+            // controllo lunghezza minima del testo di descrizione delle categorie
             for (i = 0; i < NUM_SEP_PRINT_GROUPS; i++)
             {
                 // trim() opportuno
@@ -648,10 +648,10 @@ namespace StandFacile
                 WriteRegistry(WIN_ESC_POS_MODEL_KEY, iGlbEscPosPrinterType);
             }
 
-            // controllo _bListinoModificato a gruppi
+            // controllo _bListinoModificato a categorie
             for (i = 0; i < NUM_SEP_PRINT_GROUPS; i++)
             {
-                // controllo _bListinoModificato a gruppi, salvataggio in : SF_Data[]
+                // controllo _bListinoModificato a categorie, salvataggio in : SF_Data[]
                 if ((SF_Data.bCopiesGroupsFlag[i] != _pCheckBoxCopia[i].Checked) || (SF_Data.sCopiesGroupsText[i] != _pPrintCopyText[i].Text))
                 {
                     _bListinoModificato = true;

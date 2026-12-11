@@ -67,8 +67,8 @@ namespace StandFacile
         /// <summary>variabile di scroll</summary>
         public Point _scroll;
 
-        /// <summary>funzione che ottiene se c'è qualcosa da stampare nel gruppo di stampa iGrpParam</summary>
-        public static bool GetSomethingInto_GrpToPrint(int iGrpParam) { return _bSomethingInto_GrpToPrint[iGrpParam]; }
+        /// <summary>funzione che ottiene se c'è qualcosa da stampare nella categoria di stampa iCatParam</summary>
+        public static bool GetSomethingInto_GrpToPrint(int iCatParam) { return _bSomethingInto_GrpToPrint[iCatParam]; }
 
         /// <summary>ottiene checkBoxLogoPreview</summary>
         public bool GetCheckBoxLogoPreview() { return checkBoxLogoPreview.Checked; }
@@ -82,7 +82,7 @@ namespace StandFacile
 
 
         /// <summary>
-        /// funzione che resetta i flags se c'è qualcosa da stampare nei gruppi di stampa<br/>
+        /// funzione che resetta i flags se c'è qualcosa da stampare nelle categorie di stampa<br/>
         /// serve per evitare l'azzeramento non voluto di TC
         /// </summary>
         public static void ResetSomethingInto_GrpToPrint()
@@ -369,7 +369,7 @@ namespace StandFacile
             {
                 for (j = 0; j < MAX_ITEMS_NUM; j++)
                 {
-                    if ((SF_Data.Articolo[j].iQuantitaOrdine > 0) && (SF_Data.Articolo[j].iGruppoStampa == (int)DEST_TYPE.DEST_COUNTER))
+                    if ((SF_Data.Articolo[j].iQuantitaOrdine > 0) && (SF_Data.Articolo[j].iCategoriaArticoli == (int)DEST_TYPE.DEST_COUNTER))
                     {
                         if (SF_Data.Articolo[j].sTipo == _COPERTO)
                         {
@@ -402,7 +402,7 @@ namespace StandFacile
                 {
                     for (j = 0; j < MAX_ITEMS_NUM; j++)
                     {
-                        if ((SF_Data.Articolo[j].iQuantitaOrdine > 0) && (SF_Data.Articolo[j].iGruppoStampa == i))
+                        if ((SF_Data.Articolo[j].iQuantitaOrdine > 0) && (SF_Data.Articolo[j].iCategoriaArticoli == i))
                         {
                             if (IsBitSet(SF_Data.iStatusSconto, BIT_SCONTO_STD) && _bScontoGruppo[i])
                                 iScontoStdTicket += (int)Math.Round(SF_Data.Articolo[j].iQuantitaOrdine * SF_Data.Articolo[j].iPrezzoUnitario * fPerc);
@@ -436,7 +436,7 @@ namespace StandFacile
 
                 for (j = 0; j < MAX_ITEMS_NUM; j++)
                 {
-                    if ((SF_Data.Articolo[j].iQuantitaOrdine > 0) && (SF_Data.Articolo[j].iGruppoStampa == (int)DEST_TYPE.DEST_BUONI))
+                    if ((SF_Data.Articolo[j].iQuantitaOrdine > 0) && (SF_Data.Articolo[j].iCategoriaArticoli == (int)DEST_TYPE.DEST_BUONI))
                     {
                         iBuoniApplicatiParz = SF_Data.Articolo[j].iQuantitaOrdine * SF_Data.Articolo[j].iPrezzoUnitario;
 
@@ -870,7 +870,7 @@ namespace StandFacile
             // totale scontrino corrente
             for (i = 0; i < MAX_ITEMS_NUM; i++)
             {
-                if ((SF_Data.Articolo[i].iGruppoStampa < NUM_SEP_PRINT_GROUPS) && _bScontoGruppo[SF_Data.Articolo[i].iGruppoStampa])
+                if ((SF_Data.Articolo[i].iCategoriaArticoli < NUM_SEP_PRINT_GROUPS) && _bScontoGruppo[SF_Data.Articolo[i].iCategoriaArticoli])
                     iTotaleScontatoCurrTicket += (int)Math.Round(SF_Data.Articolo[i].iQuantitaOrdine * SF_Data.Articolo[i].iPrezzoUnitario * fPerc);
             }
 

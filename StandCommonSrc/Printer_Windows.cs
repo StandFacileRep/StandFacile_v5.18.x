@@ -84,7 +84,7 @@ namespace StandCommonFiles
 
         static int _iGruppoStampa;
 
-        static Char[] _cGruppoStampa = { '9', '9' };
+        static Char[] _cCategoriaStampa = { '9', '9' };
         static String _sDataStr = "";
         static String _sOrdineNum = "";
 
@@ -175,7 +175,7 @@ namespace StandCommonFiles
             if (sFileName.Contains("_TT") || sFileName.Contains("_TN"))
             {
 #if STANDFACILE || STAND_MONITOR
-                // gruppi in fase di emissione ordine
+                // categorie in fase di emissione ordine
                 if (IsBitSet(SF_Data.iStatusReceipt, (int)STATUS_FLAGS.BIT_CARICATO_DA_WEB))
                 {
                     _iGruppoStampa = NUM_WEB_SALE_GRP;
@@ -233,8 +233,8 @@ namespace StandCommonFiles
 #endif
 
             // String sTmpFormat = String.Format("{0,2:D2}", _iGruppoStampa);
-            _cGruppoStampa[0] = String.Format("{0,2:D2}", _iGruppoStampa)[0];
-            _cGruppoStampa[1] = String.Format("{0,2:D2}", _iGruppoStampa)[1];
+            _cCategoriaStampa[0] = String.Format("{0,2:D2}", _iGruppoStampa)[0];
+            _cCategoriaStampa[1] = String.Format("{0,2:D2}", _iGruppoStampa)[1];
 
             try
             {
@@ -790,7 +790,7 @@ namespace StandCommonFiles
                     fBC_Height = BARCODE_HEIGHT * _fV_px_to_gu;
 
                     sBarcode = String.Format("{0}{1}{2}{3}{4}{5}{6}{7}{8}{9}{10}{11}",
-                        _cGruppoStampa[0], _cGruppoStampa[1],                                                   // 2 gruppo di stampa
+                        _cCategoriaStampa[0], _cCategoriaStampa[1],                                             // 2 categoria di stampa
                         _sDataStr[0], _sDataStr[1], _sDataStr[2], _sDataStr[3], _sDataStr[4], _sDataStr[5],     // date
                         _sOrdineNum[0], _sOrdineNum[1], _sOrdineNum[2], _sOrdineNum[3]);                        // Scontrino num
 

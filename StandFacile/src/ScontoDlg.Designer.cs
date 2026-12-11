@@ -282,7 +282,7 @@
             this.DS_lblDiscountPerc.Name = "DS_lblDiscountPerc";
             this.DS_lblDiscountPerc.Size = new System.Drawing.Size(341, 14);
             this.DS_lblDiscountPerc.TabIndex = 27;
-            this.DS_lblDiscountPerc.Text = "perc. sconto e spunta dei gruppi sui quali applicare lo sconto:";
+            this.DS_lblDiscountPerc.Text = "perc. sconto e categorie sulle quali applicare lo sconto:";
             // 
             // DS_btnSave
             // 

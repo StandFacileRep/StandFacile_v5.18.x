@@ -72,7 +72,7 @@ namespace StandFacile
             _pCheckBoxGrp[9] = ckBox_9;
 
             _tt.SetToolTip(DS_btnSave, "salve le impostazioni nel Listino");
-            _tt.SetToolTip(radioBtn100, "clicca per impostare il 100%, cioè gratis per i gruppi selezionati");
+            _tt.SetToolTip(radioBtn100, "clicca per impostare il 100%, cioè gratis per le categorie selezionate");
             _tt.SetToolTip(textBoxPercVal, "imposta lo sconto nel range 1%-99%, per impostare il 100% clicca sul pulsante accanto");
             _tt.SetToolTip(textBoxFixVal, "imposta lo sconto fisso");
 

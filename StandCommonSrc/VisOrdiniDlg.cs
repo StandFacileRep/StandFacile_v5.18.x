@@ -514,7 +514,7 @@ namespace StandFacile
 
             for (i = 0; i < MAX_ITEMS_NUM; i++)
             {
-                if ((DB_Data.Articolo[i].iQuantitaOrdine > 0) && (DB_Data.Articolo[i].iGruppoStampa == (int)DEST_TYPE.DEST_SINGLE))
+                if ((DB_Data.Articolo[i].iQuantitaOrdine > 0) && (DB_Data.Articolo[i].iCategoriaArticoli == (int)DEST_TYPE.DEST_SINGLE))
                 {
                     sNomeFileCopiePrt = String.Format(NOME_FILE_COPIE_SINGOLE, DB_Data.iNumCassa, _iNum, (int)DEST_TYPE.DEST_SINGLE,
                                         DB_Data.Articolo[i].iIndexListino);

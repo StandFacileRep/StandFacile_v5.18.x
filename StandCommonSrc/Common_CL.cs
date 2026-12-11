@@ -986,7 +986,7 @@ namespace StandCommonFiles
         }
 
         /// <summary>
-        /// ritorna il colore foregroung e background per i gruppi di stampa
+        /// ritorna il colore foregroung e background per le categorie di Articoli
         /// </summary>
         static public Color[] GetColor(int iParam)
         {

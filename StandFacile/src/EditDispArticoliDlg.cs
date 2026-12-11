@@ -41,10 +41,10 @@ namespace StandFacile
             _iPt = iPt;
 
             EAA_TipoEdit.Text = SF_Data.Articolo[_iPt].sTipo;
-            EAA_TipoEdit.Text = CenterJustify(EAA_TipoEdit.Text, MAX_RECEIPT_CHARS);
+            EAA_TipoEdit.Text = EAA_TipoEdit.Text;
 
-            i = SF_Data.Articolo[_iPt].iGruppoStampa;
-            EAA_lblDescGruppo.Text = sConstGruppi[i].ToUpper();
+            i = SF_Data.Articolo[_iPt].iCategoriaArticoli;
+            EAA_txtDescGruppo.Text = SF_Data.sCopiesGroupsText[i];
 
             if (SF_Data.Articolo[_iPt].iDisponibilita == DISP_OK)
                 EAA_DispEdit.Text = "OK";

@@ -54,7 +54,7 @@ namespace StandCommonFiles
         public static bool GetCtrlS_UnitQtyItems() { return _bCtrlS_UnitQtyItems; }
 
         /// <summary>
-        /// verifica nell'ordine caricato se c'è qualcosa da stampare in ogni gruppo di stampa, imposta _bSomethingToPrintGrpParam<br/>
+        /// verifica nell'ordine caricato se c'è qualcosa da stampare in ogni categoria di stampa, imposta _bSomethingToPrintGrpParam<br/>
         /// verifica nell'ordine caricato se c'è qualcosa da stampare per ogni colore di stampa,imposta _bSomethingToPrintClrParam<br/>
         /// se bIgnorePrinted == false, tiene conto solo degli Articoli non ancora stampati
         /// deve stare dopo l'acquisizione dei Coperti
@@ -74,7 +74,7 @@ namespace StandCommonFiles
                 {
                     if (!dataIdParam.Articolo[j].bLocalAlreadyPrinted || bIgnorePrinted)
                     {
-                        if ((dataIdParam.Articolo[j].iQuantitaOrdine > 0) && (dataIdParam.Articolo[j].iGruppoStampa == i))
+                        if ((dataIdParam.Articolo[j].iQuantitaOrdine > 0) && (dataIdParam.Articolo[j].iCategoriaArticoli == i))
                         {
                             // il gruppo i-esimo ha qualcosa da stampare
                             bSomethingToPrintGrpParam[i] = true;
@@ -86,7 +86,7 @@ namespace StandCommonFiles
                     }
                 }
 
-                // devo estendere a tutti i gruppi dello stesso colore > 0 che tanto verrà stampato una sola volta
+                // devo estendere a tutti le categorie dello stesso colore > 0 che tanto verrà stampato una sola volta
                 if ((i < NUM_EDIT_GROUPS) && bSomethingToPrintClrParam[i] && (dataIdParam.iGroupsColor[i] > 0))
                 {
                     for (int k = 0; k < NUM_EDIT_GROUPS; k++)
@@ -101,11 +101,11 @@ namespace StandCommonFiles
 #if STANDFACILE
 
         /// <summary>
-        /// verifica se nell'ordine sono presenti Articoli di gruppi non soggetti al risparmio carta
+        /// verifica se nell'ordine sono presenti Articoli di categorie non soggette al risparmio carta
         /// </summary>
         public static bool CheckIfSavingPossible(bool[] bSomethingToPrintGrpParam, TData dataIdParam)
         {
-            //se anche solo un gruppo ha qualcosa da stampare e non è soggetto al risparmio carta, ritorna false
+            //se anche solo una categoria ha qualcosa da stampare e non è soggetta al risparmio carta, ritorna false
             for (int i = 0; i < NUM_EDIT_GROUPS; i++)
             {
                 if (bSomethingToPrintGrpParam[i] && !IsBitSet(dataIdParam.iBarcodeRichiesto, PAPER_SAVING_BIT_OFFSET + i))
@@ -138,7 +138,7 @@ namespace StandCommonFiles
                     return true;
 
                 // il colore > 0 non è ancora stato stampato ritorna true ma
-                // contrassegna true i gruppi dello stesso colore
+                // contrassegna true le categorie dello stesso colore
                 if (!bGroupsColorPrintedParam[iColorParam])
                 {
                     for (int k = 0; k < NUM_EDIT_GROUPS; k++)
@@ -194,7 +194,7 @@ namespace StandCommonFiles
                 {
                     for (j = 0; j < MAX_ITEMS_NUM; j++)
                     {
-                        if (!dataIdParam.Articolo[j].bLocalAlreadyPrinted && (dataIdParam.Articolo[j].iGruppoStampa == i))
+                        if (!dataIdParam.Articolo[j].bLocalAlreadyPrinted && (dataIdParam.Articolo[j].iCategoriaArticoli == i))
                             iTotaleQuantity += dataIdParam.Articolo[j].iQuantitaOrdine;
 
                         if (iTotaleQuantity > 0)
@@ -222,7 +222,7 @@ namespace StandCommonFiles
             {
                 if (!dataIdParam.Articolo[j].bLocalAlreadyPrinted)
                 {
-                    if (!dataIdParam.Articolo[j].bLocalAlreadyPrinted && (dataIdParam.Articolo[j].iGruppoStampa == iGroupParam))
+                    if (!dataIdParam.Articolo[j].bLocalAlreadyPrinted && (dataIdParam.Articolo[j].iCategoriaArticoli == iGroupParam))
                         iTotaleQuantity += dataIdParam.Articolo[j].iQuantitaOrdine * 100;
                 }
 
@@ -250,7 +250,7 @@ namespace StandCommonFiles
             // totale scontrino corrente
             for (i = 0; i < MAX_ITEMS_NUM; i++)
             {
-                if ((dataIdParam.Articolo[i].iGruppoStampa < NUM_SEP_PRINT_GROUPS) && bScontoGruppoParam[dataIdParam.Articolo[i].iGruppoStampa])
+                if ((dataIdParam.Articolo[i].iCategoriaArticoli < NUM_SEP_PRINT_GROUPS) && bScontoGruppoParam[dataIdParam.Articolo[i].iCategoriaArticoli])
                     iTotaleScontatoCurrTicket += (int)Math.Round(dataIdParam.Articolo[i].iQuantitaOrdine * dataIdParam.Articolo[i].iPrezzoUnitario * fPerc);
             }
             return (iTotaleScontatoCurrTicket > 0);
@@ -497,7 +497,7 @@ namespace StandCommonFiles
                     {
                         for (j = 0; j < MAX_ITEMS_NUM; j++)
                         {
-                            if ((dataIdParam.Articolo[j].iQuantitaOrdine > 0) && (dataIdParam.Articolo[j].iGruppoStampa == (int)DEST_TYPE.DEST_COUNTER))
+                            if ((dataIdParam.Articolo[j].iQuantitaOrdine > 0) && (dataIdParam.Articolo[j].iCategoriaArticoli == (int)DEST_TYPE.DEST_COUNTER))
                             {
                                 if (dataIdParam.Articolo[j].sTipo == _COPERTO)
                                 {
@@ -529,7 +529,7 @@ namespace StandCommonFiles
                         {
                             for (j = 0; j < MAX_ITEMS_NUM; j++)
                             {
-                                if ((dataIdParam.Articolo[j].iQuantitaOrdine > 0) && (dataIdParam.Articolo[j].iGruppoStampa == i))
+                                if ((dataIdParam.Articolo[j].iQuantitaOrdine > 0) && (dataIdParam.Articolo[j].iCategoriaArticoli == i))
                                 {
                                     if (IsBitSet(dataIdParam.iStatusSconto, BIT_SCONTO_STD) && bScontoGruppo[i])
                                         dataIdParam.iScontoStdReceipt += (int)Math.Round(dataIdParam.Articolo[j].iQuantitaOrdine * dataIdParam.Articolo[j].iPrezzoUnitario * fPerc);
@@ -562,7 +562,7 @@ namespace StandCommonFiles
 
                         for (j = 0; j < MAX_ITEMS_NUM; j++)
                         {
-                            if ((dataIdParam.Articolo[j].iQuantitaOrdine > 0) && (dataIdParam.Articolo[j].iGruppoStampa == (int)DEST_TYPE.DEST_BUONI))
+                            if ((dataIdParam.Articolo[j].iQuantitaOrdine > 0) && (dataIdParam.Articolo[j].iCategoriaArticoli == (int)DEST_TYPE.DEST_BUONI))
                             {
                                 iBuoniApplicatiParz = dataIdParam.Articolo[j].iQuantitaOrdine * dataIdParam.Articolo[j].iPrezzoUnitario;
 
@@ -896,7 +896,7 @@ namespace StandCommonFiles
             bool[] bSomethingInto_GrpToPrint = new bool[NUM_COPIES_GRPS];
             bool[] bSomethingInto_ClrToPrint = new bool[NUM_COPIES_GRPS]; // OK
 
-            int[] iGrpReorderPtr = new int[NUM_COPIES_GRPS];
+            int[] iCatReorderPtr = new int[NUM_COPIES_GRPS];
 
             bHeaderToBePrinted = true;
 
@@ -956,11 +956,11 @@ namespace StandCommonFiles
             _bSelectedGroups[(int)DEST_TYPE.DEST_BUONI] = false;
 
             // puntatore di riordino per consentire per primi DEST_TYPE.DEST_COUNTER
-            iGrpReorderPtr[0] = (int)DEST_TYPE.DEST_COUNTER;
-            iGrpReorderPtr[(int)DEST_TYPE.DEST_BUONI] = (int)DEST_TYPE.DEST_BUONI;
+            iCatReorderPtr[0] = (int)DEST_TYPE.DEST_COUNTER;
+            iCatReorderPtr[(int)DEST_TYPE.DEST_BUONI] = (int)DEST_TYPE.DEST_BUONI;
 
             for (i = 0; i < NUM_SEP_PRINT_GROUPS; i++)
-                iGrpReorderPtr[i + 1] = i;
+                iCatReorderPtr[i + 1] = i;
 
 
             if (bLocalCopyRequested || bIsSummaryParam)
@@ -1063,9 +1063,9 @@ namespace StandCommonFiles
                     // stampa #1: quantità UNO mediante Crtl+S, evita DEST_BUONI
                     for (i = 0; (i < (NUM_COPIES_GRPS - 1)) && !bIsSummaryParam; i++)
                     {
-                        for (j = 0; (j < MAX_ITEMS_NUM) && bSomethingInto_GrpToPrint[iGrpReorderPtr[i]]; j++)
+                        for (j = 0; (j < MAX_ITEMS_NUM) && bSomethingInto_GrpToPrint[iCatReorderPtr[i]]; j++)
                         {
-                            if (IsBitSet(dataIdParam.Articolo[j].iOptionsFlags, BIT_STAMPA_SINGOLA_NELLA_LOCAL_COPY) && (dataIdParam.Articolo[j].iGruppoStampa == iGrpReorderPtr[i]))
+                            if (IsBitSet(dataIdParam.Articolo[j].iOptionsFlags, BIT_STAMPA_SINGOLA_NELLA_LOCAL_COPY) && (dataIdParam.Articolo[j].iCategoriaArticoli == iCatReorderPtr[i]))
                             {
                                 _bCtrlS_UnitQtyItems = true;
 
@@ -1082,7 +1082,7 @@ namespace StandCommonFiles
                                     if (!String.IsNullOrEmpty(sHeader2_ToPrintBeforeCut))
                                         _fPrint.WriteLine("{0}", sHeader2_ToPrintBeforeCut);
 
-                                    // larghezza 28 "{0,2} {1,-18}{2,7}" :89 123456789012345678 9876.00
+                                    // larghezza 28 "{0,2} {1,-22}{2,7}" :89 123456789012345678 9876.00
                                     if (_bLocalPricesRequested)
                                         sTmp = String.Format(_RCP_FMT_32_RCPT, 1, dataIdParam.Articolo[j].sTipo, IntToEuro(dataIdParam.Articolo[j].iPrezzoUnitario));
                                     else
@@ -1114,12 +1114,12 @@ namespace StandCommonFiles
                     // stampa #2: quantità UNO, evita DEST_BUONI
                     for (i = 0; (i < (NUM_COPIES_GRPS - 1)) && !bIsSummaryParam; i++)
                     {
-                        for (j = 0; (j < MAX_ITEMS_NUM) && bSomethingInto_GrpToPrint[iGrpReorderPtr[i]]; j++)
+                        for (j = 0; (j < MAX_ITEMS_NUM) && bSomethingInto_GrpToPrint[iCatReorderPtr[i]]; j++)
                         {
                             if (dataIdParam.Articolo[j].bLocalAlreadyPrinted == true)
                                 continue;
 
-                            if ((!_bPrintSelectedOnly || _bSelectedGroups[iGrpReorderPtr[i]]) && bUnitQtyItems && (dataIdParam.Articolo[j].iQuantitaOrdine > 0) && (dataIdParam.Articolo[j].iGruppoStampa == iGrpReorderPtr[i]))
+                            if ((!_bPrintSelectedOnly || _bSelectedGroups[iCatReorderPtr[i]]) && bUnitQtyItems && (dataIdParam.Articolo[j].iQuantitaOrdine > 0) && (dataIdParam.Articolo[j].iCategoriaArticoli == iCatReorderPtr[i]))
                             {
                                 for (k = 0; k < dataIdParam.Articolo[j].iQuantitaOrdine; k++)
                                 {
@@ -1134,7 +1134,7 @@ namespace StandCommonFiles
                                     if (!String.IsNullOrEmpty(sHeader2_ToPrintBeforeCut))
                                         _fPrint.WriteLine("{0}", sHeader2_ToPrintBeforeCut);
 
-                                    // larghezza 28 "{0,2} {1,-18}{2,7}" :89 123456789012345678 9876.00
+                                    // larghezza 28 "{0,2} {1,-22}{2,7}" :89 123456789012345678 9876.00
                                     if (_bLocalPricesRequested)
                                         sTmp = String.Format(_RCP_FMT_32_RCPT, 1, dataIdParam.Articolo[j].sTipo, IntToEuro(dataIdParam.Articolo[j].iPrezzoUnitario));
                                     else
@@ -1166,13 +1166,13 @@ namespace StandCommonFiles
                     // stampa #3: bSingleRowItems, evita DEST_BUONI
                     for (i = 0; (i < (NUM_COPIES_GRPS - 1)) && !bIsSummaryParam; i++)
                     {
-                        for (j = 0; (j < MAX_ITEMS_NUM) && bSomethingInto_GrpToPrint[iGrpReorderPtr[i]]; j++)
+                        for (j = 0; (j < MAX_ITEMS_NUM) && bSomethingInto_GrpToPrint[iCatReorderPtr[i]]; j++)
                         {
                             if (dataIdParam.Articolo[j].bLocalAlreadyPrinted == true)
                                 continue;
 
-                            if ((!_bPrintSelectedOnly || _bSelectedGroups[iGrpReorderPtr[i]]) && (bSingleRowItems || dataIdParam.Articolo[j].iGruppoStampa == (int)DEST_TYPE.DEST_SINGLE) &&
-                                (dataIdParam.Articolo[j].iQuantitaOrdine > 0) && (dataIdParam.Articolo[j].iGruppoStampa == iGrpReorderPtr[i]))
+                            if ((!_bPrintSelectedOnly || _bSelectedGroups[iCatReorderPtr[i]]) && (bSingleRowItems || dataIdParam.Articolo[j].iCategoriaArticoli == (int)DEST_TYPE.DEST_SINGLE) &&
+                                (dataIdParam.Articolo[j].iQuantitaOrdine > 0) && (dataIdParam.Articolo[j].iCategoriaArticoli == iCatReorderPtr[i]))
                             {
                                 if (!String.IsNullOrEmpty(sHeader1_ToPrintBeforeCut))
                                     _fPrint.WriteLine("{0}", sHeader1_ToPrintBeforeCut);
@@ -1185,17 +1185,17 @@ namespace StandCommonFiles
 
                                 if (_bStarsOnUnderGroup)
                                 {
-                                    WriteStarsFrame(dataIdParam.sCopiesGroupsText[iGrpReorderPtr[i]]);
+                                    WriteStarsFrame(dataIdParam.sCopiesGroupsText[iCatReorderPtr[i]]);
                                 }
                                 else
                                 {
-                                    sGroup = String.Format("  {0}", dataIdParam.sCopiesGroupsText[iGrpReorderPtr[i]]);
+                                    sGroup = String.Format("  {0}", dataIdParam.sCopiesGroupsText[iCatReorderPtr[i]]);
                                     _fPrint.WriteLine(sGroup);
                                 }
 
                                 _fPrint.WriteLine();
 
-                                // larghezza 28 "{0,2} {1,-18}{2,7}" :89 123456789012345678 9876.00
+                                // larghezza 28 "{0,2} {1,-22}{2,7}" :89 123456789012345678 9876.00
                                 if (_bLocalPricesRequested)
                                     sTmp = String.Format(_RCP_FMT_32_RCPT, dataIdParam.Articolo[j].iQuantitaOrdine, dataIdParam.Articolo[j].sTipo,
                                         IntToEuro(dataIdParam.Articolo[j].iQuantitaOrdine * dataIdParam.Articolo[j].iPrezzoUnitario));
@@ -1226,17 +1226,17 @@ namespace StandCommonFiles
                     // identificazione dei coperti
                     iNumCoperti = GetNumeroCoperti(dataIdParam);
 
-                    // stampa #4: raggruppamento per iGruppoStampa, evita DEST_BUONI
+                    // stampa #4: raggruppamento per iCategoriaArticoli, evita DEST_BUONI
                     for (i = 0; i < (NUM_COPIES_GRPS - 1); i++)
                     {
                         // per ogni Gruppo
                         bGroupsTextToPrint = true;
 
                         // evita il taglio con CONTATORI e DEST_TIPO1
-                        if (!bIsSummaryParam && bReceiptGroups_CutRequired && !((iGrpReorderPtr[i] == (int)DEST_TYPE.DEST_TIPO1) && bSomethingInto_GrpToPrint[(int)DEST_TYPE.DEST_COUNTER]))
+                        if (!bIsSummaryParam && bReceiptGroups_CutRequired && !((iCatReorderPtr[i] == (int)DEST_TYPE.DEST_TIPO1) && bSomethingInto_GrpToPrint[(int)DEST_TYPE.DEST_COUNTER]))
                             bHeaderToBePrinted = true; // consente più Headers
 
-                        for (j = 0; (j < MAX_ITEMS_NUM) && bSomethingInto_GrpToPrint[iGrpReorderPtr[i]]; j++)
+                        for (j = 0; (j < MAX_ITEMS_NUM) && bSomethingInto_GrpToPrint[iCatReorderPtr[i]]; j++)
                         {
                             if (dataIdParam.Articolo[j].bLocalAlreadyPrinted == true)
                                 continue;
@@ -1244,10 +1244,10 @@ namespace StandCommonFiles
                             if ((dataIdParam.Articolo[j].iQuantitaOrdine > 0))
                                 iDebug++;
 
-                            if ((bIsSummaryParam || !_bPrintSelectedOnly || _bPrintSelectedOnly && (!_bAvoidPrintOtherGroups || _bSelectedGroups[iGrpReorderPtr[i]])) &&
-                                (dataIdParam.Articolo[j].iQuantitaOrdine > 0) && (dataIdParam.Articolo[j].iGruppoStampa == iGrpReorderPtr[i]))
+                            if ((bIsSummaryParam || !_bPrintSelectedOnly || _bPrintSelectedOnly && (!_bAvoidPrintOtherGroups || _bSelectedGroups[iCatReorderPtr[i]])) &&
+                                (dataIdParam.Articolo[j].iQuantitaOrdine > 0) && (dataIdParam.Articolo[j].iCategoriaArticoli == iCatReorderPtr[i]))
                             {
-                                // raggruppamento per iGruppoStampa
+                                // raggruppamento per iCategoriaArticoli
                                 if (bHeaderToBePrinted)
                                 {
                                     if (!String.IsNullOrEmpty(sHeader1_ToPrintBeforeCut))
@@ -1268,11 +1268,11 @@ namespace StandCommonFiles
                                     //#pragma warning disable IDE0059
                                     if (_bStarsOnUnderGroup)
                                     {
-                                        WriteStarsFrame(dataIdParam.sCopiesGroupsText[iGrpReorderPtr[i]]);
+                                        WriteStarsFrame(dataIdParam.sCopiesGroupsText[iCatReorderPtr[i]]);
                                     }
                                     else
                                     {
-                                        sGroup = String.Format("  {0}", dataIdParam.sCopiesGroupsText[iGrpReorderPtr[i]]);
+                                        sGroup = String.Format("  {0}", dataIdParam.sCopiesGroupsText[iCatReorderPtr[i]]);
                                         _fPrint.WriteLine(sGroup);
                                     }
 
@@ -1284,7 +1284,7 @@ namespace StandCommonFiles
                                     bHeaderToBePrinted = false;
 
                                     // valutare se eliminare !bReceiptGroups_CutRequired
-                                    if ((iNumCoperti > 0) && (!(bIsSummaryParam || bReceiptGroups_CutRequired) && _bPlaceSettingsOnCopies || (iGrpReorderPtr[i] == (int)DEST_TYPE.DEST_COUNTER)))
+                                    if ((iNumCoperti > 0) && (!(bIsSummaryParam || bReceiptGroups_CutRequired) && _bPlaceSettingsOnCopies || (iCatReorderPtr[i] == (int)DEST_TYPE.DEST_COUNTER)))
                                     {
                                         if (_bLocalPricesRequested)
                                             sTmp = String.Format(_RCP_FMT_32_RCPT, iNumCoperti, _COPERTO, IntToEuro(iNumCoperti * dataIdParam.Articolo[MAX_ITEMS_NUM - 1].iPrezzoUnitario));
@@ -1294,12 +1294,12 @@ namespace StandCommonFiles
                                         _fPrint.WriteLine("{0}", sTmp);
 
                                         // spazio aggiuntivo
-                                        if (iGrpReorderPtr[i] != (int)DEST_TYPE.DEST_COUNTER) // && (iGrpReorderPtr[i] != (int)DEST_TYPE.DEST_TIPO1))
+                                        if (iCatReorderPtr[i] != (int)DEST_TYPE.DEST_COUNTER) // && (iCatReorderPtr[i] != (int)DEST_TYPE.DEST_TIPO1))
                                             _fPrint.WriteLine();
                                     }
                                 }
 
-                                if ((dataIdParam.Articolo[j].iIndexListino != MAX_ITEMS_NUM - 1) || (dataIdParam.Articolo[j].iGruppoStampa != (int)DEST_TYPE.DEST_COUNTER))
+                                if ((dataIdParam.Articolo[j].iIndexListino != MAX_ITEMS_NUM - 1) || (dataIdParam.Articolo[j].iCategoriaArticoli != (int)DEST_TYPE.DEST_COUNTER))
                                 {
                                     if (_bLocalPricesRequested)
                                         sTmp = String.Format(_RCP_FMT_32_RCPT, dataIdParam.Articolo[j].iQuantitaOrdine, dataIdParam.Articolo[j].sTipo,
@@ -1320,10 +1320,10 @@ namespace StandCommonFiles
                                 dataIdParam.Articolo[j].bLocalAlreadyPrinted = true;
 
                                 // se è l'ultimo del gruppo vediamo ...
-                                if (CheckLastItemToPrint_OnSameGroup(dataIdParam, iGrpReorderPtr[i], j))
+                                if (CheckLastItemToPrint_OnSameGroup(dataIdParam, iCatReorderPtr[i], j))
                                 {
                                     // se c'è il taglio
-                                    if (!bIsSummaryParam && bReceiptGroups_CutRequired && !((iGrpReorderPtr[i] == (int)DEST_TYPE.DEST_COUNTER) && bSomethingInto_GrpToPrint[(int)DEST_TYPE.DEST_TIPO1]))
+                                    if (!bIsSummaryParam && bReceiptGroups_CutRequired && !((iCatReorderPtr[i] == (int)DEST_TYPE.DEST_COUNTER) && bSomethingInto_GrpToPrint[(int)DEST_TYPE.DEST_TIPO1]))
                                     {
                                         WriteFooter(dataIdParam, _fPrint);
 
@@ -1370,18 +1370,19 @@ namespace StandCommonFiles
                     }
                     else
                     {
+                        // copia locale standard
                         if (bLocalCopyRequested)
                         {
                             bool bRedirectPrinterExists = false;
 
-                            if (!String.IsNullOrEmpty(sConfig.sLocalCopyPrinteRedirect))
+                            if (!String.IsNullOrEmpty(sConfig.sLocalCopyPrinterRedirect))
                             {
-                                if (sConfig.sLocalCopyPrinteRedirect == _LEGACY_PRINTER)
+                                if (sConfig.sLocalCopyPrinterRedirect == _LEGACY_PRINTER)
                                     bRedirectPrinterExists = true;
 
                                 foreach (string printer in PrinterSettings.InstalledPrinters)
                                 {
-                                    if (printer == sConfig.sLocalCopyPrinteRedirect)
+                                    if (printer == sConfig.sLocalCopyPrinterRedirect)
                                     {
                                         bRedirectPrinterExists = true;
                                         break;
@@ -1391,7 +1392,7 @@ namespace StandCommonFiles
 
                             if (bRedirectPrinterExists)
                             {
-                                PrintFileToDestination(sDirParam + sNomeFileTicketNpPrt, IsBitSet(iGlbEscPosPrinterType, NUM_SEP_PRINT_GROUPS + 1), sConfig.sLocalCopyPrinteRedirect, (int)PRINT_QUEUE_ACTION.PRINT_ENQUEUE);
+                                PrintFileToDestination(sDirParam + sNomeFileTicketNpPrt, IsBitSet(iGlbEscPosPrinterType, NUM_SEP_PRINT_GROUPS + 1), sConfig.sLocalCopyPrinterRedirect, (int)PRINT_QUEUE_ACTION.PRINT_ENQUEUE);
                             }
                             else
                             {
@@ -1452,7 +1453,7 @@ namespace StandCommonFiles
 
             for (i = 0; i < NUM_EDIT_GROUPS; i++)
             {
-                // evita di stampare più di una volta gruppi dello stesso colore
+                // evita di stampare più di una volta categorie dello stesso colore
                 if (!CheckCopy_ToBePrintedOnce(i, bGroupsColorPrinted, dataIdParam))
                     continue;
 
@@ -1632,7 +1633,7 @@ namespace StandCommonFiles
 
                         for (k = i; k < NUM_EDIT_GROUPS; k++)
                         {
-                            // se non siamo nel colorLoop stampa i gruppi con colore trasparente solo una volta quando k == i, oppure
+                            // se non siamo nel colorLoop stampa le categorie con colore trasparente solo una volta quando k == i, oppure
                             // quelli con lo stesso colore dataIdParam.iGroupsColor[k] non trasparente vengono stampati tutti ma solo una volta
                             // grazie a CheckCopy_ToBePrintedOnce()
                             if ((!bColorLoop && (k == i)) || (bColorLoop && (dataIdParam.iGroupsColor[k] == iColorLoop)))
@@ -1643,7 +1644,7 @@ namespace StandCommonFiles
                                     // aggiunge nel file stampa dei soli contatori
                                     for (j = 0; j < MAX_ITEMS_NUM; j++)
                                     {
-                                        if ((dataIdParam.Articolo[j].iQuantitaOrdine > 0) && (dataIdParam.Articolo[j].iGruppoStampa == (int)DEST_TYPE.DEST_COUNTER) &&
+                                        if ((dataIdParam.Articolo[j].iQuantitaOrdine > 0) && (dataIdParam.Articolo[j].iCategoriaArticoli == (int)DEST_TYPE.DEST_COUNTER) &&
                                             (dataIdParam.Articolo[j].iIndexListino != MAX_ITEMS_NUM - 1))
                                         {
                                             _fPrint.WriteLine(_RCP_FMT_32_CPY, dataIdParam.Articolo[j].iQuantitaOrdine, dataIdParam.Articolo[j].sTipo);
@@ -1683,7 +1684,7 @@ namespace StandCommonFiles
 
                                     for (j = 0; j < MAX_ITEMS_NUM; j++)
                                     {
-                                        if ((dataIdParam.Articolo[j].iQuantitaOrdine > 0) && (dataIdParam.Articolo[j].iGruppoStampa == k))
+                                        if ((dataIdParam.Articolo[j].iQuantitaOrdine > 0) && (dataIdParam.Articolo[j].iCategoriaArticoli == k))
                                         {
                                             _fPrint.WriteLine(_RCP_FMT_32_CPY, dataIdParam.Articolo[j].iQuantitaOrdine, dataIdParam.Articolo[j].sTipo);
                                             iEqRowsNumber++;
@@ -1806,7 +1807,7 @@ namespace StandCommonFiles
                 iEqRowsNumber = 1; // riga di partenza
                 iNumCoperti = iNumCopertiBackupCopy;
 
-                if ((dataIdParam.Articolo[i].iQuantitaOrdine > 0) && (dataIdParam.Articolo[i].iGruppoStampa == ((int)DEST_TYPE.DEST_SINGLE)))
+                if ((dataIdParam.Articolo[i].iQuantitaOrdine > 0) && (dataIdParam.Articolo[i].iCategoriaArticoli == ((int)DEST_TYPE.DEST_SINGLE)))
                 {
                     if (sGlbWinPrinterParams.bA4Paper)
                         sNomeFileCopiePrt = _sNomeFileReceiptPrt;
@@ -2042,7 +2043,7 @@ namespace StandCommonFiles
 
             for (i = 0; i < MAX_ITEMS_NUM; i++)
             {
-                if ((dataParam.Articolo[i].iGruppoStampa == (int)DEST_TYPE.DEST_COUNTER) && (dataParam.Articolo[i].iIndexListino == MAX_ITEMS_NUM - 1))
+                if ((dataParam.Articolo[i].iCategoriaArticoli == (int)DEST_TYPE.DEST_COUNTER) && (dataParam.Articolo[i].iIndexListino == MAX_ITEMS_NUM - 1))
                 {
                     iNumCoperti = dataParam.Articolo[i].iQuantitaOrdine;
                     break;
@@ -2053,7 +2054,7 @@ namespace StandCommonFiles
         }
 
         /// <summary>
-        /// funzione che scrive decora con stelline il gruppo di copie nel file _fPrint
+        /// funzione che scrive decora con stelline la categoria di Articoli nel file _fPrint
         /// </summary>
         static void WriteStarsFrame(String sCopiesGroupsTextParam)
         {

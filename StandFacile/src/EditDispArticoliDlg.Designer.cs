@@ -39,7 +39,7 @@
             this.btnCancel = new System.Windows.Forms.Button();
             this.btnOK = new System.Windows.Forms.Button();
             this.EAA_lbl2 = new System.Windows.Forms.Label();
-            this.EAA_lblDescGruppo = new System.Windows.Forms.Label();
+            this.EAA_txtDescGruppo = new System.Windows.Forms.TextBox();
             this.groupBox1.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -49,12 +49,13 @@
             this.EAA_lb1.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.EAA_lb1.Location = new System.Drawing.Point(16, 19);
             this.EAA_lb1.Name = "EAA_lb1";
-            this.EAA_lb1.Size = new System.Drawing.Size(105, 14);
+            this.EAA_lb1.Size = new System.Drawing.Size(109, 14);
             this.EAA_lb1.TabIndex = 4;
-            this.EAA_lb1.Text = "Nome dell\'Articolo";
+            this.EAA_lb1.Text = "Nome dell\'Articolo:";
             // 
             // EAA_TipoEdit
             // 
+            this.EAA_TipoEdit.BackColor = System.Drawing.SystemColors.ControlLight;
             this.EAA_TipoEdit.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.EAA_TipoEdit.Location = new System.Drawing.Point(135, 15);
             this.EAA_TipoEdit.MaxLength = 18;
@@ -125,9 +126,9 @@
             this.EAA_label4.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.EAA_label4.Location = new System.Drawing.Point(15, 26);
             this.EAA_label4.Name = "EAA_label4";
-            this.EAA_label4.Size = new System.Drawing.Size(69, 14);
+            this.EAA_label4.Size = new System.Drawing.Size(73, 14);
             this.EAA_label4.TabIndex = 3;
-            this.EAA_label4.Text = "Disponibilità";
+            this.EAA_label4.Text = "Disponibilità:";
             // 
             // EAA_DispEdit
             // 
@@ -179,15 +180,17 @@
             this.EAA_lbl2.TabIndex = 5;
             this.EAA_lbl2.Text = "Gruppo Articoli:";
             // 
-            // EAA_lblDescGruppo
+            // EAA_txtDescGruppo
             // 
-            this.EAA_lblDescGruppo.AutoSize = true;
-            this.EAA_lblDescGruppo.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.EAA_lblDescGruppo.Location = new System.Drawing.Point(109, 59);
-            this.EAA_lblDescGruppo.Name = "EAA_lblDescGruppo";
-            this.EAA_lblDescGruppo.Size = new System.Drawing.Size(63, 14);
-            this.EAA_lblDescGruppo.TabIndex = 6;
-            this.EAA_lblDescGruppo.Text = "PIETANZE";
+            this.EAA_txtDescGruppo.BackColor = System.Drawing.SystemColors.ControlLight;
+            this.EAA_txtDescGruppo.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.EAA_txtDescGruppo.Location = new System.Drawing.Point(135, 51);
+            this.EAA_txtDescGruppo.MaxLength = 18;
+            this.EAA_txtDescGruppo.Name = "EAA_txtDescGruppo";
+            this.EAA_txtDescGruppo.ReadOnly = true;
+            this.EAA_txtDescGruppo.Size = new System.Drawing.Size(200, 22);
+            this.EAA_txtDescGruppo.TabIndex = 35;
+            this.EAA_txtDescGruppo.TabStop = false;
             // 
             // EditDispArticoliDlg
             // 
@@ -196,7 +199,7 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(354, 285);
             this.ControlBox = false;
-            this.Controls.Add(this.EAA_lblDescGruppo);
+            this.Controls.Add(this.EAA_txtDescGruppo);
             this.Controls.Add(this.EAA_lbl2);
             this.Controls.Add(this.btnCancel);
             this.Controls.Add(this.btnOK);
@@ -231,6 +234,6 @@
         private System.Windows.Forms.Button btnCancel;
         private System.Windows.Forms.Button btnOK;
         private System.Windows.Forms.Label EAA_lbl2;
-        private System.Windows.Forms.Label EAA_lblDescGruppo;
+        private System.Windows.Forms.TextBox EAA_txtDescGruppo;
     }
 }

@@ -143,6 +143,13 @@ namespace StandFacile
             // cui è possibile comunicare
             NetConfigDlg rTipoCassaDlg = new NetConfigDlg();
 
+            // inizializza i parametri di stampa Windows
+            WinPrinterDlg rWinPrinterDlg = new WinPrinterDlg();
+
+            // Avvio della Form di verifica iniziale della data,
+            // va messo dopo WinPrinterDlg, rDataManager.Init()
+            StartDlg rStartDlg = new StartDlg();
+
             // Caricamento Listino e Dati
             rDataManager.Init();
 
@@ -151,13 +158,6 @@ namespace StandFacile
 
             // inizializza la form di selezione data dei reports
             SelDataDlg rSelDataDlg = new SelDataDlg();
-
-            // inizializza i parametri di stampa Windows
-            WinPrinterDlg rWinPrinterDlg = new WinPrinterDlg();
-
-            // Avvio della Form di verifica iniziale della data,
-            // va messo dopo WinPrinterDlg, rDataManager.Init()
-            StartDlg rStartDlg = new StartDlg();
 
             GenPrinterDlg rGenericPrintDlg = new GenPrinterDlg();
 

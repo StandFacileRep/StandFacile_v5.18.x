@@ -26,7 +26,6 @@ using static StandCommonFiles.CommonCl;
 
 
 using StandFacile;
-using static StandFacile.glb;
 using static StandFacile.dBaseIntf;
 
 namespace StandFacile_DB
@@ -40,7 +39,7 @@ namespace StandFacile_DB
 
         /// <summary>
         /// scarica uno scontrino dal database,<br/>
-        /// se iGruppo è negativo allora si ignora il gruppo di stampa
+        /// se iGruppo è negativo allora si ignora la categoria di stampa
         /// </summary>
         public bool dbScaricaOrdine(int iOrderID, int iGruppo)
         {
@@ -74,7 +73,7 @@ namespace StandFacile_DB
 
             /****************************************************
                     costruzione filtro per scarico ordini
-                    esteso ai gruppi dello stesso colore
+                    esteso alle categorie dello stesso colore
              ****************************************************/
 
             try

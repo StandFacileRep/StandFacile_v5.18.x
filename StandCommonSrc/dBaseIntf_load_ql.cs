@@ -195,7 +195,7 @@ namespace StandFacile_DB
                             else
                                 DB_Data.Articolo[i].sTipo = sTmp;
 
-                            DB_Data.Articolo[i].iGruppoStampa = readerDati.GetInt32("iGruppo_Stampa");
+                            DB_Data.Articolo[i].iCategoriaArticoli = readerDati.GetInt32("iGruppo_Stampa");
                             DB_Data.Articolo[i].iPrezzoUnitario = readerDati.GetInt32("iPrezzo_Unitario");
 
                             sTmp = readerDati.GetString("sDisponibilita");
@@ -510,7 +510,7 @@ namespace StandFacile_DB
                                     {
                                         if (bRigaAnnullata)
                                         {
-                                            if (DB_Data.Articolo[i].iGruppoStampa != (int)DEST_TYPE.DEST_BUONI)
+                                            if (DB_Data.Articolo[i].iCategoriaArticoli != (int)DEST_TYPE.DEST_BUONI)
                                                 DB_Data.iTotaleAnnullato += iPrezzoUnitario * iQuantitaOrdine;
                                         }
                                         else
@@ -539,8 +539,8 @@ namespace StandFacile_DB
                                                     break;
                                                 }
 
-                                                // considera solo i gruppi cui lo sconto è applicato
-                                                if (VisDatiDlg.DiscountReportIsRequested() && !IsBitSet(iStatusScontoReceipt, DB_Data.Articolo[i].iGruppoStampa + 4) &&
+                                                // considera solo le categorie cui lo sconto è applicato
+                                                if (VisDatiDlg.DiscountReportIsRequested() && !IsBitSet(iStatusScontoReceipt, DB_Data.Articolo[i].iCategoriaArticoli + 4) &&
                                                     (VisDatiDlg.GetDiscountReportBit() == BIT_SCONTO_STD))
                                                 {
                                                     bMatch = true;
@@ -549,7 +549,7 @@ namespace StandFacile_DB
 
                                                 DB_Data.Articolo[i].iQuantitaVenduta += iQuantitaOrdine;
 
-                                                if (DB_Data.Articolo[i].iGruppoStampa != (int)DEST_TYPE.DEST_BUONI)
+                                                if (DB_Data.Articolo[i].iCategoriaArticoli != (int)DEST_TYPE.DEST_BUONI)
                                                 {
                                                     iTotaleReceipt += iPrezzoUnitario * iQuantitaOrdine;
                                                     DB_Data.iTotaleIncasso += iPrezzoUnitario * iQuantitaOrdine;
@@ -573,11 +573,11 @@ namespace StandFacile_DB
                             {
                                 DB_Data.Articolo[iLastArticoloDBIndexP1].sTipo = sTipo;
                                 DB_Data.Articolo[iLastArticoloDBIndexP1].iPrezzoUnitario = iPrezzoUnitario;
-                                DB_Data.Articolo[iLastArticoloDBIndexP1].iGruppoStampa = iGruppoStampa;
+                                DB_Data.Articolo[iLastArticoloDBIndexP1].iCategoriaArticoli = iGruppoStampa;
 
                                 if (DB_Data.bAnnullato)
                                 {
-                                    if (DB_Data.Articolo[i].iGruppoStampa != (int)DEST_TYPE.DEST_BUONI)
+                                    if (DB_Data.Articolo[i].iCategoriaArticoli != (int)DEST_TYPE.DEST_BUONI)
                                         DB_Data.iTotaleAnnullato += iPrezzoUnitario * iQuantitaOrdine;
                                 }
                                 else if (VisDatiDlg.DiscountReportIsRequested() && !IsBitSet(iStatusScontoReceipt, VisDatiDlg.GetDiscountReportBit()))
@@ -588,7 +588,7 @@ namespace StandFacile_DB
                                 {
                                     DB_Data.Articolo[iLastArticoloDBIndexP1].iQuantitaVenduta += iQuantitaOrdine;
 
-                                    if (DB_Data.Articolo[iLastArticoloDBIndexP1].iGruppoStampa != (int)DEST_TYPE.DEST_BUONI)
+                                    if (DB_Data.Articolo[iLastArticoloDBIndexP1].iCategoriaArticoli != (int)DEST_TYPE.DEST_BUONI)
                                     {
                                         DB_Data.iTotaleIncasso += iPrezzoUnitario * iQuantitaOrdine;
                                         iTotaleReceipt += iPrezzoUnitario * iQuantitaOrdine;
@@ -734,7 +734,7 @@ namespace StandFacile_DB
                             DB_Data.Articolo[i].sTipo = sTmp;
 
                         // serve a InitDispDlg che ripristina in base al Gruppo_Stampa
-                        DB_Data.Articolo[i].iGruppoStampa = readerDisp.GetInt32("iGruppo_Stampa");
+                        DB_Data.Articolo[i].iCategoriaArticoli = readerDisp.GetInt32("iGruppo_Stampa");
 
                         sTmp = readerDisp.GetString("sDisponibilita");
                         if (sTmp == "OK")
@@ -1024,7 +1024,7 @@ namespace StandFacile_DB
                             DB_Data.Articolo[iCount].iPrezzoUnitario = readerOrdine.GetInt32("iPrezzo_Unitario");
                             DB_Data.Articolo[iCount].iQuantitaOrdine = readerOrdine.GetInt32("iQuantita_Ordine");
                             DB_Data.Articolo[iCount].iIndexListino = readerOrdine.GetInt32("iIndex_Listino");
-                            DB_Data.Articolo[iCount].iGruppoStampa = readerOrdine.GetInt32("iGruppo_Stampa");
+                            DB_Data.Articolo[iCount].iCategoriaArticoli = readerOrdine.GetInt32("iGruppo_Stampa");
                             DB_Data.Articolo[iCount].iOptionsFlags = readerOrdine.GetInt32("iStatus");
 
                             sTmp = readerOrdine.GetString("sTipo_Articolo");

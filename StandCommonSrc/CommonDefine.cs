@@ -17,7 +17,7 @@ namespace StandCommonFiles
 #pragma warning disable IDE0060
 
         /// <summary>versione del Programma</summary>
-        public const String RELEASE_SW = "v5.19.2";
+        public const String RELEASE_SW = "v5.19.3";
 
         /// <summary>prefisso versione delle tabelle DB</summary>
         public const String RELEASE_DB_TBLS = "v5d";
@@ -272,7 +272,7 @@ namespace StandCommonFiles
         /// <summary>chiave che descrive se è richiesto l'uso del DB</summary>
         public const String DB_MODE_KEY = "iDB_Mode";
 
-        /// <summary>chiave che descrive se è richiesta la stampa della copia per il gruppo, ed il colore</summary>
+        /// <summary>chiave che descrive se è richiesta la stampa della copia per la categoria, ed il colore</summary>
         public const String SEL_DB_COPY_KEY = "iDB_RequestCopy{0}";
 
         /// <summary>chiave che descrive le opzioni locali di stampa generica</summary>
@@ -528,55 +528,55 @@ namespace StandCommonFiles
         };
 
         /// <summary>
-        /// indica il gruppo di stampa
+        /// indica la categoria di stampa
         /// </summary>
         public enum DEST_TYPE
         {
-            /// <summary>gruppo generico es: primi</summary>
+            /// <summary>categoria generica es: primi</summary>
             DEST_TIPO1 = 0,
-            /// <summary>gruppo generico es: secondi</summary>
+            /// <summary>categoria generica es: secondi</summary>
             DEST_TIPO2,
-            /// <summary>gruppo generico es: contorni</summary>
+            /// <summary>categoria generica es: contorni</summary>
             DEST_TIPO3,
-            /// <summary>gruppo generico es: analcolici</summary>
+            /// <summary>categoria generica es: analcolici</summary>
             DEST_TIPO4,
-            /// <summary>gruppo generico es: alcolici</summary>
+            /// <summary>categoria generica es: alcolici</summary>
             DEST_TIPO5,
-            /// <summary>gruppo generico es: dessert</summary>
+            /// <summary>categoria generica es: dessert</summary>
             DEST_TIPO6,
-            /// <summary>gruppo generico es: panini</summary>
+            /// <summary>categoria generica es: panini</summary>
             DEST_TIPO7,
-            /// <summary>gruppo generico es: caffetteria</summary>
+            /// <summary>categoria generica es: caffetteria</summary>
             DEST_TIPO8,
-            /// <summary>gruppo generico es: GRUPPO 9 (no-web)</summary>
+            /// <summary>categoria generica es: CATEGORIA 9 (no-web)</summary>
             DEST_TIPO9_NOWEB,
-            /// <summary>gruppo destinazioni singole</summary>
+            /// <summary>categoria destinazioni singole</summary>
             DEST_SINGLE,
-            /// <summary>gruppo dei contatori: non ha un prezzo significativo</summary>
+            /// <summary>categoria dei contatori: non ha un prezzo significativo</summary>
             DEST_COUNTER,
-            /// <summary>gruppo dei buoni sconto: sono articoli con prezzo negativo</summary>
+            /// <summary>categoria dei buoni sconto: sono articoli con prezzo negativo</summary>
             DEST_BUONI
         };
 
-        /// <summary>numero totale =12 dei diversi gruppi di Articoli compresi i contatori</summary>
+        /// <summary>numero totale =12 delle categorie di Articoli compresi i contatori</summary>
         public static readonly int NUM_COPIES_GRPS = Enum.GetNames(typeof(DEST_TYPE)).Length;
 
         /// <summary>
-        /// numero=10 dei gruppi di stampa separata, comprese copie singole ma esclusi i contatori<br/>
+        /// numero=10 delle categorie di Articoli separate, comprese copie singole ma esclusi i contatori<br/>
         /// corrisponde anche all'indice della stampante Locale
         /// </summary>
         public static readonly int NUM_SEP_PRINT_GROUPS = NUM_COPIES_GRPS - 2;
 
-        /// <summary>numero=14 del "gruppo di stampa virtuale" che identifica barcode di prevendita</summary>
+        /// <summary>numero=14 del "categoria di stampa virtuale" che identifica barcode di prevendita</summary>
         public static readonly int NUM_PRE_SALE_GRP = 14;
 
-        /// <summary>numero=15 del "gruppo di stampa virtuale" che identifica barcode di vendita WEB</summary>
+        /// <summary>numero=15 del "categoria di stampa virtuale" che identifica barcode di vendita WEB</summary>
         public static readonly int NUM_WEB_SALE_GRP = 15;
 
-        /// <summary>numero=9 dei gruppi di stampa con label editabile, sono i primi 9</summary>
+        /// <summary>numero=9 delle categorie di Articoli con label editabile, sono le prime 9</summary>
         public static readonly int NUM_EDIT_GROUPS = (int)DEST_TYPE.DEST_TIPO9_NOWEB + 1;
 
-        /// <summary>numero=5 dei colori dei gruppi di stampa: 0 corrisponde al trasparente</summary>
+        /// <summary>numero=5 dei colori delle categorie di Articoli: 0 corrisponde al trasparente</summary>
         public static readonly int NUM_GROUPS_COLORS = 5;
 
         /****************************************************************
@@ -714,7 +714,7 @@ namespace StandCommonFiles
 
             /// <summary>bit di iGeneralPrinterOptions per gestione stampa numero cassa inline con il numero della Receipt</summary>
             BIT_CASSA_INLINE = 8,
-            /// <summary>bit di iGeneralPrinterOptions per gestione stampa con asterischi sopra e sotto il gruppo</summary>
+            /// <summary>bit di iGeneralPrinterOptions per gestione stampa con asterischi sopra e sotto la categoria</summary>
             BIT_STARS_ON_UNDER_GROUP,
             /// <summary>bit di iGeneralPrinterOptions per gestione stampa con tavolo e nome centrati</summary>
             BIT_CENTER_TABLE_AND_NAME,
@@ -723,11 +723,7 @@ namespace StandCommonFiles
             BIT_LOGO_PRINT_ON_COPIES_REQUIRED,
 
             /// <summary>bit di iGeneralPrinterOptions per gestione stampa dei coperti anche nelle copie</summary>
-            BIT_PLACESETTS_PRINT_ON_COPIES_REQUIRED,
-
-            /// <summary>bit di iGeneralPrinterOptions per gestione stampa a 32 caratteri degli Articoli</summary>
-            BIT_CHARS32_PRINT_REQUIRED = 16,
-
+            BIT_PLACESETTS_PRINT_ON_COPIES_REQUIRED
         }
 
         /****************************************************************
@@ -738,7 +734,7 @@ namespace StandCommonFiles
         public enum LOCAL_COPIES_OPTS
         {
             /// <summary>bit di iLocalCopyOptions per gestione stampa con taglio nella copia locale Receipt</summary>
-            BIT_PRINT_GROUPS_CUT_REQUIRED = 10, // 0-9 è occupato da _pCheckBoxCopia[i]
+            BIT_PRINT_GROUPS_CUT_REQUIRED = 10, // 0-9 è occupato da _pCheckBoxCategoria[i]
 
             /// <summary>bit di iLocalCopyOptions per gestione stampa Articoli con quantità uno nella copia locale Receipt</summary>
             BIT_QUANTITYONE_PRINT_REQUIRED,
@@ -746,13 +742,13 @@ namespace StandCommonFiles
             /// <summary>bit di iLocalCopyOptions per gestione stampa di un solo Articolo nella copia locale Receipt</summary>
             BIT_SINGLEROWITEMS_PRINT_REQUIRED,
 
-            /// <summary>bit di iLocalCopyOptions per gestione stampa solo dei gruppi selezionati</summary>
+            /// <summary>bit di iLocalCopyOptions per gestione stampa solo delle categorie selezionate</summary>
             BIT_SELECTEDONLY_PRINT_REQUIRED,
 
             /// <summary>bit di iLocalCopyOptions per gestione stampa copia locale dello scontrino</summary>
             BIT_RECEIPT_LOCAL_COPY_REQUIRED,
 
-            /// <summary>bit di iLocalCopyOptions per stampa gruppi contemporanea</summary>
+            /// <summary>bit di iLocalCopyOptions per stampa contemporanea categorie</summary>
             BIT_AVOIDPRINTGROUPS_PRINT_REQUIRED,
 
             /// <summary>bit di iLocalCopyOptions per chiedere la stampa dei prezzi anche nelle copie locali</summary>
@@ -996,12 +992,12 @@ namespace StandCommonFiles
             public int iQuantita_Scaricata;
             /// <summary>Q.tà di vaschette di Patatine dello scontrino</summary>
             public int iQuantitaOrdine;
-            /// <summary>indice del Listino, solo per gruppo copie singole, serve a costruire i files necessari</summary>
+            /// <summary>indice del Listino, solo per la categoria copie singole, serve a costruire i files necessari</summary>
             public int iIndexListino;
             /// <summary>Q.tà vaschette di Patatine ancora disponibili in cucina</summary>
             public int iDisponibilita;
-            /// <summary>intero che descrive il gruppo di stampa</summary>
-            public int iGruppoStampa;
+            /// <summary>intero che descrive la categoria di stampa</summary>
+            public int iCategoriaArticoli;
             /// <summary>intero che descrive alcuni Flag per la stampa a livello di Articolo</summary>
             public int iOptionsFlags;
             /// <summary>Q.tà totale di vaschette di Patatine vendute</summary>
@@ -1021,7 +1017,7 @@ namespace StandCommonFiles
                 iQuantita_Scaricata = 0;
                 iQuantitaOrdine = 0;
                 iIndexListino = 0;
-                iGruppoStampa = 0;
+                iCategoriaArticoli = 0;
                 iOptionsFlags = 0;
                 iQuantitaVenduta = 0;
                 iQtaEsportata = 0;
@@ -1038,7 +1034,7 @@ namespace StandCommonFiles
                 iQuantita_Scaricata = TArticoloParam.iQuantita_Scaricata;
                 iQuantitaOrdine = TArticoloParam.iQuantitaOrdine;
                 iIndexListino = TArticoloParam.iIndexListino;
-                iGruppoStampa = TArticoloParam.iGruppoStampa;
+                iCategoriaArticoli = TArticoloParam.iCategoriaArticoli;
                 iOptionsFlags = TArticoloParam.iOptionsFlags;
                 iQuantitaVenduta = TArticoloParam.iQuantitaVenduta;
                 iQtaEsportata = TArticoloParam.iQtaEsportata;
@@ -1350,31 +1346,31 @@ namespace StandCommonFiles
         public static readonly String[] sConstCassaType = { "Cassa n.1 Principale", "Cassa n.2 Secondaria", "Cassa n.3 Secondaria",
                                                             "Cassa n.4 Secondaria", "Cassa n.5 Secondaria", "Cassa n.6 Secondaria" };
 
-        /// <summary>testo descrittivo dei gruppi di stampa</summary>
-        public static readonly String[] sConstGruppi = { "gruppo 1", "gruppo 2", "gruppo 3", "gruppo 4", "gruppo 5", "gruppo 6",
-                                                          "gruppo 7", "gruppo 8", "gruppo 9 (no-web)", "Copie singole", "Contatori", "Buoni sconto" };
+        /// <summary>testo descrittivo delle categorie di Articoli</summary>
+        public static readonly String[] sConstCategorie = { "categoria 1", "categoria 2", "categoria 3", "categoria 4", "categoria 5", "categoria 6",
+                                                          "categoria 7", "categoria 8", "categoria 9 (no-web)", "Copie singole", "Contatori", "Buoni sconto" };
 
-        /// <summary>testo short descrittivo dei gruppi di stampa</summary>
-        public static readonly String[] sConstGruppiShort = { "G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8", "G9", "CS", "CN", "BS" };
+        /// <summary>testo short descrittivo delle categorie di Articoli</summary>
+        public static readonly String[] sConstCategoriesShort = { "G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8", "G9", "CS", "CN", "BS" };
 
-        /// <summary>testo esteso descrittivo dei gruppi di stampa</summary>
-        public static readonly String[] sConstCopiesGroupsText =
+        /// <summary>testo esteso descrittivo delle categorie di Articoli</summary>
+        public static readonly String[] sConstCategoriesGroupsText =
         {
-            "##### COPIA GRUPPO1 #####",
-            "##### COPIA GRUPPO2 #####",
-            "##### COPIA GRUPPO3 #####",
-            "##### COPIA GRUPPO4 #####",
-            "##### COPIA GRUPPO5 #####",
-            "##### COPIA GRUPPO6 #####",
-            "##### COPIA GRUPPO7 #####",
-            "##### COPIA GRUPPO8 #####",
-            "### COPIA GRP NO WEB  ###",
+            "##### CATEGORIA N.1 #####",
+            "##### CATEGORIA N.2 #####",
+            "##### CATEGORIA N.3 #####",
+            "##### CATEGORIA N.4 #####",
+            "##### CATEGORIA N.5 #####",
+            "##### CATEGORIA N.6 #####",
+            "##### CATEGORIA N.7 #####",
+            "##### CATEGORIA N.8 #####",
+            "### CATEGORIA NO WEB  ###",
             "###   COPIE SINGOLE   ###",
             "###     CONTATORI     ###",
             "###    BUONI SCONTO   ###"
         };
 
-        /// <summary>testo esteso descrittivo dei gruppi di stampa raggruppati per colore</summary>
+        /// <summary>testo esteso descrittivo delle categorie di Articoli raggruppati per colore</summary>
         public static readonly String[] sConstColorsGroupsText =
         {
             "##### COPIA CUCINA  #####",
@@ -1503,7 +1499,7 @@ namespace StandCommonFiles
             public int iBaudRate;
 
             /// <summary>nome della stampante per il redirect della stampa copie locali</summary>
-            public String sLocalCopyPrinteRedirect;
+            public String sLocalCopyPrinterRedirect;
 
             /// <summary>stringa per gestione Service Mode</summary>
             public String sService;
@@ -1552,7 +1548,7 @@ namespace StandCommonFiles
                 iPrintInterval = 200;
                 iBaudRate = 19200;
                 sService = "";
-                sLocalCopyPrinteRedirect = "";
+                sLocalCopyPrinterRedirect = "";
                 bRcpCopyRequired = false;
                 sRcpCopyHeader = "";
                 sDatabaseName = "";

@@ -36,11 +36,11 @@ namespace StandFacile
         /// <summary>ottiene la richiesta di stampa barcode</summary>
         public static bool GetBarcodeRichiesto() { return _bBarcodeRichiesto; }
 
-        /// <summary>ottiene la spunta del gruppo di copie impostate in NetConfigDlg</summary>
+        /// <summary>ottiene la spunta della categoria impostata in NetConfigDlg</summary>
         public static bool GetCopiaGroup(int iParam)
         {
             if ((iParam >= 0) && (iParam < NUM_EDIT_GROUPS))
-                return _pCheckBoxCopia[iParam].Checked;
+                return _pCheckBoxCategoria[iParam].Checked;
             else
                 return false;
         }
@@ -49,7 +49,7 @@ namespace StandFacile
         public static bool GetStampaSoloManuale() { return _bStampaSoloManuale; }
 
         /// <summary>imposta il puntatore ai checkBox delle copie</summary>
-        static CheckBox[] _pCheckBoxCopia = new CheckBox[NUM_EDIT_GROUPS];
+        static CheckBox[] _pCheckBoxCategoria = new CheckBox[NUM_EDIT_GROUPS];
 
         TextBox[] _pTextBoxColor;
 
@@ -66,15 +66,15 @@ namespace StandFacile
 
             rNetConfigLightDlg = this;
 
-            _pCheckBoxCopia[0] = checkBoxCopia_0;
-            _pCheckBoxCopia[1] = checkBoxCopia_1;
-            _pCheckBoxCopia[2] = checkBoxCopia_2;
-            _pCheckBoxCopia[3] = checkBoxCopia_3;
-            _pCheckBoxCopia[4] = checkBoxCopia_4;
-            _pCheckBoxCopia[5] = checkBoxCopia_5;
-            _pCheckBoxCopia[6] = checkBoxCopia_6;
-            _pCheckBoxCopia[7] = checkBoxCopia_7;
-            _pCheckBoxCopia[8] = checkBoxCopia_8;
+            _pCheckBoxCategoria[0] = checkBoxCategoria_0;
+            _pCheckBoxCategoria[1] = checkBoxCategoria_1;
+            _pCheckBoxCategoria[2] = checkBoxCategoria_2;
+            _pCheckBoxCategoria[3] = checkBoxCategoria_3;
+            _pCheckBoxCategoria[4] = checkBoxCategoria_4;
+            _pCheckBoxCategoria[5] = checkBoxCategoria_5;
+            _pCheckBoxCategoria[6] = checkBoxCategoria_6;
+            _pCheckBoxCategoria[7] = checkBoxCategoria_7;
+            _pCheckBoxCategoria[8] = checkBoxCategoria_8;
 
             _pTextBoxColor[0] = textBoxColor_0;
             _pTextBoxColor[1] = textBoxColor_1;
@@ -136,19 +136,19 @@ namespace StandFacile
 
 #if STAND_ORDINI
 
-            labelGroups.Text = "Elenco gruppi di stampa: spunta e colore sono determinati dal Listino:";
+            labelGroups.Text = "Elenco categorie di stampa: spunta e colore sono determinati dal Listino:";
             labelGroups.Enabled = false;
-            panelCopies.Enabled = false; // disabilita anche tutti i _pCheckBoxCopia[i]
+            panelCopies.Enabled = false; // disabilita anche tutti i _pCheckBoxCategoria[i]
 
 #endif
 
             labelGroups.Top -= iVShift;
             panelCopies.Top -= iVShift;
             textBoxWarn.Top -= iVShift;
-            
+
             labelColors.Top -= iVShift;
 
-			btnOK.Top -= iVShift;
+            btnOK.Top -= iVShift;
             btnCancel.Top -= iVShift;
 
             rNetConfigLightDlg.Height -= iVShift;
@@ -167,7 +167,7 @@ namespace StandFacile
             {
                 _rdBaseIntf.dbCheckStatus();
 
-                // inizializza DB_Data.iGroupsColor[i], _pCheckBoxCopia[]
+                // inizializza DB_Data.iGroupsColor[i], _pCheckBoxCategoria[]
                 // ma prima bisogna chiamare dbCheckStatus();
                 NetConfigDlg_Shown(this, null);
             }
@@ -238,12 +238,12 @@ namespace StandFacile
 
             for (i = 0; i < NUM_EDIT_GROUPS; i++)
             {
-                _pCheckBoxCopia[i].BackColor = GetColor(DB_Data.iGroupsColor[i])[0];
-                _pCheckBoxCopia[i].ForeColor = GetColor(DB_Data.iGroupsColor[i])[1];
+                _pCheckBoxCategoria[i].BackColor = GetColor(DB_Data.iGroupsColor[i])[0];
+                _pCheckBoxCategoria[i].ForeColor = GetColor(DB_Data.iGroupsColor[i])[1];
 
                 if (!String.IsNullOrEmpty(DB_Data.sCopiesGroupsText[i]))
                 {
-                    _pCheckBoxCopia[i].Text = DB_Data.sCopiesGroupsText[i];
+                    _pCheckBoxCategoria[i].Text = DB_Data.sCopiesGroupsText[i];
                 }
             }
 
@@ -252,13 +252,13 @@ namespace StandFacile
                 sTmp = String.Format(SEL_DB_COPY_KEY, i);
 
 #if STAND_ORDINI
-                // per scaricare tutti i gruppi di Articoli
-                _pCheckBoxCopia[i].Checked = DB_Data.bCopiesGroupsFlag[i];
+                // per scaricare tutte le categorie di Articoli
+                _pCheckBoxCategoria[i].Checked = DB_Data.bCopiesGroupsFlag[i];
 #else
                 if ((i == (int)DEST_TYPE.DEST_TIPO1) || (i == (int)DEST_TYPE.DEST_TIPO2) || (i == (int)DEST_TYPE.DEST_TIPO3))
-                    _pCheckBoxCopia[i].Checked = ((ReadRegistry(sTmp, 1) & 0x01) == 1);
+                    _pCheckBoxCategoria[i].Checked = ((ReadRegistry(sTmp, 1) & 0x01) == 1);
                 else
-                    _pCheckBoxCopia[i].Checked = ((ReadRegistry(sTmp, 0) & 0x01) == 1);
+                    _pCheckBoxCategoria[i].Checked = ((ReadRegistry(sTmp, 0) & 0x01) == 1);
 #endif
             }
 
@@ -276,18 +276,18 @@ namespace StandFacile
 
             for (i = 0; i < NUM_EDIT_GROUPS; i++)
             {
-                if (sender == _pCheckBoxCopia[i])
+                if (sender == _pCheckBoxCategoria[i])
                 {
-                    _pCheckBoxCopia[i].Checked = !_pCheckBoxCopia[i].Checked;
+                    _pCheckBoxCategoria[i].Checked = !_pCheckBoxCategoria[i].Checked;
                     iActualIndex = i;
                     break;
                 }
             }
 
-            // estende selezione a tutti i gruppi dello stesso colore
+            // estende selezione a tutte le categorie dello stesso colore
             for (int j = 0; j < NUM_EDIT_GROUPS; j++)
                 if ((DB_Data.iGroupsColor[i] == DB_Data.iGroupsColor[j]) && (DB_Data.iGroupsColor[i] > 0) && (i != j))
-                    _pCheckBoxCopia[j].Checked = _pCheckBoxCopia[i].Checked;
+                    _pCheckBoxCategoria[j].Checked = _pCheckBoxCategoria[i].Checked;
 
 #endif
             // se è se attivo il corrispondente DB
@@ -328,7 +328,7 @@ namespace StandFacile
             for (i = 0; i < NUM_EDIT_GROUPS; i++)
             {
                 sTmpKey = String.Format(SEL_DB_COPY_KEY, i);
-                WriteRegistry(sTmpKey, _pCheckBoxCopia[i].Checked);
+                WriteRegistry(sTmpKey, _pCheckBoxCategoria[i].Checked);
             }
 #endif
 

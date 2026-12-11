@@ -54,7 +54,7 @@ namespace StandFacile
         /// http://localhost/standfacile_       php 7.4.33<br/>
         /// http://localhost/wa/standfacile_    php 8.2.xx
         /// </summary>
-        private const string _DEBUG_URL = "http://localhost/standfacile_";
+        private const string _DEBUG_URL = "http://localhost/wa/standfacile_";
 
         static bool _bStartReadRemTable, _bWebServiceRequested, _bPrimaVolta_o_ForzaCaricamentoListino, _bPrimaVoltaLog;
 

@@ -13,8 +13,6 @@ using static StandCommonFiles.ComDef;
 
 using static StandFacile.dBaseIntf;
 
-using static StandFacile.glb;
-
 namespace StandFacile
 {
     /// <summary>

@@ -160,7 +160,7 @@ namespace StandCommonFiles
         public const int WRN_TCF = 760;
         /// <summary>Record trovato ma annullato!</summary>
         public const int WRN_RAN = 770;
-        /// <summary>gruppo di stampa non è accettato</summary>
+        /// <summary>Categoria di stampa non è accettata</summary>
         public const int WRN_GNA = 775;
         /// <summary>Record non trovato !</summary>
         public const int WRN_RNF = 780;
@@ -221,7 +221,7 @@ namespace StandCommonFiles
         /// <summary>Errore impostazioni stampante</summary>
         public const int WRN_PNV = 1000;
 
-        /// <summary>Errore lunghezza del testo gruppi</summary>
+        /// <summary>Errore lunghezza del testo categorie</summary>
         public const int WRN_LTE = 1010;
 
         /// <summary>Test Item Match Not Found</summary>
@@ -455,7 +455,7 @@ namespace StandCommonFiles
                     break;
 
                 case WRN_GNA:
-                    sWrnStr = " Attenzione !\r\n\r\n il Gruppo di Articoli contenuto nel barcode: " + WrnMsg.sMsg + "\r\n\r\n non è tra quelli accettati !";
+                    sWrnStr = " Attenzione !\r\n\r\n la Categoria di Articoli contenuta nel barcode: " + WrnMsg.sMsg + "\r\n\r\n non è tra quelle accettate !";
                     break;
 
                 case WRN_DBE:
@@ -522,7 +522,7 @@ namespace StandCommonFiles
 
                 case WRN_FPI:
                     sWrnStr = "Attenzione !\r\n\r\nQuesta è una Cassa Secondaria che usa il DataBase: il file Prezzi locale verrà ignorato." +
-                            "\r\n\r\nListino, Disponibilità, impostazioni Griglia, Gruppi di stampa, verranno caricati dalla Cassa Principale !" +
+                            "\r\n\r\nListino, Disponibilità, impostazioni Griglia, Categorie di Articoli, verranno caricati dalla Cassa Principale !" +
                             "\r\n\r\nAvviare per prima la Cassa Principale e successivamente le Secondarie !";
                     break;
 

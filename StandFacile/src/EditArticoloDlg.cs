@@ -66,7 +66,7 @@ namespace StandFacile
 
             for (i = NUM_COPIES_GRPS - 1; (i >= 0); i--) // OK
             {
-                sTmp = string.Format("{0}, {1}", sConstGruppi[i], SF_Data.sCopiesGroupsText[i]);
+                sTmp = string.Format("{0}, {1}", sConstCategorie[i], SF_Data.sCopiesGroupsText[i]);
 
                 groupsCombo.Items.Insert(0, sTmp);
             }
@@ -95,7 +95,7 @@ namespace StandFacile
                 tabEditArticolo.SelectedIndex = 0;
 
                 TipoEdit.Text = _Articolo.sTipo;
-                groupsCombo.SelectedIndex = _Articolo.iGruppoStampa;
+                groupsCombo.SelectedIndex = _Articolo.iCategoriaArticoli;
 
                 if (_Articolo.iPrezzoUnitario > 0)
                     PrzEdit.Text = IntToEuro(_Articolo.iPrezzoUnitario);
@@ -193,7 +193,7 @@ namespace StandFacile
                 {
                     SF_Data.Articolo[_iPt].sTipo = "";
                     SF_Data.Articolo[_iPt].iPrezzoUnitario = 0;
-                    SF_Data.Articolo[_iPt].iGruppoStampa = 0;
+                    SF_Data.Articolo[_iPt].iCategoriaArticoli = 0;
 
                     Init(_iPt, true);
                 }
@@ -333,7 +333,7 @@ namespace StandFacile
 #pragma warning disable IDE0059
 
             iDebug1 = groupsCombo.SelectedIndex;
-            iGruppoStampa = SF_Data.Articolo[_iPt].iGruppoStampa;
+            iGruppoStampa = SF_Data.Articolo[_iPt].iCategoriaArticoli;
 
             if ((sender != null) && (sender == tabEditArticolo) && (_iPrevTab == 1))
             {
@@ -355,7 +355,7 @@ namespace StandFacile
                 sArticolo = SF_Data.Articolo[_iPt].sTipo.ToUpper().Trim();
                 bPricesEqual = (String.IsNullOrEmpty(PrzEdit.Text) && (SF_Data.Articolo[_iPt].iPrezzoUnitario == 0)) || (iPrzEdit == SF_Data.Articolo[_iPt].iPrezzoUnitario);
 
-                if (!bPricesEqual || (sArticolo != sEditText) || (groupsCombo.SelectedIndex != SF_Data.Articolo[_iPt].iGruppoStampa))
+                if (!bPricesEqual || (sArticolo != sEditText) || (groupsCombo.SelectedIndex != SF_Data.Articolo[_iPt].iCategoriaArticoli))
                     dResult = MessageBox.Show("Sei sicuro di abbandonare le modifiche fatte ?", "Attenzione !", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
             }
 
@@ -586,17 +586,17 @@ namespace StandFacile
                 {
                     SF_Data.Articolo[_iPt].sTipo = TipoEdit.Text;
                     SF_Data.Articolo[_iPt].iPrezzoUnitario = iPrz;
-                    SF_Data.Articolo[_iPt].iGruppoStampa = groupsCombo.SelectedIndex;
+                    SF_Data.Articolo[_iPt].iCategoriaArticoli = groupsCombo.SelectedIndex;
 
-                    sTmp = String.Format("EditArticoloDlg BtnSalva_Click, Articolo {0}, iPrezzoUnitario {1}, iGruppoStampa {2}",
+                    sTmp = String.Format("EditArticoloDlg BtnSalva_Click, Articolo {0}, iPrezzoUnitario {1}, iCategoriaArticoli {2}",
                         SF_Data.Articolo[_iPt].sTipo, iPrz, groupsCombo.SelectedIndex);
                 }
                 else
                 {
                     // SF_Data.Articolo[_iPt].sTipo = TipoEdit.Text;                        // non cambia
                     SF_Data.Articolo[MAX_ITEMS_NUM - 1].iPrezzoUnitario = iPrz;          // cambia
-                                                                                         // SF_Data.Articolo[_iPt].iGruppoStampa = groupsCombo.SelectedIndex;    // non cambia
-                    sTmp = String.Format("EditArticoloDlg BtnSalva_Click, Articolo {0}, iPrezzoUnitario {1}, iGruppoStampa {2}",
+                                                                                         // SF_Data.Articolo[_iPt].iCategoriaArticoli = groupsCombo.SelectedIndex;    // non cambia
+                    sTmp = String.Format("EditArticoloDlg BtnSalva_Click, Articolo {0}, iPrezzoUnitario {1}, iCategoriaArticoli {2}",
                         SF_Data.Articolo[MAX_ITEMS_NUM - 1].sTipo, iPrz, groupsCombo.SelectedIndex);
                 }
 

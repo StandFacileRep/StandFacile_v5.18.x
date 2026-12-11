@@ -44,7 +44,7 @@ namespace StandFacile
         /// <summary>registro: stringa del modello della stampante per le copie</summary>
         public const string WIN_CPY_PRINTER_MODEL_KEY = "sWinPrinterModel_{0}";
 
-        /// <summary>registro: chiave per gestione disponibilità iniziale dei gruppi di Articoli</summary>
+        /// <summary>registro: chiave per gestione disponibilità iniziale delle categorie di Articoli</summary>
         public const string DISP_GROUP_KEY = "iDispGroups";
 
         /// <summary>registro: numero della cassa</summary>
@@ -261,7 +261,7 @@ namespace StandFacile
         /// <summary>timeout per il reset del bottone di stampa scontrino</summary>
         public const int TIMEOUT_PRINT_RESET = 4 * 5;
 
-        /// <summary>massima dimensione delle stringhe come 'COPIA GRUPPO1' ...</summary>
+        /// <summary>massima dimensione delle stringhe come 'CATEGORIA N.1' ...</summary>
         public const int MIN_COPIES_CHARS = 5;
 
         /// <summary>max caratteri delle intestazioni TABs</summary>
@@ -293,7 +293,7 @@ namespace StandFacile
             /// <summary>causale dello sconto</summary>
             public string[] sScontoText;
 
-            /// <summary>flag sconto per gruppi</summary>
+            /// <summary>flag sconto per categorie</summary>
             public bool[] bScontoGruppo;
 
             /// <summary>costruttore</summary>

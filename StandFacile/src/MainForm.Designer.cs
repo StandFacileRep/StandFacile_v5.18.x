@@ -450,104 +450,104 @@
             // MnuExpert
             // 
             this.MnuExpert.Name = "MnuExpert";
-            this.MnuExpert.Size = new System.Drawing.Size(346, 22);
+            this.MnuExpert.Size = new System.Drawing.Size(363, 22);
             this.MnuExpert.Text = "S&blocco con password (chiesto solo una volta)";
             this.MnuExpert.Click += new System.EventHandler(this.MnuEsperto_Click);
             // 
             // I1
             // 
             this.I1.Name = "I1";
-            this.I1.Size = new System.Drawing.Size(343, 6);
+            this.I1.Size = new System.Drawing.Size(360, 6);
             // 
             // MnuSetupNetwork
             // 
             this.MnuSetupNetwork.Name = "MnuSetupNetwork";
-            this.MnuSetupNetwork.Size = new System.Drawing.Size(346, 22);
+            this.MnuSetupNetwork.Size = new System.Drawing.Size(363, 22);
             this.MnuSetupNetwork.Text = "Configurazione &Rete ...";
             this.MnuSetupNetwork.Click += new System.EventHandler(this.MnuConfigurazioneRete_Click);
             // 
             // MnuSetupLocalCopies
             // 
             this.MnuSetupLocalCopies.Name = "MnuSetupLocalCopies";
-            this.MnuSetupLocalCopies.Size = new System.Drawing.Size(346, 22);
+            this.MnuSetupLocalCopies.Size = new System.Drawing.Size(363, 22);
             this.MnuSetupLocalCopies.Text = "Configurazione &Scontrino e Copie locali ...";
             this.MnuSetupLocalCopies.Click += new System.EventHandler(this.MnuSetupLocalCopies_Click);
             // 
             // MnuSetupNetworkCopies
             // 
             this.MnuSetupNetworkCopies.Name = "MnuSetupNetworkCopies";
-            this.MnuSetupNetworkCopies.Size = new System.Drawing.Size(346, 22);
-            this.MnuSetupNetworkCopies.Text = "Configurazione Gruppi di Articoli e &Copie in rete ...";
+            this.MnuSetupNetworkCopies.Size = new System.Drawing.Size(363, 22);
+            this.MnuSetupNetworkCopies.Text = "Configurazione Categorie di Articoli e &Copie in rete ...";
             this.MnuSetupNetworkCopies.Click += new System.EventHandler(this.MnuSetupNetworkCopies_Click);
             // 
             // MnuSetupGenPrinter
             // 
             this.MnuSetupGenPrinter.Name = "MnuSetupGenPrinter";
-            this.MnuSetupGenPrinter.Size = new System.Drawing.Size(346, 22);
+            this.MnuSetupGenPrinter.Size = new System.Drawing.Size(363, 22);
             this.MnuSetupGenPrinter.Text = "Configurazioni G&eneriche di Stampa ...";
             this.MnuSetupGenPrinter.Click += new System.EventHandler(this.MnuImpostaStampanteGenerica_Click);
             // 
             // MnuSetupWinPrinter
             // 
             this.MnuSetupWinPrinter.Name = "MnuSetupWinPrinter";
-            this.MnuSetupWinPrinter.Size = new System.Drawing.Size(346, 22);
+            this.MnuSetupWinPrinter.Size = new System.Drawing.Size(363, 22);
             this.MnuSetupWinPrinter.Text = "Configurazione S&tampante Scontrino ...";
             this.MnuSetupWinPrinter.Click += new System.EventHandler(this.MnuSetupWinPrinter_Click);
             // 
             // MnuSetupLegacyPrinter
             // 
             this.MnuSetupLegacyPrinter.Name = "MnuSetupLegacyPrinter";
-            this.MnuSetupLegacyPrinter.Size = new System.Drawing.Size(346, 22);
+            this.MnuSetupLegacyPrinter.Size = new System.Drawing.Size(363, 22);
             this.MnuSetupLegacyPrinter.Text = "Configurazione Stam&pante Legacy ...";
             this.MnuSetupLegacyPrinter.Click += new System.EventHandler(this.MnuSetupLegacyPrinter_Click);
             // 
             // I2
             // 
             this.I2.Name = "I2";
-            this.I2.Size = new System.Drawing.Size(343, 6);
+            this.I2.Size = new System.Drawing.Size(360, 6);
             // 
             // MnuSetupOptions
             // 
             this.MnuSetupOptions.Name = "MnuSetupOptions";
-            this.MnuSetupOptions.Size = new System.Drawing.Size(346, 22);
+            this.MnuSetupOptions.Size = new System.Drawing.Size(363, 22);
             this.MnuSetupOptions.Text = "&Opzioni varie ...";
             this.MnuSetupOptions.Click += new System.EventHandler(this.MnuSetupOptions_Click);
             // 
             // MnuChangePassword
             // 
             this.MnuChangePassword.Name = "MnuChangePassword";
-            this.MnuChangePassword.Size = new System.Drawing.Size(346, 22);
+            this.MnuChangePassword.Size = new System.Drawing.Size(363, 22);
             this.MnuChangePassword.Text = "&Modifica password ...";
             this.MnuChangePassword.Click += new System.EventHandler(this.MnuChangePassword_Click);
             // 
             // I3
             // 
             this.I3.Name = "I3";
-            this.I3.Size = new System.Drawing.Size(343, 6);
+            this.I3.Size = new System.Drawing.Size(360, 6);
             // 
             // MnuSetupHeader
             // 
             this.MnuSetupHeader.Name = "MnuSetupHeader";
-            this.MnuSetupHeader.Size = new System.Drawing.Size(346, 22);
+            this.MnuSetupHeader.Size = new System.Drawing.Size(363, 22);
             this.MnuSetupHeader.Text = "Intestazione / &Piè pagina ...";
             this.MnuSetupHeader.Click += new System.EventHandler(this.MnuSetupHeader_Click);
             // 
             // MnuSetupTabsGrid
             // 
             this.MnuSetupTabsGrid.Name = "MnuSetupTabsGrid";
-            this.MnuSetupTabsGrid.Size = new System.Drawing.Size(346, 22);
+            this.MnuSetupTabsGrid.Size = new System.Drawing.Size(363, 22);
             this.MnuSetupTabsGrid.Text = "Dimensioni &Griglia, Modo Touch, Tabs ...";
             this.MnuSetupTabsGrid.Click += new System.EventHandler(this.MnuSetupDimGrid_Click);
             // 
             // I4
             // 
             this.I4.Name = "I4";
-            this.I4.Size = new System.Drawing.Size(343, 6);
+            this.I4.Size = new System.Drawing.Size(360, 6);
             // 
             // MnuFileDiConfigurazione
             // 
             this.MnuFileDiConfigurazione.Name = "MnuFileDiConfigurazione";
-            this.MnuFileDiConfigurazione.Size = new System.Drawing.Size(346, 22);
+            this.MnuFileDiConfigurazione.Size = new System.Drawing.Size(363, 22);
             this.MnuFileDiConfigurazione.Text = "&File di configurazione ...";
             this.MnuFileDiConfigurazione.Click += new System.EventHandler(this.MnuFileDiConfigurazione_Click);
             // 
@@ -555,7 +555,7 @@
             // 
             this.MnuSetupPricelist.CheckOnClick = true;
             this.MnuSetupPricelist.Name = "MnuSetupPricelist";
-            this.MnuSetupPricelist.Size = new System.Drawing.Size(346, 22);
+            this.MnuSetupPricelist.Size = new System.Drawing.Size(363, 22);
             this.MnuSetupPricelist.Text = "&Listino Prezzi";
             this.MnuSetupPricelist.Click += new System.EventHandler(this.MnuSetupListino_Click);
             // 

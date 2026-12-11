@@ -58,7 +58,7 @@ namespace StandFacile
                 _ArticoliPrimaColonna[i].iQuantita_Scaricata = 0;
                 _ArticoliPrimaColonna[i].iQuantitaOrdine = 0;
                 _ArticoliPrimaColonna[i].iIndexListino = 0;
-                _ArticoliPrimaColonna[i].iGruppoStampa = 0;
+                _ArticoliPrimaColonna[i].iCategoriaArticoli = 0;
                 _ArticoliPrimaColonna[i].iQuantitaVenduta = 0;
                 _ArticoliPrimaColonna[i].iQtaEsportata = 0;
                 _ArticoliPrimaColonna[i].iDisponibilita = DISP_OK;
@@ -279,7 +279,7 @@ namespace StandFacile
 #if STANDFACILE
                                 (!String.IsNullOrEmpty(DB_Data.Articolo[i].sTipo) && OptionsDlg._rOptionsDlg.GetZeroPriceEnabled()) ||
 #endif
-                                (DB_Data.Articolo[i].iGruppoStampa == (int)DEST_TYPE.DEST_COUNTER))
+                                (DB_Data.Articolo[i].iCategoriaArticoli == (int)DEST_TYPE.DEST_COUNTER))
                             {
                                 if (DB_Data.Articolo[i].iDisponibilita == DISP_OK)
                                     sDisp = "OK";
@@ -290,7 +290,7 @@ namespace StandFacile
                                 {
                                     iUpperLimit = _iLastArticoloIndexP1;
 
-                                    if (DB_Data.Articolo[i].iGruppoStampa == (int)DEST_TYPE.DEST_BUONI)
+                                    if (DB_Data.Articolo[i].iCategoriaArticoli == (int)DEST_TYPE.DEST_BUONI)
                                         sDataArray[XLS_VOFFSET + j, 1] = _ArticoliPrimaColonna[j].sTipo + " (*)";
                                     else
                                         sDataArray[XLS_VOFFSET + j, 1] = _ArticoliPrimaColonna[j].sTipo;
@@ -300,7 +300,7 @@ namespace StandFacile
 
                                 sDataArray[XLS_VOFFSET + j, iColumn + 3] = DB_Data.Articolo[i].iQuantitaVenduta.ToString();
 
-                                if (DB_Data.Articolo[i].iGruppoStampa == (int)DEST_TYPE.DEST_COUNTER)
+                                if (DB_Data.Articolo[i].iCategoriaArticoli == (int)DEST_TYPE.DEST_COUNTER)
                                 {
                                     if (DB_Data.Articolo[i].sTipo == _COPERTO)
                                         sDataArray[XLS_VOFFSET + j, iColumn + 4] = IntToEuro(DB_Data.Articolo[i].iPrezzoUnitario * DB_Data.Articolo[i].iQuantitaVenduta);
@@ -309,7 +309,7 @@ namespace StandFacile
                                 }
                                 else
                                 {
-                                    if (DB_Data.Articolo[i].iGruppoStampa == (int)DEST_TYPE.DEST_BUONI)
+                                    if (DB_Data.Articolo[i].iCategoriaArticoli == (int)DEST_TYPE.DEST_BUONI)
                                         sDataArray[XLS_VOFFSET + j, iColumn + 4] = IntToEuro(-DB_Data.Articolo[i].iPrezzoUnitario * DB_Data.Articolo[i].iQuantitaVenduta);
                                     else
                                         sDataArray[XLS_VOFFSET + j, iColumn + 4] = IntToEuro(DB_Data.Articolo[i].iPrezzoUnitario * DB_Data.Articolo[i].iQuantitaVenduta);
@@ -817,7 +817,7 @@ namespace StandFacile
                             {
                                 iTotaleParz = DB_Data.Articolo[j].iPrezzoUnitario * DB_Data.Articolo[j].iQuantitaOrdine;
 
-                                if (DB_Data.Articolo[j].iGruppoStampa == (int)DEST_TYPE.DEST_BUONI)
+                                if (DB_Data.Articolo[j].iCategoriaArticoli == (int)DEST_TYPE.DEST_BUONI)
                                 {
                                     bBuoniApplicati = true;
 

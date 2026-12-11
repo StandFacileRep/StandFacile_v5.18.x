@@ -38,7 +38,7 @@ namespace StandFacileTests
 
             // Arrange
             DB_Data.Articolo[10].iQuantitaOrdine = 10;
-            DB_Data.Articolo[10].iGruppoStampa = 2;// _bSomethingInto_GrpToPrint[2] = true;
+            DB_Data.Articolo[10].iCategoriaArticoli = 2;// _bSomethingInto_GrpToPrint[2] = true;
 
             DB_Data.iGroupsColor[0] = 0;
             DB_Data.iGroupsColor[1] = 1; // _bSomethingInto_ClrToPrint[1] = true;
@@ -68,7 +68,7 @@ namespace StandFacileTests
 
             // Arrange
             DB_Data.Articolo[10].iQuantitaOrdine = 10;
-            DB_Data.Articolo[10].iGruppoStampa = 2;// _bSomethingInto_GrpToPrint[2] = true;
+            DB_Data.Articolo[10].iCategoriaArticoli = 2;// _bSomethingInto_GrpToPrint[2] = true;
 
             DB_Data.Articolo[10].bLocalAlreadyPrinted = true; // per esito false
 
@@ -128,10 +128,10 @@ namespace StandFacileTests
 
             // Arrange
             DB_Data.Articolo[10].iQuantitaOrdine = 10;
-            DB_Data.Articolo[10].iGruppoStampa = 2;
+            DB_Data.Articolo[10].iCategoriaArticoli = 2;
 
             DB_Data.Articolo[12].iQuantitaOrdine = 10;
-            DB_Data.Articolo[12].iGruppoStampa = 3;
+            DB_Data.Articolo[12].iCategoriaArticoli = 3;
 
             // Act
             CheckSomethingToPrint(_bSomethingInto_GrpToPrint, _bSomethingInto_ClrToPrint, DB_Data, false);
@@ -158,7 +158,7 @@ namespace StandFacileTests
 
             // Arrange
             DB_Data.Articolo[12].iQuantitaOrdine = 10;
-            DB_Data.Articolo[12].iGruppoStampa = 3;
+            DB_Data.Articolo[12].iCategoriaArticoli = 3;
 
             // Act
             CheckSomethingToPrint(_bSomethingInto_GrpToPrint, _bSomethingInto_ClrToPrint, DB_Data, false);
@@ -183,10 +183,10 @@ namespace StandFacileTests
 
             // Arrange
             DB_Data.Articolo[10].iQuantitaOrdine = 8;
-            DB_Data.Articolo[10].iGruppoStampa = 3;
+            DB_Data.Articolo[10].iCategoriaArticoli = 3;
 
             DB_Data.Articolo[12].iQuantitaOrdine = 10;
-            DB_Data.Articolo[12].iGruppoStampa = 3;
+            DB_Data.Articolo[12].iCategoriaArticoli = 3;
 
             // Act
             bResult = CheckLastItemToPrint_OnSameGroup(DB_Data, 3, 10);
@@ -212,11 +212,11 @@ namespace StandFacileTests
             bScontoGruppo[2] = true;
             bScontoGruppo[3] = true;
 
-            DB_Data.Articolo[10].iGruppoStampa = 2;
+            DB_Data.Articolo[10].iCategoriaArticoli = 2;
             DB_Data.Articolo[10].iQuantitaOrdine = 8;
             DB_Data.Articolo[10].iPrezzoUnitario = 240;
 
-            DB_Data.Articolo[12].iGruppoStampa = 3;
+            DB_Data.Articolo[12].iCategoriaArticoli = 3;
             DB_Data.Articolo[12].iQuantitaOrdine = 10;
             DB_Data.Articolo[12].iPrezzoUnitario = 1200;
 
@@ -224,8 +224,8 @@ namespace StandFacileTests
             bResult = TicketScontatoStdIsGood(DB_Data, bScontoGruppo);
             Assert.IsTrue(bResult);
 
-            DB_Data.Articolo[10].iGruppoStampa = 1;
-            DB_Data.Articolo[12].iGruppoStampa = 1;
+            DB_Data.Articolo[10].iCategoriaArticoli = 1;
+            DB_Data.Articolo[12].iCategoriaArticoli = 1;
 
             bResult = TicketScontatoStdIsGood(DB_Data, bScontoGruppo);
             Assert.IsFalse(bResult);

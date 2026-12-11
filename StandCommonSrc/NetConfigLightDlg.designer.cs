@@ -35,12 +35,12 @@
             this.btnOK = new System.Windows.Forms.Button();
             this.label1 = new System.Windows.Forms.Label();
             this.labelGroups = new System.Windows.Forms.Label();
-            this.checkBoxCopia_0 = new System.Windows.Forms.CheckBox();
-            this.checkBoxCopia_1 = new System.Windows.Forms.CheckBox();
-            this.checkBoxCopia_2 = new System.Windows.Forms.CheckBox();
-            this.checkBoxCopia_3 = new System.Windows.Forms.CheckBox();
-            this.checkBoxCopia_4 = new System.Windows.Forms.CheckBox();
-            this.checkBoxCopia_5 = new System.Windows.Forms.CheckBox();
+            this.checkBoxCategoria_0 = new System.Windows.Forms.CheckBox();
+            this.checkBoxCategoria_1 = new System.Windows.Forms.CheckBox();
+            this.checkBoxCategoria_2 = new System.Windows.Forms.CheckBox();
+            this.checkBoxCategoria_3 = new System.Windows.Forms.CheckBox();
+            this.checkBoxCategoria_4 = new System.Windows.Forms.CheckBox();
+            this.checkBoxCategoria_5 = new System.Windows.Forms.CheckBox();
             this.label3 = new System.Windows.Forms.Label();
             this.dbPasswordEdit = new System.Windows.Forms.TextBox();
             this.label2 = new System.Windows.Forms.Label();
@@ -48,9 +48,9 @@
             this.checkBoxBarcode = new System.Windows.Forms.CheckBox();
             this.checkBox_StampaManuale = new System.Windows.Forms.CheckBox();
             this.panelCopies = new System.Windows.Forms.Panel();
-            this.checkBoxCopia_8 = new System.Windows.Forms.CheckBox();
-            this.checkBoxCopia_7 = new System.Windows.Forms.CheckBox();
-            this.checkBoxCopia_6 = new System.Windows.Forms.CheckBox();
+            this.checkBoxCategoria_8 = new System.Windows.Forms.CheckBox();
+            this.checkBoxCategoria_7 = new System.Windows.Forms.CheckBox();
+            this.checkBoxCategoria_6 = new System.Windows.Forms.CheckBox();
             this.textBoxColor_3 = new System.Windows.Forms.TextBox();
             this.labelColors = new System.Windows.Forms.Label();
             this.textBoxColor_2 = new System.Windows.Forms.TextBox();
@@ -122,85 +122,85 @@
             this.labelGroups.Name = "labelGroups";
             this.labelGroups.Size = new System.Drawing.Size(464, 16);
             this.labelGroups.TabIndex = 5;
-            this.labelGroups.Text = "Spunta i gruppi da stampare, il colore è determinato esclusivamente dal Listino:";
+            this.labelGroups.Text = "Spunta le categorie da stampare, il colore è determinato esclusivamente dal Listino:";
             // 
-            // checkBoxCopia_0
+            // checkBoxCategoria_0
             // 
-            this.checkBoxCopia_0.AutoCheck = false;
-            this.checkBoxCopia_0.AutoSize = true;
-            this.checkBoxCopia_0.Font = new System.Drawing.Font("Tahoma", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.checkBoxCopia_0.Location = new System.Drawing.Point(21, 10);
-            this.checkBoxCopia_0.Name = "checkBoxCopia_0";
-            this.checkBoxCopia_0.Size = new System.Drawing.Size(218, 20);
-            this.checkBoxCopia_0.TabIndex = 6;
-            this.checkBoxCopia_0.Text = "##### COPIA GRUPPO1 #####";
-            this.checkBoxCopia_0.UseVisualStyleBackColor = true;
-            this.checkBoxCopia_0.MouseClick += new System.Windows.Forms.MouseEventHandler(this.CheckBoxCopia_MouseClick);
+            this.checkBoxCategoria_0.AutoCheck = false;
+            this.checkBoxCategoria_0.AutoSize = true;
+            this.checkBoxCategoria_0.Font = new System.Drawing.Font("Tahoma", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.checkBoxCategoria_0.Location = new System.Drawing.Point(21, 10);
+            this.checkBoxCategoria_0.Name = "checkBoxCategoria_0";
+            this.checkBoxCategoria_0.Size = new System.Drawing.Size(218, 20);
+            this.checkBoxCategoria_0.TabIndex = 6;
+            this.checkBoxCategoria_0.Text = "##### CATEGORIA N.1 #####";
+            this.checkBoxCategoria_0.UseVisualStyleBackColor = true;
+            this.checkBoxCategoria_0.MouseClick += new System.Windows.Forms.MouseEventHandler(this.CheckBoxCopia_MouseClick);
             // 
-            // checkBoxCopia_1
+            // checkBoxCategoria_1
             // 
-            this.checkBoxCopia_1.AutoCheck = false;
-            this.checkBoxCopia_1.AutoSize = true;
-            this.checkBoxCopia_1.Font = new System.Drawing.Font("Tahoma", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.checkBoxCopia_1.Location = new System.Drawing.Point(21, 38);
-            this.checkBoxCopia_1.Name = "checkBoxCopia_1";
-            this.checkBoxCopia_1.Size = new System.Drawing.Size(218, 20);
-            this.checkBoxCopia_1.TabIndex = 7;
-            this.checkBoxCopia_1.Text = "##### COPIA GRUPPO2 #####";
-            this.checkBoxCopia_1.UseVisualStyleBackColor = true;
-            this.checkBoxCopia_1.MouseClick += new System.Windows.Forms.MouseEventHandler(this.CheckBoxCopia_MouseClick);
+            this.checkBoxCategoria_1.AutoCheck = false;
+            this.checkBoxCategoria_1.AutoSize = true;
+            this.checkBoxCategoria_1.Font = new System.Drawing.Font("Tahoma", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.checkBoxCategoria_1.Location = new System.Drawing.Point(21, 38);
+            this.checkBoxCategoria_1.Name = "checkBoxCategoria_1";
+            this.checkBoxCategoria_1.Size = new System.Drawing.Size(218, 20);
+            this.checkBoxCategoria_1.TabIndex = 7;
+            this.checkBoxCategoria_1.Text = "##### CATEGORIA N.2 #####";
+            this.checkBoxCategoria_1.UseVisualStyleBackColor = true;
+            this.checkBoxCategoria_1.MouseClick += new System.Windows.Forms.MouseEventHandler(this.CheckBoxCopia_MouseClick);
             // 
-            // checkBoxCopia_2
+            // checkBoxCategoria_2
             // 
-            this.checkBoxCopia_2.AutoCheck = false;
-            this.checkBoxCopia_2.AutoSize = true;
-            this.checkBoxCopia_2.Font = new System.Drawing.Font("Tahoma", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.checkBoxCopia_2.Location = new System.Drawing.Point(21, 66);
-            this.checkBoxCopia_2.Name = "checkBoxCopia_2";
-            this.checkBoxCopia_2.Size = new System.Drawing.Size(218, 20);
-            this.checkBoxCopia_2.TabIndex = 8;
-            this.checkBoxCopia_2.Text = "##### COPIA GRUPPO3 #####";
-            this.checkBoxCopia_2.UseVisualStyleBackColor = true;
-            this.checkBoxCopia_2.MouseClick += new System.Windows.Forms.MouseEventHandler(this.CheckBoxCopia_MouseClick);
+            this.checkBoxCategoria_2.AutoCheck = false;
+            this.checkBoxCategoria_2.AutoSize = true;
+            this.checkBoxCategoria_2.Font = new System.Drawing.Font("Tahoma", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.checkBoxCategoria_2.Location = new System.Drawing.Point(21, 66);
+            this.checkBoxCategoria_2.Name = "checkBoxCategoria_2";
+            this.checkBoxCategoria_2.Size = new System.Drawing.Size(218, 20);
+            this.checkBoxCategoria_2.TabIndex = 8;
+            this.checkBoxCategoria_2.Text = "##### CATEGORIA N.3 #####";
+            this.checkBoxCategoria_2.UseVisualStyleBackColor = true;
+            this.checkBoxCategoria_2.MouseClick += new System.Windows.Forms.MouseEventHandler(this.CheckBoxCopia_MouseClick);
             // 
-            // checkBoxCopia_3
+            // checkBoxCategoria_3
             // 
-            this.checkBoxCopia_3.AutoCheck = false;
-            this.checkBoxCopia_3.AutoSize = true;
-            this.checkBoxCopia_3.Font = new System.Drawing.Font("Tahoma", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.checkBoxCopia_3.Location = new System.Drawing.Point(21, 94);
-            this.checkBoxCopia_3.Name = "checkBoxCopia_3";
-            this.checkBoxCopia_3.Size = new System.Drawing.Size(218, 20);
-            this.checkBoxCopia_3.TabIndex = 9;
-            this.checkBoxCopia_3.Text = "##### COPIA GRUPPO4 #####";
-            this.checkBoxCopia_3.UseVisualStyleBackColor = true;
-            this.checkBoxCopia_3.MouseClick += new System.Windows.Forms.MouseEventHandler(this.CheckBoxCopia_MouseClick);
+            this.checkBoxCategoria_3.AutoCheck = false;
+            this.checkBoxCategoria_3.AutoSize = true;
+            this.checkBoxCategoria_3.Font = new System.Drawing.Font("Tahoma", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.checkBoxCategoria_3.Location = new System.Drawing.Point(21, 94);
+            this.checkBoxCategoria_3.Name = "checkBoxCategoria_3";
+            this.checkBoxCategoria_3.Size = new System.Drawing.Size(218, 20);
+            this.checkBoxCategoria_3.TabIndex = 9;
+            this.checkBoxCategoria_3.Text = "##### CATEGORIA N.4 #####";
+            this.checkBoxCategoria_3.UseVisualStyleBackColor = true;
+            this.checkBoxCategoria_3.MouseClick += new System.Windows.Forms.MouseEventHandler(this.CheckBoxCopia_MouseClick);
             // 
-            // checkBoxCopia_4
+            // checkBoxCategoria_4
             // 
-            this.checkBoxCopia_4.AutoCheck = false;
-            this.checkBoxCopia_4.AutoSize = true;
-            this.checkBoxCopia_4.Font = new System.Drawing.Font("Tahoma", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.checkBoxCopia_4.Location = new System.Drawing.Point(21, 124);
-            this.checkBoxCopia_4.Name = "checkBoxCopia_4";
-            this.checkBoxCopia_4.Size = new System.Drawing.Size(218, 20);
-            this.checkBoxCopia_4.TabIndex = 10;
-            this.checkBoxCopia_4.Text = "##### COPIA GRUPPO5 #####";
-            this.checkBoxCopia_4.UseVisualStyleBackColor = true;
-            this.checkBoxCopia_4.MouseClick += new System.Windows.Forms.MouseEventHandler(this.CheckBoxCopia_MouseClick);
+            this.checkBoxCategoria_4.AutoCheck = false;
+            this.checkBoxCategoria_4.AutoSize = true;
+            this.checkBoxCategoria_4.Font = new System.Drawing.Font("Tahoma", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.checkBoxCategoria_4.Location = new System.Drawing.Point(21, 124);
+            this.checkBoxCategoria_4.Name = "checkBoxCategoria_4";
+            this.checkBoxCategoria_4.Size = new System.Drawing.Size(218, 20);
+            this.checkBoxCategoria_4.TabIndex = 10;
+            this.checkBoxCategoria_4.Text = "##### CATEGORIA N.5 #####";
+            this.checkBoxCategoria_4.UseVisualStyleBackColor = true;
+            this.checkBoxCategoria_4.MouseClick += new System.Windows.Forms.MouseEventHandler(this.CheckBoxCopia_MouseClick);
             // 
-            // checkBoxCopia_5
+            // checkBoxCategoria_5
             // 
-            this.checkBoxCopia_5.AutoCheck = false;
-            this.checkBoxCopia_5.AutoSize = true;
-            this.checkBoxCopia_5.Font = new System.Drawing.Font("Tahoma", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.checkBoxCopia_5.Location = new System.Drawing.Point(268, 10);
-            this.checkBoxCopia_5.Name = "checkBoxCopia_5";
-            this.checkBoxCopia_5.Size = new System.Drawing.Size(218, 20);
-            this.checkBoxCopia_5.TabIndex = 11;
-            this.checkBoxCopia_5.Text = "##### COPIA GRUPPO6 #####";
-            this.checkBoxCopia_5.UseVisualStyleBackColor = true;
-            this.checkBoxCopia_5.MouseClick += new System.Windows.Forms.MouseEventHandler(this.CheckBoxCopia_MouseClick);
+            this.checkBoxCategoria_5.AutoCheck = false;
+            this.checkBoxCategoria_5.AutoSize = true;
+            this.checkBoxCategoria_5.Font = new System.Drawing.Font("Tahoma", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.checkBoxCategoria_5.Location = new System.Drawing.Point(268, 10);
+            this.checkBoxCategoria_5.Name = "checkBoxCategoria_5";
+            this.checkBoxCategoria_5.Size = new System.Drawing.Size(218, 20);
+            this.checkBoxCategoria_5.TabIndex = 11;
+            this.checkBoxCategoria_5.Text = "##### CATEGORIA N.6 #####";
+            this.checkBoxCategoria_5.UseVisualStyleBackColor = true;
+            this.checkBoxCategoria_5.MouseClick += new System.Windows.Forms.MouseEventHandler(this.CheckBoxCopia_MouseClick);
             // 
             // label3
             // 
@@ -268,58 +268,58 @@
             // panelCopies
             // 
             this.panelCopies.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.panelCopies.Controls.Add(this.checkBoxCopia_8);
-            this.panelCopies.Controls.Add(this.checkBoxCopia_7);
-            this.panelCopies.Controls.Add(this.checkBoxCopia_6);
-            this.panelCopies.Controls.Add(this.checkBoxCopia_5);
-            this.panelCopies.Controls.Add(this.checkBoxCopia_4);
-            this.panelCopies.Controls.Add(this.checkBoxCopia_3);
-            this.panelCopies.Controls.Add(this.checkBoxCopia_2);
-            this.panelCopies.Controls.Add(this.checkBoxCopia_1);
-            this.panelCopies.Controls.Add(this.checkBoxCopia_0);
+            this.panelCopies.Controls.Add(this.checkBoxCategoria_8);
+            this.panelCopies.Controls.Add(this.checkBoxCategoria_7);
+            this.panelCopies.Controls.Add(this.checkBoxCategoria_6);
+            this.panelCopies.Controls.Add(this.checkBoxCategoria_5);
+            this.panelCopies.Controls.Add(this.checkBoxCategoria_4);
+            this.panelCopies.Controls.Add(this.checkBoxCategoria_3);
+            this.panelCopies.Controls.Add(this.checkBoxCategoria_2);
+            this.panelCopies.Controls.Add(this.checkBoxCategoria_1);
+            this.panelCopies.Controls.Add(this.checkBoxCategoria_0);
             this.panelCopies.Location = new System.Drawing.Point(19, 223);
             this.panelCopies.Name = "panelCopies";
             this.panelCopies.Size = new System.Drawing.Size(496, 154);
             this.panelCopies.TabIndex = 19;
             // 
-            // checkBoxCopia_8
+            // checkBoxCategoria_8
             // 
-            this.checkBoxCopia_8.AutoCheck = false;
-            this.checkBoxCopia_8.AutoSize = true;
-            this.checkBoxCopia_8.Font = new System.Drawing.Font("Tahoma", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.checkBoxCopia_8.Location = new System.Drawing.Point(268, 94);
-            this.checkBoxCopia_8.Name = "checkBoxCopia_8";
-            this.checkBoxCopia_8.Size = new System.Drawing.Size(218, 20);
-            this.checkBoxCopia_8.TabIndex = 12;
-            this.checkBoxCopia_8.Text = "##### COPIA GRUPPO9 #####";
-            this.checkBoxCopia_8.UseVisualStyleBackColor = true;
-            this.checkBoxCopia_8.MouseClick += new System.Windows.Forms.MouseEventHandler(this.CheckBoxCopia_MouseClick);
+            this.checkBoxCategoria_8.AutoCheck = false;
+            this.checkBoxCategoria_8.AutoSize = true;
+            this.checkBoxCategoria_8.Font = new System.Drawing.Font("Tahoma", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.checkBoxCategoria_8.Location = new System.Drawing.Point(268, 94);
+            this.checkBoxCategoria_8.Name = "checkBoxCategoria_8";
+            this.checkBoxCategoria_8.Size = new System.Drawing.Size(218, 20);
+            this.checkBoxCategoria_8.TabIndex = 12;
+            this.checkBoxCategoria_8.Text = "##### CATEGORIA N.9 #####";
+            this.checkBoxCategoria_8.UseVisualStyleBackColor = true;
+            this.checkBoxCategoria_8.MouseClick += new System.Windows.Forms.MouseEventHandler(this.CheckBoxCopia_MouseClick);
             // 
-            // checkBoxCopia_7
+            // checkBoxCategoria_7
             // 
-            this.checkBoxCopia_7.AutoCheck = false;
-            this.checkBoxCopia_7.AutoSize = true;
-            this.checkBoxCopia_7.Font = new System.Drawing.Font("Tahoma", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.checkBoxCopia_7.Location = new System.Drawing.Point(268, 66);
-            this.checkBoxCopia_7.Name = "checkBoxCopia_7";
-            this.checkBoxCopia_7.Size = new System.Drawing.Size(218, 20);
-            this.checkBoxCopia_7.TabIndex = 11;
-            this.checkBoxCopia_7.Text = "##### COPIA GRUPPO8 #####";
-            this.checkBoxCopia_7.UseVisualStyleBackColor = true;
-            this.checkBoxCopia_7.MouseClick += new System.Windows.Forms.MouseEventHandler(this.CheckBoxCopia_MouseClick);
+            this.checkBoxCategoria_7.AutoCheck = false;
+            this.checkBoxCategoria_7.AutoSize = true;
+            this.checkBoxCategoria_7.Font = new System.Drawing.Font("Tahoma", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.checkBoxCategoria_7.Location = new System.Drawing.Point(268, 66);
+            this.checkBoxCategoria_7.Name = "checkBoxCategoria_7";
+            this.checkBoxCategoria_7.Size = new System.Drawing.Size(218, 20);
+            this.checkBoxCategoria_7.TabIndex = 11;
+            this.checkBoxCategoria_7.Text = "##### CATEGORIA N.8 #####";
+            this.checkBoxCategoria_7.UseVisualStyleBackColor = true;
+            this.checkBoxCategoria_7.MouseClick += new System.Windows.Forms.MouseEventHandler(this.CheckBoxCopia_MouseClick);
             // 
-            // checkBoxCopia_6
+            // checkBoxCategoria_6
             // 
-            this.checkBoxCopia_6.AutoCheck = false;
-            this.checkBoxCopia_6.AutoSize = true;
-            this.checkBoxCopia_6.Font = new System.Drawing.Font("Tahoma", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.checkBoxCopia_6.Location = new System.Drawing.Point(268, 38);
-            this.checkBoxCopia_6.Name = "checkBoxCopia_6";
-            this.checkBoxCopia_6.Size = new System.Drawing.Size(218, 20);
-            this.checkBoxCopia_6.TabIndex = 11;
-            this.checkBoxCopia_6.Text = "##### COPIA GRUPPO7 #####";
-            this.checkBoxCopia_6.UseVisualStyleBackColor = true;
-            this.checkBoxCopia_6.MouseClick += new System.Windows.Forms.MouseEventHandler(this.CheckBoxCopia_MouseClick);
+            this.checkBoxCategoria_6.AutoCheck = false;
+            this.checkBoxCategoria_6.AutoSize = true;
+            this.checkBoxCategoria_6.Font = new System.Drawing.Font("Tahoma", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.checkBoxCategoria_6.Location = new System.Drawing.Point(268, 38);
+            this.checkBoxCategoria_6.Name = "checkBoxCategoria_6";
+            this.checkBoxCategoria_6.Size = new System.Drawing.Size(218, 20);
+            this.checkBoxCategoria_6.TabIndex = 11;
+            this.checkBoxCategoria_6.Text = "##### CATEGORIA N.7 #####";
+            this.checkBoxCategoria_6.UseVisualStyleBackColor = true;
+            this.checkBoxCategoria_6.MouseClick += new System.Windows.Forms.MouseEventHandler(this.CheckBoxCopia_MouseClick);
             // 
             // textBoxColor_3
             // 
@@ -341,7 +341,7 @@
             this.labelColors.Name = "labelColors";
             this.labelColors.Size = new System.Drawing.Size(268, 14);
             this.labelColors.TabIndex = 67;
-            this.labelColors.Text = "testo accorpamenti per colore diverso da grigio:";
+            this.labelColors.Text = "testo raggruppamenti per colore diverso da grigio:";
             // 
             // textBoxColor_2
             // 
@@ -387,8 +387,8 @@
             this.textBoxWarn.Name = "textBoxWarn";
             this.textBoxWarn.Size = new System.Drawing.Size(496, 58);
             this.textBoxWarn.TabIndex = 69;
-            this.textBoxWarn.Text = "il grigio mantiene gli accorpamenti per gruppo di articoli, gli altri colori inve" +
-    "ce producono accorpamenti che hanno priorità rispetti ai gruppi.";
+            this.textBoxWarn.Text = "il grigio mantiene i raggruppamenti per categoria di articoli, gli altri colori inve" +
+    "ce producono raggruppamenti che hanno priorità rispetti alle categorie.";
             // 
             // NetConfigLightDlg
             // 
@@ -422,7 +422,7 @@
             this.ShowIcon = false;
             this.SizeGripStyle = System.Windows.Forms.SizeGripStyle.Hide;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "Imposta rete e Gruppi";
+            this.Text = "Imposta rete e Categorie";
             this.TopMost = true;
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.NetConfigLightDlg_FormClosing);
             this.panelCopies.ResumeLayout(false);
@@ -440,12 +440,12 @@
         private System.Windows.Forms.Button btnOK;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Label labelGroups;
-        private System.Windows.Forms.CheckBox checkBoxCopia_0;
-        private System.Windows.Forms.CheckBox checkBoxCopia_1;
-        private System.Windows.Forms.CheckBox checkBoxCopia_2;
-        private System.Windows.Forms.CheckBox checkBoxCopia_3;
-        private System.Windows.Forms.CheckBox checkBoxCopia_4;
-        private System.Windows.Forms.CheckBox checkBoxCopia_5;
+        private System.Windows.Forms.CheckBox checkBoxCategoria_0;
+        private System.Windows.Forms.CheckBox checkBoxCategoria_1;
+        private System.Windows.Forms.CheckBox checkBoxCategoria_2;
+        private System.Windows.Forms.CheckBox checkBoxCategoria_3;
+        private System.Windows.Forms.CheckBox checkBoxCategoria_4;
+        private System.Windows.Forms.CheckBox checkBoxCategoria_5;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.TextBox dbPasswordEdit;
         private System.Windows.Forms.Label label2;
@@ -453,14 +453,14 @@
         private System.Windows.Forms.CheckBox checkBoxBarcode;
         private System.Windows.Forms.CheckBox checkBox_StampaManuale;
         private System.Windows.Forms.Panel panelCopies;
-        private System.Windows.Forms.CheckBox checkBoxCopia_7;
-        private System.Windows.Forms.CheckBox checkBoxCopia_6;
+        private System.Windows.Forms.CheckBox checkBoxCategoria_7;
+        private System.Windows.Forms.CheckBox checkBoxCategoria_6;
         private System.Windows.Forms.TextBox textBoxColor_3;
         private System.Windows.Forms.Label labelColors;
         private System.Windows.Forms.TextBox textBoxColor_2;
         private System.Windows.Forms.TextBox textBoxColor_1;
         private System.Windows.Forms.TextBox textBoxColor_0;
         private System.Windows.Forms.TextBox textBoxWarn;
-        private System.Windows.Forms.CheckBox checkBoxCopia_8;
+        private System.Windows.Forms.CheckBox checkBoxCategoria_8;
     }
 }

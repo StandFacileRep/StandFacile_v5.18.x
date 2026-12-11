@@ -363,7 +363,7 @@ namespace StandFacile
                 DB_Data.sHeaders[i] = "";
 
             for (i = 0; i < NUM_COPIES_GRPS; i++)
-                DB_Data.sCopiesGroupsText[i] = sConstCopiesGroupsText[i];
+                DB_Data.sCopiesGroupsText[i] = sConstCategoriesGroupsText[i];
 
             for (i = 0; i < NUM_EDIT_GROUPS; i++)
             {
@@ -375,7 +375,7 @@ namespace StandFacile
                 DB_Data.sColorGroupsText[i] = sConstColorsGroupsText[i];
 
             // record di gestione dei coperti posto nell'ultimo articolo
-            DB_Data.Articolo[MAX_ITEMS_NUM - 1].iGruppoStampa = (int)DEST_TYPE.DEST_COUNTER;
+            DB_Data.Articolo[MAX_ITEMS_NUM - 1].iCategoriaArticoli = (int)DEST_TYPE.DEST_COUNTER;
             DB_Data.Articolo[MAX_ITEMS_NUM - 1].iPrezzoUnitario = 0;
             DB_Data.Articolo[MAX_ITEMS_NUM - 1].sTipo = _COPERTO;
         }
@@ -420,7 +420,7 @@ namespace StandFacile
                 dataIdParam.Articolo[i].bLocalAlreadyPrinted = false;
                 dataIdParam.Articolo[i].iPrezzoUnitario = 0;
                 dataIdParam.Articolo[i].iQuantita_Scaricata = 0;
-                dataIdParam.Articolo[i].iGruppoStampa = 0;
+                dataIdParam.Articolo[i].iCategoriaArticoli = 0;
                 dataIdParam.Articolo[i].iOptionsFlags = 0;
                 dataIdParam.Articolo[i].iQuantitaOrdine = 0;
                 dataIdParam.Articolo[i].iIndexListino = 0;
@@ -544,7 +544,7 @@ namespace StandFacile
 #if STANDFACILE
                     return _rdBaseIntf_ql.dbGetWebServerParams();
 #else
-                return new TWebServerParams(0);
+                    return new TWebServerParams(0);
 #endif
         }
 
@@ -581,7 +581,7 @@ namespace StandFacile
                     return _rdBaseIntf_ql.dbSetWebServerParams(sWebServerParams);
                 }
 #else
-                return false;
+                    return false;
 #endif
         }
 
@@ -1073,7 +1073,7 @@ namespace StandFacile
 #if STAND_ORDINI
         /// <summary>
         /// scarica uno scontrino dal database,<br/>
-        /// se iGruppo è negativo allora si ignora il gruppo di stampa
+        /// se iGruppo è negativo allora si ignora la categoria di stampa
         /// </summary>
         public bool dbScaricaOrdine(int iOrderID, int iGruppo)
         {

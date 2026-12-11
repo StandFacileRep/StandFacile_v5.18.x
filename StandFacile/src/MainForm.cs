@@ -2850,7 +2850,7 @@ namespace StandFacile
         }
 
         /// <summary>
-        /// ricalcola il gruppo di stampa del primo articolo presente nalla pagina corrente della griglia<br/>
+        /// ottiene la categoria di stampa del primo articolo presente nalla pagina corrente della griglia<br/>
         /// attenzione che il limite _iLastArticoloIndexP1 vale solo per SF_Data.Articolo[] e non per DB_Data.Articolo[]
         /// </summary>
         public int CheckFirstGroupIndex()
@@ -2860,7 +2860,7 @@ namespace StandFacile
             for (int i = iArrayOffset; (i < MAX_ITEMS_NUM - 1); i++) // COPERTI esclusi
                 if (!String.IsNullOrEmpty(SF_Data.Articolo[i].sTipo))
                 {
-                    iPrimaGroup = SF_Data.Articolo[i].iGruppoStampa;
+                    iPrimaGroup = SF_Data.Articolo[i].iCategoriaArticoli;
                     break;
                 }
 

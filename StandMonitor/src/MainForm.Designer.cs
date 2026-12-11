@@ -28,12 +28,11 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.components = new System.ComponentModel.Container();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmMain));
             this.DBGrid = new System.Windows.Forms.DataGridView();
-            this.Timer = new System.Windows.Forms.Timer(this.components);
+            this.Timer = new System.Windows.Forms.Timer();
             this.LabelNumScontrino = new System.Windows.Forms.Label();
             this.LabelClock = new System.Windows.Forms.Label();
             this.MainMenu = new System.Windows.Forms.MenuStrip();
@@ -53,7 +52,7 @@
             this.MnuEsploraDB = new System.Windows.Forms.ToolStripMenuItem();
             this.N4 = new System.Windows.Forms.ToolStripSeparator();
             this.MnuRidColumns = new System.Windows.Forms.ToolStripMenuItem();
-            this.MnuVisGruppi = new System.Windows.Forms.ToolStripMenuItem();
+            this.MnuVisCategorie = new System.Windows.Forms.ToolStripMenuItem();
             this.MnuVisOrdini = new System.Windows.Forms.ToolStripMenuItem();
             this.MnuImpostazioni = new System.Windows.Forms.ToolStripMenuItem();
             this.MnuEsperto = new System.Windows.Forms.ToolStripMenuItem();
@@ -66,7 +65,7 @@
             this.MnuAiuto = new System.Windows.Forms.ToolStripMenuItem();
             this.MnuAiutoRapido = new System.Windows.Forms.ToolStripMenuItem();
             this.MnuAbout = new System.Windows.Forms.ToolStripMenuItem();
-            this.BtnImgList = new System.Windows.Forms.ImageList(this.components);
+            this.BtnImgList = new System.Windows.Forms.ImageList();
             this.lblElapsedTime = new System.Windows.Forms.Label();
             this.btnAnt = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.DBGrid)).BeginInit();
@@ -196,7 +195,7 @@
             this.MnuEsploraDB,
             this.N4,
             this.MnuRidColumns,
-            this.MnuVisGruppi,
+            this.MnuVisCategorie,
             this.MnuVisOrdini});
             this.MnuVisualizza.Font = new System.Drawing.Font("Tahoma", 9F);
             this.MnuVisualizza.Name = "MnuVisualizza";
@@ -284,13 +283,13 @@
             this.MnuRidColumns.Text = "&Riduci Colonne";
             this.MnuRidColumns.Click += new System.EventHandler(this.MnuRidColumns_Click);
             // 
-            // MnuVisGruppi
+            // MnuVisCategorie
             // 
-            this.MnuVisGruppi.Font = new System.Drawing.Font("Tahoma", 9F);
-            this.MnuVisGruppi.Name = "MnuVisGruppi";
-            this.MnuVisGruppi.Size = new System.Drawing.Size(237, 22);
-            this.MnuVisGruppi.Text = "&Colonna ID Gruppi";
-            this.MnuVisGruppi.Click += new System.EventHandler(this.MnuVisGruppi_Click);
+            this.MnuVisCategorie.Font = new System.Drawing.Font("Tahoma", 9F);
+            this.MnuVisCategorie.Name = "MnuVisCategorie";
+            this.MnuVisCategorie.Size = new System.Drawing.Size(237, 22);
+            this.MnuVisCategorie.Text = "&Colonna ID Categorie";
+            this.MnuVisCategorie.Click += new System.EventHandler(this.MnuVisCategorie_Click);
             // 
             // MnuVisOrdini
             // 
@@ -464,7 +463,7 @@
         private System.Windows.Forms.ToolStripMenuItem MnuAiuto;
         private System.Windows.Forms.ToolStripMenuItem MnuEsperto;
         private System.Windows.Forms.ToolStripMenuItem MnuDBServer;
-        private System.Windows.Forms.ToolStripMenuItem MnuVisGruppi;
+        private System.Windows.Forms.ToolStripMenuItem MnuVisCategorie;
         private System.Windows.Forms.ToolStripMenuItem MnuAbout;
         private System.Windows.Forms.ToolStripMenuItem MnuExit;
         private System.Windows.Forms.ImageList BtnImgList;

@@ -912,10 +912,10 @@ namespace StandFacile
                         GenPrintFile(sFileToPrint);
 
                         sTime = DateTime.Now.ToString("HH.mm.ss");
-                        sTmp = String.Format("{0} DB_Client : {1}, Cs = {2}, N. = {3}", sTime, sConstGruppi[i], DB_Data.iNumCassa, _iPrevShownOnline_TicketNum);
+                        sTmp = String.Format("{0} DB_Client : {1}, Cs = {2}, N. = {3}", sTime, sConstCategorie[i], DB_Data.iNumCassa, _iPrevShownOnline_TicketNum);
                         rLogForm.LogAddLine(sTmp);
 
-                        sTmp = String.Format("DB_Client : {0}, Cs = {1}, N. = {2}", sConstGruppi[i], DB_Data.iNumCassa, _iPrevShownOnline_TicketNum);
+                        sTmp = String.Format("DB_Client : {0}, Cs = {1}, N. = {2}", sConstCategorie[i], DB_Data.iNumCassa, _iPrevShownOnline_TicketNum);
                         Logger.Info(sTmp);
                     }
                 }
@@ -964,7 +964,7 @@ namespace StandFacile
             CheckSomethingToPrint(_bSomethingInto_GrpToPrint, _bSomethingInto_ClrToPrint, DB_Data);
 
             // ci devono essere sia i checkBox selezionati che qualcosa da stampare
-            // dei gruppi selezionati, contatori qui esclusi
+            // delle categorie selezionate, contatori qui esclusi
             for (i = 0; i < NUM_EDIT_GROUPS; i++) // OK
                 _bCopyToPrint[i] = _bSomethingInto_ClrToPrint[i] && GetCopiaGroup(i);
 

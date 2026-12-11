@@ -132,7 +132,7 @@ namespace StandFacile
 
                     else if (sInStr.Contains("localCopyPrinterRedirect"))
                     {
-                        sConfig.sLocalCopyPrinteRedirect = GetStringVal(sInStr);
+                        sConfig.sLocalCopyPrinterRedirect = GetStringVal(sInStr);
 
                         continue;
                     }

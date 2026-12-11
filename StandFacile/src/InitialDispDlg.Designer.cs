@@ -60,7 +60,7 @@
             this.ID_label4.Name = "ID_label4";
             this.ID_label4.Size = new System.Drawing.Size(430, 16);
             this.ID_label4.TabIndex = 14;
-            this.ID_label4.Text = "scegli per quali gruppi utilizzare la disponibilità della sessione precedente:";
+            this.ID_label4.Text = "scegli per quali categorie    utilizzare la disponibilità della sessione precedente:";
             // 
             // btnOK
             // 
@@ -302,7 +302,7 @@
             this.ShowIcon = false;
             this.ShowInTaskbar = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "Inizializza disponibilità dei gruppi di Articoli";
+            this.Text = "Inizializza disponibilità delle categorie di Articoli";
             this.panel.ResumeLayout(false);
             this.panel.PerformLayout();
             this.groupBox.ResumeLayout(false);

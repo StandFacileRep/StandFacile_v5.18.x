@@ -123,7 +123,7 @@ namespace StandFacile_DB
                             DB_Data.Articolo[iArrayIndex].iQuantitaVenduta = readerDatiCassa.GetInt32("iQuantita_Venduta");
 
                             DB_Data.Articolo[iArrayIndex].iQuantita_Scaricata = readerDatiCassa.GetInt32("iQuantita_Scaricata");
-                            DB_Data.Articolo[iArrayIndex].iGruppoStampa = readerDatiCassa.GetInt32("iGruppo_Stampa");
+                            DB_Data.Articolo[iArrayIndex].iCategoriaArticoli = readerDatiCassa.GetInt32("iGruppo_Stampa");
 
                             sTmpTipo = readerDatiCassa.GetString("sDisponibilita");
 
@@ -236,7 +236,7 @@ namespace StandFacile_DB
                                             DB_Data.Articolo[j].iQuantita_Scaricata += readerDatiCassaSec.GetInt32("iQuantita_Scaricata");
 
                                             // DB_Data.Articolo[j].iDisponibilita teniamo quella della cassa principale
-                                            // DB_Data.Articolo[j].iGruppoStampa  teniamo quella della cassa principale
+                                            // DB_Data.Articolo[j].iCategoriaArticoli  teniamo quella della cassa principale
 
                                             bRecordExists = true;
                                             break;

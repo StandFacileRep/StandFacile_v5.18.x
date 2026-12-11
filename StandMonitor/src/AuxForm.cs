@@ -131,7 +131,7 @@ namespace StandFacile
                 DBGrid.Columns[4].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
             }
 
-            if (FrmMain.rFrmMain.GetVisGruppi())
+            if (FrmMain.rFrmMain.GetVisCategorie())
             {
                 DBGrid.Columns[1].Visible = true;
                 DBGrid.Columns[4].Visible = true;
@@ -160,7 +160,7 @@ namespace StandFacile
 
             fWidth = DBGrid.Width;
 
-            if (FrmMain.rFrmMain.GetVisGruppi())
+            if (FrmMain.rFrmMain.GetVisCategorie())
             {
                 DBGrid.Columns[0].Width = (int)(fWidth * 0.40f);
                 DBGrid.Columns[1].Width = (int)(fWidth * 0.18f);

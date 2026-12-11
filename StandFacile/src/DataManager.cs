@@ -31,9 +31,9 @@ namespace StandFacile
     ///  Listino.txt File prezzi<br/>
     ///  Cx_Dati'mmdd'.txt File dati di riepilogo giornaliero<br/>
     ///  Cx_TTyyyy.txt scontrino completo<br/>
-    ///  Cx_CTyyyy_Gz.txt copia di riepilogo per gruppi: pietanze, bibite, etc<br/>
+    ///  Cx_CTyyyy_Gz.txt copia di riepilogo per categorie: pietanze, bibite, etc<br/>
     ///  legenda: x è il numero della cassa, mm il mese, dd il giorno,<br/>
-    ///          yyyy è un numero progressivo, z il gruppo di articoli<br/>
+    ///          yyyy è un numero progressivo, z la categoria di articoli<br/>
     /// </summary>
     public partial class DataManager
     {
@@ -223,7 +223,7 @@ namespace StandFacile
                 SF_Data.sPageTabs[i] = String.Format("Pagina {0}", i + 1);
 
             for (i = 0; i < NUM_COPIES_GRPS; i++)
-                SF_Data.sCopiesGroupsText[i] = sConstCopiesGroupsText[i];
+                SF_Data.sCopiesGroupsText[i] = sConstCategoriesGroupsText[i];
 
             for (i = 0; i < NUM_EDIT_GROUPS; i++)
             {
@@ -243,7 +243,7 @@ namespace StandFacile
                 SF_Data.Articolo[i].iQuantita_Scaricata = 0;
                 SF_Data.Articolo[i].iQuantitaOrdine = 0;
                 SF_Data.Articolo[i].iIndexListino = i;  // unico diverso da zero
-                SF_Data.Articolo[i].iGruppoStampa = 0;
+                SF_Data.Articolo[i].iCategoriaArticoli = 0;
                 SF_Data.Articolo[i].iOptionsFlags = 0;
                 SF_Data.Articolo[i].iQuantitaVenduta = 0;
                 SF_Data.Articolo[i].iQtaEsportata = 0;
@@ -251,7 +251,7 @@ namespace StandFacile
             }
 
             // record di gestione dei coperti posto nell'ultimo articolo
-            SF_Data.Articolo[MAX_ITEMS_NUM - 1].iGruppoStampa = (int)DEST_TYPE.DEST_COUNTER;
+            SF_Data.Articolo[MAX_ITEMS_NUM - 1].iCategoriaArticoli = (int)DEST_TYPE.DEST_COUNTER;
             SF_Data.Articolo[MAX_ITEMS_NUM - 1].iPrezzoUnitario = 0;
             SF_Data.Articolo[MAX_ITEMS_NUM - 1].sTipo = _COPERTO;
         }
@@ -507,7 +507,7 @@ namespace StandFacile
 
                             SF_Data.Articolo[iLastArticoloDBIndexP1].sTipo = DB_Data.Articolo[j].sTipo;
                             SF_Data.Articolo[iLastArticoloDBIndexP1].iPrezzoUnitario = DB_Data.Articolo[j].iPrezzoUnitario;
-                            SF_Data.Articolo[iLastArticoloDBIndexP1].iGruppoStampa = DB_Data.Articolo[j].iGruppoStampa;
+                            SF_Data.Articolo[iLastArticoloDBIndexP1].iCategoriaArticoli = DB_Data.Articolo[j].iCategoriaArticoli;
 
                             if (iLastArticoloDBIndexP1 < (MAX_ITEMS_NUM + EXTRA_ITEMS_NUM - 1))
                             {
@@ -1015,7 +1015,7 @@ namespace StandFacile
 
                     for (i = 0; i < NUM_SEP_PRINT_GROUPS; i++)
                     {
-                        // evita di stampare più di una volta gruppi dello stesso colore
+                        // evita di stampare più di una volta le categorie dello stesso colore
                         if (!CheckCopy_ToBePrintedOnce(i, bGroupsColorPrinted, SF_Data))
                             continue;
 
@@ -1054,7 +1054,7 @@ namespace StandFacile
                 if (SF_Data.Articolo[i].iQuantitaOrdine > 0)
                     bArticoloPresente = true;
 
-                if ((SF_Data.Articolo[i].iQuantitaOrdine > 0) && (SF_Data.Articolo[i].iGruppoStampa == (int)DEST_TYPE.DEST_COUNTER))
+                if ((SF_Data.Articolo[i].iQuantitaOrdine > 0) && (SF_Data.Articolo[i].iCategoriaArticoli == (int)DEST_TYPE.DEST_COUNTER))
                     bCounterPresente = true;
 
                 if (!String.IsNullOrEmpty(SF_Data.Articolo[i].sTipo) && (SF_Data.Articolo[i].iPrezzoUnitario == 0) && OptionsDlg._rOptionsDlg.GetZeroPriceEnabled())

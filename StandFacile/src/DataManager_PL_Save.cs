@@ -28,9 +28,9 @@ namespace StandFacile
     ///  Listino.txt File prezzi<br/>
     ///  Cx_Dati'mmdd'.txt File dati di riepilogo giornaliero<br/>
     ///  Cx_TTyyyy.txt scontrino completo<br/>
-    ///  Cx_CTyyyy_Gz.txt copia di riepilogo per gruppi: pietanze, bibite, etc<br/>
+    ///  Cx_CTyyyy_Gz.txt copia di riepilogo per categorie: pietanze, bibite, etc<br/>
     ///  legenda: x è il numero della cassa, mm il mese, dd il giorno,<br/>
-    ///          yyyy è un numero progressivo, z il gruppo di articoli<br/>
+    ///          yyyy è un numero progressivo, z la categoria di articoli<br/>
     /// </summary>
     public partial class DataManager
     {
@@ -134,7 +134,7 @@ namespace StandFacile
                 }
 
                 // salva tutti i testi delle copie
-                fPrz.WriteLine(";\n; descrizioni gruppi copie");
+                fPrz.WriteLine(";\n; descrizioni categorie copie");
                 iRowIndex += 2;
 
                 for (i = 0; i < NUM_EDIT_GROUPS; i++)
@@ -176,7 +176,7 @@ namespace StandFacile
                 Console.WriteLine("DataManager : uLocHashCode = {0}, uWebHashCode = {1}, sPrzRow = {2}", uLocHashCode, uWebHashCode, sPrzRow);
 
                 // salva tutti i testi dei colori
-                fPrz.WriteLine(";\n; descrizioni gruppi per colore");
+                fPrz.WriteLine(";\n; descrizioni categorie per colore");
                 iRowIndex += 2;
 
                 for (i = 0; i < NUM_GROUPS_COLORS - 1; i++)
@@ -329,14 +329,14 @@ namespace StandFacile
 
                     if ((SF_Data.Articolo[i].iPrezzoUnitario > 0) ||
                         (!String.IsNullOrEmpty(SF_Data.Articolo[i].sTipo) && OptionsDlg._rOptionsDlg.GetZeroPriceEnabled()) ||
-                        (SF_Data.Articolo[i].iGruppoStampa == (int)DEST_TYPE.DEST_COUNTER))
+                        (SF_Data.Articolo[i].iCategoriaArticoli == (int)DEST_TYPE.DEST_COUNTER))
                     {
                         sPrzRow = String.Format(_DAT_FMT_32_PRL, SF_Data.Articolo[i].sTipo, IntToEuro(SF_Data.Articolo[i].iPrezzoUnitario),
-                                    SF_Data.Articolo[i].iGruppoStampa);
+                                    SF_Data.Articolo[i].iCategoriaArticoli);
 
                         uLocHashCode += Hash(sPrzRow);
 
-                        if ((SF_Data.Articolo[i].iGruppoStampa != (int)DEST_TYPE.DEST_TIPO9_NOWEB) && (SF_Data.Articolo[i].iGruppoStampa != (int)DEST_TYPE.DEST_BUONI))
+                        if ((SF_Data.Articolo[i].iCategoriaArticoli != (int)DEST_TYPE.DEST_TIPO9_NOWEB) && (SF_Data.Articolo[i].iCategoriaArticoli != (int)DEST_TYPE.DEST_BUONI))
                             uWebHashCode += Hash(sPrzRow, i); // i per evitare inversioni di righe a parità di uWebHashCode
                         else
                             sDebug = SF_Data.Articolo[i].sTipo;
@@ -525,7 +525,7 @@ namespace StandFacile
 
                     if ((dataIdParam.Articolo[i].iPrezzoUnitario > 0) ||
                         (!String.IsNullOrEmpty(dataIdParam.Articolo[i].sTipo) && bZeroPriceAllowed) ||
-                        (dataIdParam.Articolo[i].iGruppoStampa == (int)DEST_TYPE.DEST_COUNTER))
+                        (dataIdParam.Articolo[i].iCategoriaArticoli == (int)DEST_TYPE.DEST_COUNTER))
                     {
                         iQuantitaVenduta = dataIdParam.Articolo[i].iQuantitaVenduta;
 
@@ -536,7 +536,7 @@ namespace StandFacile
                         // eventuali superamenti del formato non precludono i conti ma solo l'impaginazione
                         // fData.WriteLine("{0,-18}{1,6+2}{2,4+2}{3,7+2}{4,3+2}",
 
-                        if (dataIdParam.Articolo[i].iGruppoStampa == (int)DEST_TYPE.DEST_BUONI)
+                        if (dataIdParam.Articolo[i].iCategoriaArticoli == (int)DEST_TYPE.DEST_BUONI)
                         {
                             sParz = "-" + sParz;
                             sDataRow = String.Format(_DAT_FMT_32_DAT + " (*)", dataIdParam.Articolo[i].sTipo,

@@ -292,7 +292,7 @@ namespace StandFacile_DB
                                     (SF_Data.Articolo[i].iQuantitaVenduta == Convert.ToInt32(dataRow["iQuantita_Venduta"])) &&
                                     //(SF_Data.Articolo[i].iQuantita_Scaricata == Convert.ToInt32(dataRow["iQuantita_Scaricata"])) &&
                                     (sDisp == dataRow["sDisponibilita"].ToString()) &&
-                                    (SF_Data.Articolo[i].iGruppoStampa == Convert.ToInt32(dataRow["iGruppo_Stampa"]))
+                                    (SF_Data.Articolo[i].iCategoriaArticoli == Convert.ToInt32(dataRow["iGruppo_Stampa"]))
                                 );
 
                             // ottimizzazione scritture db
@@ -314,7 +314,7 @@ namespace StandFacile_DB
                             dataRow["iQuantita_Venduta"] = SF_Data.Articolo[i].iQuantitaVenduta;
                             //dataRow["iQuantita_Scaricata"] = SF_Data.Articolo[i].iQuantita_Scaricata;
 
-                            dataRow["iGruppo_Stampa"] = SF_Data.Articolo[i].iGruppoStampa;
+                            dataRow["iGruppo_Stampa"] = SF_Data.Articolo[i].iCategoriaArticoli;
 
                             dataRow["sDisponibilita"] = sDisp;
                         }
@@ -621,7 +621,7 @@ namespace StandFacile_DB
 
                     row["iPrezzo_Unitario"] = SF_Data.Articolo[i].iPrezzoUnitario;
                     row["iQuantita_Venduta"] = SF_Data.Articolo[i].iQuantitaVenduta;
-                    row["iGruppo_Stampa"] = SF_Data.Articolo[i].iGruppoStampa;
+                    row["iGruppo_Stampa"] = SF_Data.Articolo[i].iCategoriaArticoli;
                     row["iQuantita_Scaricata"] = 0;
                     row["sText"] = "";
                     row["sDisponibilita"] = "OK";
@@ -1247,7 +1247,7 @@ namespace StandFacile_DB
                             row["sTipo_Articolo"] = SF_Data.Articolo[i].sTipo;
                             row["iNumCassa"] = SF_Data.iNumCassa;
                             row["iStatus"] = SF_Data.Articolo[i].iOptionsFlags;
-                            row["iGruppo_Stampa"] = SF_Data.Articolo[i].iGruppoStampa;
+                            row["iGruppo_Stampa"] = SF_Data.Articolo[i].iCategoriaArticoli;
                             row["sText"] = SF_Data.Articolo[i].sNotaArt;
                             row["iQuantita_Ordine"] = SF_Data.Articolo[i].iQuantitaOrdine;
                             row["iIndex_Listino"] = SF_Data.Articolo[i].iIndexListino;

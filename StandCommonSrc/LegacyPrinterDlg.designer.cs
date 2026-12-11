@@ -33,7 +33,7 @@
             this.LogoBmpCombo = new System.Windows.Forms.ComboBox();
             this.lblPrt = new System.Windows.Forms.Label();
             this.lblCom = new System.Windows.Forms.Label();
-            this.lblLogo = new System.Windows.Forms.Label();
+            this.TP_lblLogo = new System.Windows.Forms.Label();
             this.TP_PaperSizeGroupBox = new System.Windows.Forms.GroupBox();
             this.width80 = new System.Windows.Forms.RadioButton();
             this.width57 = new System.Windows.Forms.RadioButton();
@@ -102,15 +102,15 @@
             this.lblCom.TabIndex = 4;
             this.lblCom.Text = "Scelta porta COM/LPT";
             // 
-            // lblLogo
+            // TP_lblLogo
             // 
-            this.lblLogo.AutoSize = true;
-            this.lblLogo.Location = new System.Drawing.Point(12, 114);
-            this.lblLogo.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lblLogo.Name = "lblLogo";
-            this.lblLogo.Size = new System.Drawing.Size(101, 16);
-            this.lblLogo.TabIndex = 7;
-            this.lblLogo.Text = "Scelta del Logo";
+            this.TP_lblLogo.AutoSize = true;
+            this.TP_lblLogo.Location = new System.Drawing.Point(12, 114);
+            this.TP_lblLogo.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.TP_lblLogo.Name = "TP_lblLogo";
+            this.TP_lblLogo.Size = new System.Drawing.Size(101, 16);
+            this.TP_lblLogo.TabIndex = 7;
+            this.TP_lblLogo.Text = "Scelta del Logo";
             // 
             // TP_PaperSizeGroupBox
             // 
@@ -278,7 +278,7 @@
             this.Controls.Add(this.btnOK);
             this.Controls.Add(this.TP_btnText);
             this.Controls.Add(this.TP_PaperSizeGroupBox);
-            this.Controls.Add(this.lblLogo);
+            this.Controls.Add(this.TP_lblLogo);
             this.Controls.Add(this.lblCom);
             this.Controls.Add(this.lblPrt);
             this.Controls.Add(this.LogoBmpCombo);
@@ -313,7 +313,7 @@
         private System.Windows.Forms.ComboBox LogoBmpCombo;
         private System.Windows.Forms.Label lblPrt;
         private System.Windows.Forms.Label lblCom;
-        private System.Windows.Forms.Label lblLogo;
+        private System.Windows.Forms.Label TP_lblLogo;
         private System.Windows.Forms.GroupBox TP_PaperSizeGroupBox;
         private System.Windows.Forms.RadioButton width80;
         private System.Windows.Forms.RadioButton width57;

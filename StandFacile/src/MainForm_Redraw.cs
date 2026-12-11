@@ -1791,7 +1791,7 @@ namespace StandFacile
 
                 h = k + iArrayOffset;
 
-                iGruppoStampa = SF_Data.Articolo[h].iGruppoStampa;
+                iGruppoStampa = SF_Data.Articolo[h].iCategoriaArticoli;
 
                 if (MnuSetupPricelist.Checked || BtnViewPricelist.Checked)
                 {
@@ -1891,7 +1891,7 @@ namespace StandFacile
 
                     sPrzTmp = IntToEuro(SF_Data.Articolo[h].iPrezzoUnitario);
 
-                    sGrpTmp = sConstGruppiShort[SF_Data.Articolo[h].iGruppoStampa];
+                    sGrpTmp = sConstCategoriesShort[SF_Data.Articolo[h].iCategoriaArticoli];
 
                     // ******** allineamento *******
                     // 89 123456789012345678 9876.00
@@ -1912,9 +1912,9 @@ namespace StandFacile
 
                         sToolTip += string.Format("   prezzo: {0}\n", IntToEuro(SF_Data.Articolo[h].iPrezzoUnitario));
 
-                        sToolTip += string.Format("   gruppo stampa: {0}\n", SF_Data.sCopiesGroupsText[SF_Data.Articolo[h].iGruppoStampa]);
+                        sToolTip += string.Format("   gruppo stampa: {0}\n", SF_Data.sCopiesGroupsText[SF_Data.Articolo[h].iCategoriaArticoli]);
 
-                        sToolTip += string.Format("   {0}: {1}\n", "gruppo breve", sConstGruppiShort[SF_Data.Articolo[h].iGruppoStampa]);
+                        sToolTip += string.Format("   {0}: {1}\n", "gruppo breve", sConstCategoriesShort[SF_Data.Articolo[h].iCategoriaArticoli]);
 
                         sToolTip += string.Format("   {0}: {1}\n", "indice listino", SF_Data.Articolo[h].iIndexListino);
                     }
@@ -1928,7 +1928,7 @@ namespace StandFacile
                     if (SF_Data.Articolo[h].iDisponibilita == 0)
                     {
                         MainGrid.Rows[i].Cells[j].Style.ForeColor = _zeroAvailabilityStyle[_iColorTheme].ForeColor;
-                        MainGrid.Rows[i].Cells[j].Style.BackColor = _gridStyle[_iColorTheme, SF_Data.Articolo[h].iGruppoStampa].BackColor;
+                        MainGrid.Rows[i].Cells[j].Style.BackColor = _gridStyle[_iColorTheme, SF_Data.Articolo[h].iCategoriaArticoli].BackColor;
 
                         MainGrid.Rows[i].Cells[j].Style.Font = new Font(MainGrid.DefaultCellStyle.Font.Name, _fFontWidth, FontStyle.Bold);
                     }
@@ -1936,9 +1936,9 @@ namespace StandFacile
                     if (bTouchRequired)
                     {
                         if (string.IsNullOrEmpty(sDispQty))
-                            sCellText = String.Format(_GRDZ_FMT_32_TCH, sTickQty, Environment.NewLine, CenterJustify(sTipoTmp, 18));
+                            sCellText = String.Format(_GRDZ_FMT_32_TCH, sTickQty, Environment.NewLine, CenterJustify(sTipoTmp, 22));
                         else
-                            sCellText = String.Format(_GRDW_FMT_32_TCH, sDispQty, sTickQty, Environment.NewLine, CenterJustify(sTipoTmp, 18));
+                            sCellText = String.Format(_GRDW_FMT_32_TCH, sDispQty, sTickQty, Environment.NewLine, CenterJustify(sTipoTmp, 22));
                     }
                     else
                         sCellText = String.Format(_GRDW_FMT_32_STD, sDispQty, sTipoTmp, sTickQty);

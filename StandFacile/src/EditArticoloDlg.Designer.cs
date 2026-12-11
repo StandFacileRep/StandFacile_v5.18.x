@@ -243,7 +243,7 @@
             this.lbl3.Name = "lbl3";
             this.lbl3.Size = new System.Drawing.Size(110, 16);
             this.lbl3.TabIndex = 7;
-            this.lbl3.Text = "Gruppo di Stampa";
+            this.lbl3.Text = "Categoria di Stampa";
             // 
             // lbl2
             // 
