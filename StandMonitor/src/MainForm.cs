@@ -187,7 +187,7 @@ namespace StandFacile
                 column = new DataColumn()
                 {
                     DataType = Type.GetType("System.String"),
-                    ColumnName = "sGruppo_Stampa",
+                    ColumnName = "sCateg_Stampa",
                     AutoIncrement = false,
                     ReadOnly = true,
                     Unique = false
@@ -486,7 +486,7 @@ namespace StandFacile
 
                                 row["sTipo_Articolo"] = DB_Data.Articolo[iArrayIndex].sTipo;
                                 row["iQuantita_Venduta"] = DB_Data.Articolo[iArrayIndex].iQuantitaVenduta;
-                                row["sGruppo_Stampa"] = sConstCategoriesShort[DB_Data.Articolo[iArrayIndex].iCategoriaArticoli];
+                                row["sCateg_Stampa"] = sConstCategoriesShort[DB_Data.Articolo[iArrayIndex].iCategoriaArticoli];
                                 row["sDisponibilita"] = sDisp;
 
                                 iDiffQtaVendutaScaricata = DB_Data.Articolo[iArrayIndex].iQuantitaVenduta - DB_Data.Articolo[iArrayIndex].iQuantita_Scaricata;
@@ -688,7 +688,7 @@ namespace StandFacile
                 DBGrid.Columns[1].HeaderText = "Q.tà Venduta";
                 DBGrid.Columns[2].HeaderText = "da consegnare";
                 DBGrid.Columns[3].HeaderText = "Disponibilità";
-                DBGrid.Columns[4].HeaderText = "Gruppo";
+                DBGrid.Columns[4].HeaderText = "Categoria";
 
                 DBGrid.Columns[0].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleLeft;
                 DBGrid.Columns[1].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;

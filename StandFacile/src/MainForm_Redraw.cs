@@ -1305,7 +1305,7 @@ namespace StandFacile
                             // ribaltamento formato data
                             sStrDay = sStrBarcode.Substring(6, 2) + sStrBarcode.Substring(4, 2) + sStrBarcode.Substring(2, 2);
 
-                            sStrGruppo = sStrBarcode.Substring(0, 2);       // Gruppo
+                            sStrGruppo = sStrBarcode.Substring(0, 2);       // categoria
 
                             iNumScontrino = Convert.ToInt32(sStrNum);
                             iGruppo = Convert.ToInt32(sStrGruppo);
@@ -1912,9 +1912,9 @@ namespace StandFacile
 
                         sToolTip += string.Format("   prezzo: {0}\n", IntToEuro(SF_Data.Articolo[h].iPrezzoUnitario));
 
-                        sToolTip += string.Format("   gruppo stampa: {0}\n", SF_Data.sCopiesGroupsText[SF_Data.Articolo[h].iCategoriaArticoli]);
+                        sToolTip += string.Format("   categoria: {0}\n", SF_Data.sCopiesGroupsText[SF_Data.Articolo[h].iCategoriaArticoli]);
 
-                        sToolTip += string.Format("   {0}: {1}\n", "gruppo breve", sConstCategoriesShort[SF_Data.Articolo[h].iCategoriaArticoli]);
+                        sToolTip += string.Format("   {0}: {1}\n", "categoria breve", sConstCategoriesShort[SF_Data.Articolo[h].iCategoriaArticoli]);
 
                         sToolTip += string.Format("   {0}: {1}\n", "indice listino", SF_Data.Articolo[h].iIndexListino);
                     }

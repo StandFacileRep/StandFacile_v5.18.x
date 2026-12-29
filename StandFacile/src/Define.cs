@@ -20,7 +20,7 @@ namespace StandFacile
         public const bool PREVIEW_DEBUG = false;
 
         /// <summary>titolo</summary>
-        public const string TITLE = "Stand Facile 2026";
+        public const string TITLE = "Stand Facile 2027";
 
         /// <summary>nome dell'eseguibile</summary>
         public const string THE_APP = "StandFacile.exe";

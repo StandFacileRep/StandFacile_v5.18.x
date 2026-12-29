@@ -139,7 +139,7 @@
             this.checkBoxCopia_8.Name = "checkBoxCopia_8";
             this.checkBoxCopia_8.Size = new System.Drawing.Size(134, 20);
             this.checkBoxCopia_8.TabIndex = 32;
-            this.checkBoxCopia_8.Text = "gruppo 9 (no-web)";
+            this.checkBoxCopia_8.Text = "categoria 9 (no-web)";
             this.checkBoxCopia_8.UseVisualStyleBackColor = true;
             this.checkBoxCopia_8.Click += new System.EventHandler(this.CheckBoxCopia_Click);
             // 
@@ -163,7 +163,7 @@
             this.checkBoxCopia_7.Name = "checkBoxCopia_7";
             this.checkBoxCopia_7.Size = new System.Drawing.Size(77, 20);
             this.checkBoxCopia_7.TabIndex = 30;
-            this.checkBoxCopia_7.Text = "gruppo 8";
+            this.checkBoxCopia_7.Text = "categoria 8";
             this.checkBoxCopia_7.UseVisualStyleBackColor = true;
             this.checkBoxCopia_7.Click += new System.EventHandler(this.CheckBoxCopia_Click);
             // 
@@ -175,7 +175,7 @@
             this.checkBoxCopia_6.Name = "checkBoxCopia_6";
             this.checkBoxCopia_6.Size = new System.Drawing.Size(77, 20);
             this.checkBoxCopia_6.TabIndex = 29;
-            this.checkBoxCopia_6.Text = "gruppo 7";
+            this.checkBoxCopia_6.Text = "categoria 7";
             this.checkBoxCopia_6.UseVisualStyleBackColor = true;
             this.checkBoxCopia_6.Click += new System.EventHandler(this.CheckBoxCopia_Click);
             // 
@@ -199,7 +199,7 @@
             this.checkBoxCopia_5.Name = "checkBoxCopia_5";
             this.checkBoxCopia_5.Size = new System.Drawing.Size(77, 20);
             this.checkBoxCopia_5.TabIndex = 26;
-            this.checkBoxCopia_5.Text = "gruppo 6";
+            this.checkBoxCopia_5.Text = "categoria 6";
             this.checkBoxCopia_5.UseVisualStyleBackColor = true;
             this.checkBoxCopia_5.Click += new System.EventHandler(this.CheckBoxCopia_Click);
             // 
@@ -211,7 +211,7 @@
             this.checkBoxCopia_4.Name = "checkBoxCopia_4";
             this.checkBoxCopia_4.Size = new System.Drawing.Size(77, 20);
             this.checkBoxCopia_4.TabIndex = 25;
-            this.checkBoxCopia_4.Text = "gruppo 5";
+            this.checkBoxCopia_4.Text = "categoria 5";
             this.checkBoxCopia_4.UseVisualStyleBackColor = true;
             this.checkBoxCopia_4.Click += new System.EventHandler(this.CheckBoxCopia_Click);
             // 
@@ -223,7 +223,7 @@
             this.checkBoxCopia_3.Name = "checkBoxCopia_3";
             this.checkBoxCopia_3.Size = new System.Drawing.Size(77, 20);
             this.checkBoxCopia_3.TabIndex = 24;
-            this.checkBoxCopia_3.Text = "gruppo 4";
+            this.checkBoxCopia_3.Text = "categoria 4";
             this.checkBoxCopia_3.UseVisualStyleBackColor = true;
             this.checkBoxCopia_3.Click += new System.EventHandler(this.CheckBoxCopia_Click);
             // 
@@ -235,7 +235,7 @@
             this.checkBoxCopia_2.Name = "checkBoxCopia_2";
             this.checkBoxCopia_2.Size = new System.Drawing.Size(77, 20);
             this.checkBoxCopia_2.TabIndex = 23;
-            this.checkBoxCopia_2.Text = "gruppo 3";
+            this.checkBoxCopia_2.Text = "categoria 3";
             this.checkBoxCopia_2.UseVisualStyleBackColor = true;
             this.checkBoxCopia_2.Click += new System.EventHandler(this.CheckBoxCopia_Click);
             // 
@@ -247,7 +247,7 @@
             this.checkBoxCopia_1.Name = "checkBoxCopia_1";
             this.checkBoxCopia_1.Size = new System.Drawing.Size(77, 20);
             this.checkBoxCopia_1.TabIndex = 22;
-            this.checkBoxCopia_1.Text = "gruppo 2";
+            this.checkBoxCopia_1.Text = "categoria 2";
             this.checkBoxCopia_1.UseVisualStyleBackColor = true;
             this.checkBoxCopia_1.Click += new System.EventHandler(this.CheckBoxCopia_Click);
             // 
@@ -259,7 +259,7 @@
             this.checkBoxCopia_0.Name = "checkBoxCopia_0";
             this.checkBoxCopia_0.Size = new System.Drawing.Size(77, 20);
             this.checkBoxCopia_0.TabIndex = 21;
-            this.checkBoxCopia_0.Text = "gruppo 1";
+            this.checkBoxCopia_0.Text = "categoria 1";
             this.checkBoxCopia_0.UseVisualStyleBackColor = true;
             this.checkBoxCopia_0.Click += new System.EventHandler(this.CheckBoxCopia_Click);
             // 
@@ -301,7 +301,7 @@
             this.Name = "InitialDispDlg";
             this.ShowIcon = false;
             this.ShowInTaskbar = false;
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "Inizializza disponibilità delle categorie di Articoli";
             this.panel.ResumeLayout(false);
             this.panel.PerformLayout();

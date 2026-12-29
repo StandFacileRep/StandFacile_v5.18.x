@@ -8,8 +8,6 @@ using System;
 using System.Windows.Forms;
 
 using static StandFacile.dBaseIntf;
-
-using static StandCommonFiles.ComDef;
 using static StandCommonFiles.CommonCl;
 
 
@@ -81,11 +79,11 @@ namespace StandFacile
             {
                 fWidth = OrdiniGrid.Width;
                 OrdiniGrid.Columns[0].Width = (int)(fWidth * 0.10f);
-                OrdiniGrid.Columns[1].Width = (int)(fWidth * 0.34f);
-                OrdiniGrid.Columns[2].Width = (int)(fWidth * 0.10f);
-                OrdiniGrid.Columns[3].Width = (int)(fWidth * 0.10f);
+                OrdiniGrid.Columns[1].Width = (int)(fWidth * 0.40f);
+                OrdiniGrid.Columns[2].Width = (int)(fWidth * 0.08f);
+                OrdiniGrid.Columns[3].Width = (int)(fWidth * 0.08f);
                 OrdiniGrid.Columns[4].Width = (int)(fWidth * 0.16f);
-                OrdiniGrid.Columns[5].Width = (int)(fWidth * 0.10f);
+                OrdiniGrid.Columns[5].Width = (int)(fWidth * 0.08f);
                 OrdiniGrid.Columns[6].Width = (int)(fWidth * 0.10f);
             }
 
@@ -108,10 +106,10 @@ namespace StandFacile
 
                 if (bPrimaVolta)
                 {
-                    OrdiniGrid.Columns[0].HeaderText = "Num. Sc";
+                    OrdiniGrid.Columns[0].HeaderText = "Num Sc";
                     OrdiniGrid.Columns[1].HeaderText = "Articolo";
                     OrdiniGrid.Columns[2].HeaderText = "Quantità";
-                    OrdiniGrid.Columns[3].HeaderText = "Gruppo";
+                    OrdiniGrid.Columns[3].HeaderText = "Categ.";
                     OrdiniGrid.Columns[4].HeaderText = "Evaso";
                     OrdiniGrid.Columns[5].HeaderText = "Cassa";
                     OrdiniGrid.Columns[6].HeaderText = "Stato";

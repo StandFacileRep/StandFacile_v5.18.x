@@ -129,7 +129,7 @@
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "PrintConfigLightDlg";
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "Configurazione Stampanti";
             this.groupBox1.ResumeLayout(false);
             this.ResumeLayout(false);

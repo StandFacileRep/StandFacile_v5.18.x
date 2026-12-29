@@ -188,17 +188,17 @@
             this.panel1.Controls.Add(this.TipoEdit);
             this.panel1.Location = new System.Drawing.Point(23, 43);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(394, 269);
+            this.panel1.Size = new System.Drawing.Size(406, 269);
             this.panel1.TabIndex = 8;
             // 
             // EA_noteTextBox
             // 
             this.EA_noteTextBox.Font = new System.Drawing.Font("Tahoma", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.EA_noteTextBox.Location = new System.Drawing.Point(20, 133);
+            this.EA_noteTextBox.Location = new System.Drawing.Point(20, 129);
             this.EA_noteTextBox.Multiline = true;
             this.EA_noteTextBox.Name = "EA_noteTextBox";
             this.EA_noteTextBox.ReadOnly = true;
-            this.EA_noteTextBox.Size = new System.Drawing.Size(355, 58);
+            this.EA_noteTextBox.Size = new System.Drawing.Size(366, 62);
             this.EA_noteTextBox.TabIndex = 6;
             this.EA_noteTextBox.Text = "note: \r\n \"Buoni\" verrà sottratto al totale senza andare in negativo,\r\n \"Contatori" +
     "\" ha il Prezzo = 0 quindi è gratuito ";
@@ -228,7 +228,7 @@
             this.groupsCombo.DropDownWidth = 250;
             this.groupsCombo.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.groupsCombo.FormattingEnabled = true;
-            this.groupsCombo.Location = new System.Drawing.Point(135, 214);
+            this.groupsCombo.Location = new System.Drawing.Point(146, 214);
             this.groupsCombo.MaxDropDownItems = 20;
             this.groupsCombo.Name = "groupsCombo";
             this.groupsCombo.Size = new System.Drawing.Size(240, 22);
@@ -239,9 +239,9 @@
             // 
             this.lbl3.AutoSize = true;
             this.lbl3.Font = new System.Drawing.Font("Tahoma", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lbl3.Location = new System.Drawing.Point(19, 215);
+            this.lbl3.Location = new System.Drawing.Point(17, 215);
             this.lbl3.Name = "lbl3";
-            this.lbl3.Size = new System.Drawing.Size(110, 16);
+            this.lbl3.Size = new System.Drawing.Size(124, 16);
             this.lbl3.TabIndex = 7;
             this.lbl3.Text = "Categoria di Stampa";
             // 
@@ -282,7 +282,7 @@
             this.TipoEdit.Location = new System.Drawing.Point(149, 15);
             this.TipoEdit.MaxLength = 22;
             this.TipoEdit.Name = "TipoEdit";
-            this.TipoEdit.Size = new System.Drawing.Size(226, 22);
+            this.TipoEdit.Size = new System.Drawing.Size(237, 22);
             this.TipoEdit.TabIndex = 1;
             this.TipoEdit.TextChanged += new System.EventHandler(this.TipoEdit_TextChanged);
             // 
@@ -291,7 +291,7 @@
             this.AcceptButton = this.OkBtn;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(437, 431);
+            this.ClientSize = new System.Drawing.Size(447, 431);
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.tabEditArticolo);
             this.Controls.Add(this.EA_ckBoxSkipEmpty);

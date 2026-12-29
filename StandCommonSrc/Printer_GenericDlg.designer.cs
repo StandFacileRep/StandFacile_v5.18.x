@@ -192,7 +192,7 @@
             this.checkBox_StarsOnUnderGroup.Name = "checkBox_StarsOnUnderGroup";
             this.checkBox_StarsOnUnderGroup.Size = new System.Drawing.Size(202, 18);
             this.checkBox_StarsOnUnderGroup.TabIndex = 93;
-            this.checkBox_StarsOnUnderGroup.Text = "evidenzia con \'#\' il gruppo copie";
+            this.checkBox_StarsOnUnderGroup.Text = "evidenzia con \'#\' la categoria copie";
             // 
             // ckBoxLocalSettings
             // 
@@ -230,7 +230,7 @@
             this.Name = "GenPrinterDlg";
             this.ShowIcon = false;
             this.SizeGripStyle = System.Windows.Forms.SizeGripStyle.Hide;
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "Impostazioni Generiche di stampa";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.GenPrinterDlg_FormClosing);
             ((System.ComponentModel.ISupportInitialize)(this.numUpDown_RigheIniziali)).EndInit();

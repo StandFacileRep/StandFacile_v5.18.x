@@ -275,13 +275,7 @@ namespace StandFacile
             //LogoImage.Width = LOGO_WIDTH / 2;
             //LogoImage.Height = LOGO_HEIGHT / 2;
 
-#if STANDFACILE
-
-            WP_btnLogoFileSelect.Enabled = true;
-            WP_btnDeleteLogo.Enabled = true;
-            WP_logoImage.Enabled = true;
-            WP_lblLogoPreview.Enabled = true;
-#else
+#if !STANDFACILE
 
             WP_labelMarginRep.Visible = false;
             WP_labelZoomRep.Visible = false;
@@ -304,14 +298,28 @@ namespace StandFacile
             WP_btnDeleteLogo.Enabled = false;
             WP_btnDeleteLogo.Visible = false;
 
+            WP_labelCenterLogo.Visible = false;
+            numUpDown_LogoCenter.Visible = false;
+            numUpDown_LogoCenter.Enabled = false;
+
+            WP_labelZoomLogo.Visible = false;
+            numUpDownLogoZoom.Visible = false;
+            numUpDownLogoZoom.Enabled = false;
+
+
+            WP_labelDefault.Visible = false;
+            WP_btnDefaults.Visible = false;
+            WP_btnDefaults.Enabled = false;
+
+
             // esegue solo una volta
             if (_yDisp == 0)
             {
-                _yDisp = WP_btnSampleText.Top - WP_logoImage.Top + WP_groupBoxLogoChoice.Height;
+                _yDisp = WP_btnSampleText.Top - WP_labelMarginRep.Top;
 
                 Height -= _yDisp;
 
-                WP_btnSampleText.Top = BtnDefaults.Top - 4;
+                WP_btnSampleText.Top = WP_btnDefaults.Top - 4;
                 WP_labelCenterLogo.Top = WP_labelMarginRep.Top;
                 WP_labelZoomLogo.Top = WP_labelZoomRep.Top;
                 numUpDownLogoZoom.Top = numUpDownRepZoom.Top;

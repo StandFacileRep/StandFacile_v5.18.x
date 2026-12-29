@@ -52,8 +52,8 @@
             this.numUpDown_RcpMargin = new System.Windows.Forms.NumericUpDown();
             this.numUpDown_RepMargin = new System.Windows.Forms.NumericUpDown();
             this.numUpDown_LogoCenter = new System.Windows.Forms.NumericUpDown();
-            this.BtnDefaults = new System.Windows.Forms.Button();
-            this.labelDefault = new System.Windows.Forms.Label();
+            this.WP_btnDefaults = new System.Windows.Forms.Button();
+            this.WP_labelDefault = new System.Windows.Forms.Label();
             this.WP_groupBoxLogoChoice = new System.Windows.Forms.GroupBox();
             this.WP_lblLogoPreview = new System.Windows.Forms.Label();
             this.RadioBtnLogo_B = new System.Windows.Forms.RadioButton();
@@ -435,27 +435,27 @@
             this.numUpDown_LogoCenter.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             this.numUpDown_LogoCenter.Click += new System.EventHandler(this.NumUpDown_Click);
             // 
-            // BtnDefaults
+            // WP_btnDefaults
             // 
-            this.BtnDefaults.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.BtnDefaults.Image = global::StandFacile.Properties.Resources.Cancel1;
-            this.BtnDefaults.Location = new System.Drawing.Point(478, 510);
-            this.BtnDefaults.Name = "BtnDefaults";
-            this.BtnDefaults.Size = new System.Drawing.Size(35, 26);
-            this.BtnDefaults.TabIndex = 78;
-            this.BtnDefaults.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.BtnDefaults.UseVisualStyleBackColor = true;
-            this.BtnDefaults.Click += new System.EventHandler(this.BtnDefaults_Click);
+            this.WP_btnDefaults.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.WP_btnDefaults.Image = global::StandFacile.Properties.Resources.Cancel1;
+            this.WP_btnDefaults.Location = new System.Drawing.Point(478, 510);
+            this.WP_btnDefaults.Name = "WP_btnDefaults";
+            this.WP_btnDefaults.Size = new System.Drawing.Size(35, 26);
+            this.WP_btnDefaults.TabIndex = 78;
+            this.WP_btnDefaults.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.WP_btnDefaults.UseVisualStyleBackColor = true;
+            this.WP_btnDefaults.Click += new System.EventHandler(this.BtnDefaults_Click);
             // 
-            // labelDefault
+            // WP_labelDefault
             // 
-            this.labelDefault.AutoSize = true;
-            this.labelDefault.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelDefault.Location = new System.Drawing.Point(281, 516);
-            this.labelDefault.Name = "labelDefault";
-            this.labelDefault.Size = new System.Drawing.Size(181, 14);
-            this.labelDefault.TabIndex = 79;
-            this.labelDefault.Text = "ripristina default Zoom e margini";
+            this.WP_labelDefault.AutoSize = true;
+            this.WP_labelDefault.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.WP_labelDefault.Location = new System.Drawing.Point(281, 516);
+            this.WP_labelDefault.Name = "WP_labelDefault";
+            this.WP_labelDefault.Size = new System.Drawing.Size(181, 14);
+            this.WP_labelDefault.TabIndex = 79;
+            this.WP_labelDefault.Text = "ripristina default Zoom e margini";
             // 
             // WP_groupBoxLogoChoice
             // 
@@ -541,8 +541,8 @@
             this.Controls.Add(this.checkBox_CashDrawer);
             this.Controls.Add(this.checkBox_escpos);
             this.Controls.Add(this.WP_groupBoxLogoChoice);
-            this.Controls.Add(this.labelDefault);
-            this.Controls.Add(this.BtnDefaults);
+            this.Controls.Add(this.WP_labelDefault);
+            this.Controls.Add(this.WP_btnDefaults);
             this.Controls.Add(this.numUpDown_LogoCenter);
             this.Controls.Add(this.numUpDown_RepMargin);
             this.Controls.Add(this.numUpDown_RcpMargin);
@@ -573,7 +573,7 @@
             this.Name = "WinPrinterDlg";
             this.ShowIcon = false;
             this.SizeGripStyle = System.Windows.Forms.SizeGripStyle.Hide;
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "Impostazioni stampante Scontrino Windows o ESC/POS";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.WinPrinterDlg_FormClosing);
             this.Click += new System.EventHandler(this.NumUpDown_Click);
@@ -617,8 +617,8 @@
         private System.Windows.Forms.NumericUpDown numUpDown_RcpMargin;
         private System.Windows.Forms.NumericUpDown numUpDown_RepMargin;
         private System.Windows.Forms.NumericUpDown numUpDown_LogoCenter;
-        private System.Windows.Forms.Button BtnDefaults;
-        private System.Windows.Forms.Label labelDefault;
+        private System.Windows.Forms.Button WP_btnDefaults;
+        private System.Windows.Forms.Label WP_labelDefault;
         private System.Windows.Forms.GroupBox WP_groupBoxLogoChoice;
         private System.Windows.Forms.RadioButton RadioBtnLogo_T;
         private System.Windows.Forms.Label WP_lblLogoPreview;

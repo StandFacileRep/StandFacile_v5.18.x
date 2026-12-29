@@ -170,7 +170,7 @@
             this.MinimizeBox = false;
             this.Name = "EsploraDB_Dlg";
             this.ShowIcon = false;
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "Esplora DB";
             this.Shown += new System.EventHandler(this.EsploraDB_Dlg_Shown);
             this.topPanel.ResumeLayout(false);

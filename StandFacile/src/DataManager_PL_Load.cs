@@ -343,7 +343,7 @@ namespace StandFacile
                                 ErrorManager(_ErrMsg);  // stringa troppo lunga
                             }
 
-                            // ricava il colore del gruppo
+                            // ricava il colore della categoria
                             sTmp = sInStr.Substring(4, 1).Trim();
                             if (!String.IsNullOrEmpty(sTmp))
                             {
@@ -392,7 +392,7 @@ namespace StandFacile
                                 ErrorManager(_ErrMsg);  // stringa troppo lunga
                             }
 
-                            // ricava il colore del gruppo
+                            // ricava il colore della categoria
                             sTmp = sInStr.Substring(4, 1).Trim();
                             if (!String.IsNullOrEmpty(sTmp))
                             {

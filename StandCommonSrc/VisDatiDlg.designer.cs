@@ -285,7 +285,7 @@
             this.MinimizeBox = false;
             this.Name = "VisDatiDlg";
             this.ShowIcon = false;
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "Incasso";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.VisDatiDlg_FormClosing);
             this.ResumeLayout(false);

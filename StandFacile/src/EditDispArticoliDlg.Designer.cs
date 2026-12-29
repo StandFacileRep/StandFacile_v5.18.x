@@ -178,7 +178,7 @@
             this.EAA_lbl2.Name = "EAA_lbl2";
             this.EAA_lbl2.Size = new System.Drawing.Size(91, 14);
             this.EAA_lbl2.TabIndex = 5;
-            this.EAA_lbl2.Text = "Gruppo Articoli:";
+            this.EAA_lbl2.Text = "Categoria Articoli:";
             // 
             // EAA_txtDescGruppo
             // 
@@ -210,7 +210,7 @@
             this.Name = "EditDispArticoliDlg";
             this.ShowIcon = false;
             this.SizeGripStyle = System.Windows.Forms.SizeGripStyle.Hide;
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "Modifica Disponibilità";
             this.Shown += new System.EventHandler(this.DispDlg_Shown);
             this.KeyDown += new System.Windows.Forms.KeyEventHandler(this.EditDispArticoliDlg_KeyDown);

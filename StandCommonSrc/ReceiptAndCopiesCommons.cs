@@ -76,7 +76,7 @@ namespace StandCommonFiles
                     {
                         if ((dataIdParam.Articolo[j].iQuantitaOrdine > 0) && (dataIdParam.Articolo[j].iCategoriaArticoli == i))
                         {
-                            // il gruppo i-esimo ha qualcosa da stampare
+                            // la categoria i-esima ha qualcosa da stampare
                             bSomethingToPrintGrpParam[i] = true;
 
                             // questo colore va stampato ma potrebbe essere anche grigio
@@ -158,7 +158,7 @@ namespace StandCommonFiles
         }
 
         /// <summary>
-        /// verifica se è l'ultimo gruppo da stampare, i contatori vanno esclusi
+        /// verifica se è l'ultima categoria da stampare, i contatori vanno esclusi
         /// </summary>
         public static bool CheckLastGroup(bool[] bSomethingToPrintParam, int iParam)
         {
@@ -212,8 +212,8 @@ namespace StandCommonFiles
         }
 #endif
 
-        /// <summary>verifica se è l'ultimo Articolo significativo da stampare per unita nello stesso gruppo</summary>
-        public static bool CheckLastItemToPrint_OnSameGroup(TData dataIdParam, int iGroupParam, int iArtParam)
+        /// <summary>verifica se è l'ultimo Articolo significativo da stampare per unita nello stessa categoria</summary>
+        public static bool CheckLastItemToPrint_OnSameCategory(TData dataIdParam, int iGroupParam, int iArtParam)
         {
             bool bLast;
             int j, iTotaleQuantity = 0;
@@ -908,7 +908,7 @@ namespace StandCommonFiles
             if (iNumOfReceiptsParam == 0)
                 iNumOfReceiptsParam = dataIdParam.iNumOfLastReceipt;
 
-            // utile per le funzioni CheckSomethingToPrint(), CheckLastItemAndGroupToCut(), CheckLastItemToPrint_OnSameGroup()
+            // utile per le funzioni CheckSomethingToPrint(), CheckLastItemAndGroupToCut(), CheckLastItemToPrint_OnSameCategory()
             for (i = 0; i < MAX_ITEMS_NUM + EXTRA_ITEMS_NUM; i++) // azzeramento
                 dataIdParam.Articolo[i].bLocalAlreadyPrinted = false;
 
@@ -1229,7 +1229,7 @@ namespace StandCommonFiles
                     // stampa #4: raggruppamento per iCategoriaArticoli, evita DEST_BUONI
                     for (i = 0; i < (NUM_COPIES_GRPS - 1); i++)
                     {
-                        // per ogni Gruppo
+                        // per ogni categoria
                         bGroupsTextToPrint = true;
 
                         // evita il taglio con CONTATORI e DEST_TIPO1
@@ -1319,8 +1319,8 @@ namespace StandCommonFiles
                                 // segna come stampato
                                 dataIdParam.Articolo[j].bLocalAlreadyPrinted = true;
 
-                                // se è l'ultimo del gruppo vediamo ...
-                                if (CheckLastItemToPrint_OnSameGroup(dataIdParam, iCatReorderPtr[i], j))
+                                // se è l'ultimo del categoria vediamo ...
+                                if (CheckLastItemToPrint_OnSameCategory(dataIdParam, iCatReorderPtr[i], j))
                                 {
                                     // se c'è il taglio
                                     if (!bIsSummaryParam && bReceiptGroups_CutRequired && !((iCatReorderPtr[i] == (int)DEST_TYPE.DEST_COUNTER) && bSomethingInto_GrpToPrint[(int)DEST_TYPE.DEST_TIPO1]))
@@ -1435,7 +1435,7 @@ namespace StandCommonFiles
 
             CheckSomethingToPrint(bSomethingInto_GrpToPrint, bSomethingInto_ClrToPrint, dataIdParam);
 
-            // utile per le funzioni CheckSomethingToPrint(), CheckLastItemAndGroupToCut(), CheckLastItemToPrint_OnSameGroup()
+            // utile per le funzioni CheckSomethingToPrint(), CheckLastItemAndGroupToCut(), CheckLastItemToPrint_OnSameCategory()
             for (i = 0; i < MAX_ITEMS_NUM + EXTRA_ITEMS_NUM; i++) // azzeramento
                 dataIdParam.Articolo[i].bLocalAlreadyPrinted = false;
 
@@ -1462,7 +1462,7 @@ namespace StandCommonFiles
                 if (!dataIdParam.bCopiesGroupsFlag[i])
                     continue;
 
-                // verifica risparmio carta: se tutti gli articoli da stampare sono soggetti al risparmio carta, allora non stampare il gruppo
+                // verifica risparmio carta: se tutti gli articoli da stampare sono soggetti al risparmio carta, allora non stampare la categoria
                 if (CheckIfSavingPossible(bSomethingInto_GrpToPrint, dataIdParam))
                     continue;
 
@@ -1570,7 +1570,7 @@ namespace StandCommonFiles
                             iEqRowsNumber += 4;
                         }
 
-                        // posto qui per valutare il tipo di stampa gruppo
+                        // posto qui per valutare il tipo di stampa categoria
                         bColorLoop = (dataIdParam.iGroupsColor[i] > 0);
                         iColorLoop = dataIdParam.iGroupsColor[i];
 
@@ -1650,7 +1650,7 @@ namespace StandCommonFiles
                                             _fPrint.WriteLine(_RCP_FMT_32_CPY, dataIdParam.Articolo[j].iQuantitaOrdine, dataIdParam.Articolo[j].sTipo);
                                             iEqRowsNumber++;
 
-                                            if (CheckLastItemToPrint_OnSameGroup(dataIdParam, (int)DEST_TYPE.DEST_COUNTER, j))
+                                            if (CheckLastItemToPrint_OnSameCategory(dataIdParam, (int)DEST_TYPE.DEST_COUNTER, j))
                                             {
                                                 _fPrint.WriteLine();
                                                 iEqRowsNumber++;

@@ -1713,7 +1713,7 @@
             this.Name = "FrmMain";
             this.SizeGripStyle = System.Windows.Forms.SizeGripStyle.Show;
             this.StartPosition = System.Windows.Forms.FormStartPosition.Manual;
-            this.Text = "StandFacile 2026";
+            this.Text = "StandFacile 2027";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.FrmMain_FormClosing);
             this.Resize += new System.EventHandler(this.FormResize);
             this.MainMenu.ResumeLayout(false);

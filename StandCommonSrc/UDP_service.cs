@@ -1,6 +1,6 @@
 ﻿/**********************************************************************
     NomeFile : StandFacile/Udp_Service.cs
-    Data	 : 12.11.2026
+    Data	 : 18.08.2026
     Autore   : Mauro Artuso
 
     gestione delle notifiche UDP tra le postazioni:
@@ -90,6 +90,10 @@ namespace StandCommonFiles
             {
                 FrmMain.rFrmMain.SetShortUpdateTimeout(2);
             }
+            else if (msg.Contains(UDP_EVENTS.PRICELIST_MODIFIED_EVENT))
+            {
+                WarningManager(WRN_PRLM);
+            }
 
 #elif STANDFACILE
             if (msg.Contains(UDP_EVENTS.CASHDESK_UP_PING_EVENT) && dBaseIntf.bUSA_NDB())
@@ -123,16 +127,7 @@ namespace StandCommonFiles
             {
                 WarningManager(WRN_PRLM);
             }
-#endif      
-
-            // per tutte le App
-#if !STAND_ORDINI
-            else
-#endif
-                if (msg.Contains(UDP_EVENTS.PRICELIST_MODIFIED_EVENT))
-                {
-                    WarningManager(WRN_PRLM);
-                }
+#endif            
         }
 
         private void OnClientMessage(IPEndPoint ep, string msg)

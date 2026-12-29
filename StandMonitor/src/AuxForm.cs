@@ -122,7 +122,7 @@ namespace StandFacile
                 DBGrid.Columns[1].HeaderText = "Q.tà Venduta";
                 DBGrid.Columns[2].HeaderText = "da consegnare";
                 DBGrid.Columns[3].HeaderText = "Disponibilità";
-                DBGrid.Columns[4].HeaderText = "Gruppo";
+                DBGrid.Columns[4].HeaderText = "Categoria";
 
                 DBGrid.Columns[0].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleLeft;
                 DBGrid.Columns[1].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;

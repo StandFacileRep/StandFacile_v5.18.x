@@ -237,7 +237,7 @@ namespace StandFacile
                         // lo spazio è solo per allineamento
                         sStrNum = sStrBarcode.Substring(sStrBarcode.Length - 5, 4); // numero
                         sStrDay = sStrBarcode.Substring(2, 6);      // data
-                        sStrGruppo = sStrBarcode.Substring(0, 2);   // Gruppo
+                        sStrGruppo = sStrBarcode.Substring(0, 2);   // Categoria
 
                         sLog = String.Format("Mainform : barcode = {0}", sStrBarcode);
                         Logger.Info(sLog);
@@ -246,7 +246,7 @@ namespace StandFacile
                     {
                         sStrNum = sStrBarcode;     // numero
                         sStrDay = _sDataBarcode;   // data
-                        sStrGruppo = "-1";         // Gruppo
+                        sStrGruppo = "-1";         // Categoria
 
                         sLog = String.Format("Mainform : manuale = {0}", sStrBarcode);
                         Logger.Info(sLog);

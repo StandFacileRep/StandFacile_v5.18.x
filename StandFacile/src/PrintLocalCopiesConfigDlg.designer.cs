@@ -170,7 +170,7 @@
             this.LC_panelLocalCopies.Controls.Add(this.LC_checkBoxLocalCopy);
             this.LC_panelLocalCopies.Location = new System.Drawing.Point(16, 190);
             this.LC_panelLocalCopies.Name = "LC_panelLocalCopies";
-            this.LC_panelLocalCopies.Size = new System.Drawing.Size(517, 379);
+            this.LC_panelLocalCopies.Size = new System.Drawing.Size(532, 379);
             this.LC_panelLocalCopies.TabIndex = 6;
             // 
             // LC_checkBox_LocPrices
@@ -202,7 +202,7 @@
             this.LC_checkBox_AvoidPrintGroups.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.LC_checkBox_AvoidPrintGroups.Location = new System.Drawing.Point(265, 24);
             this.LC_checkBox_AvoidPrintGroups.Name = "LC_checkBox_AvoidPrintGroups";
-            this.LC_checkBox_AvoidPrintGroups.Size = new System.Drawing.Size(239, 18);
+            this.LC_checkBox_AvoidPrintGroups.Size = new System.Drawing.Size(261, 18);
             this.LC_checkBox_AvoidPrintGroups.TabIndex = 4;
             this.LC_checkBox_AvoidPrintGroups.Text = "evita stampa per categorie non selezionate";
             this.LC_checkBox_AvoidPrintGroups.UseVisualStyleBackColor = true;
@@ -225,7 +225,7 @@
             this.LC_checkBox_CUT.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.LC_checkBox_CUT.Location = new System.Drawing.Point(17, 89);
             this.LC_checkBox_CUT.Name = "LC_checkBox_CUT";
-            this.LC_checkBox_CUT.Size = new System.Drawing.Size(221, 18);
+            this.LC_checkBox_CUT.Size = new System.Drawing.Size(238, 18);
             this.LC_checkBox_CUT.TabIndex = 2;
             this.LC_checkBox_CUT.Text = "stampa con taglio di separaz. categorie";
             this.LC_checkBox_CUT.UseVisualStyleBackColor = true;
@@ -256,9 +256,9 @@
             this.panelCopies.Controls.Add(this.checkBoxCopia_2);
             this.panelCopies.Controls.Add(this.checkBoxCopia_1);
             this.panelCopies.Controls.Add(this.checkBoxCopia_0);
-            this.panelCopies.Location = new System.Drawing.Point(10, 156);
+            this.panelCopies.Location = new System.Drawing.Point(12, 156);
             this.panelCopies.Name = "panelCopies";
-            this.panelCopies.Size = new System.Drawing.Size(496, 209);
+            this.panelCopies.Size = new System.Drawing.Size(506, 209);
             this.panelCopies.TabIndex = 1;
             // 
             // checkBoxCopia_9
@@ -292,7 +292,7 @@
             this.labelNoWebLoad.Name = "labelNoWebLoad";
             this.labelNoWebLoad.Size = new System.Drawing.Size(163, 13);
             this.labelNoWebLoad.TabIndex = 9;
-            this.labelNoWebLoad.Text = "no ordini web per questo gruppo";
+            this.labelNoWebLoad.Text = "no ordini web per questa categoria";
             // 
             // checkBoxCopia_7
             // 
@@ -443,10 +443,10 @@
             this.LC_label2.Font = new System.Drawing.Font("Tahoma", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.LC_label2.Location = new System.Drawing.Point(29, 139);
             this.LC_label2.Name = "LC_label2";
-            this.LC_label2.Size = new System.Drawing.Size(493, 16);
+            this.LC_label2.Size = new System.Drawing.Size(520, 16);
             this.LC_label2.TabIndex = 3;
-            this.LC_label2.Text = "per modifica testo descrittivo delle categorie, raggruppamento per colore, stampa in r" +
-    "ete,";
+            this.LC_label2.Text = "per modifica testo descrittivo delle categorie, raggruppamento per colore, stampa" +
+    " in rete,";
             // 
             // LC_label3
             // 
@@ -546,7 +546,7 @@
             this.AcceptButton = this.btnCancel;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(544, 726);
+            this.ClientSize = new System.Drawing.Size(560, 726);
             this.Controls.Add(this.checkBox_escpos);
             this.Controls.Add(this.LC_label5);
             this.Controls.Add(this.BtnPrintCheck);

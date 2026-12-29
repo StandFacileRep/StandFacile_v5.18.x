@@ -189,10 +189,10 @@ namespace StandFacileTests
             DB_Data.Articolo[12].iCategoriaArticoli = 3;
 
             // Act
-            bResult = CheckLastItemToPrint_OnSameGroup(DB_Data, 3, 10);
+            bResult = CheckLastItemToPrint_OnSameCategory(DB_Data, 3, 10);
             Assert.IsFalse(bResult);
 
-            bResult = CheckLastItemToPrint_OnSameGroup(DB_Data, 3, 12);
+            bResult = CheckLastItemToPrint_OnSameCategory(DB_Data, 3, 12);
             Assert.IsTrue(bResult);
         }
 

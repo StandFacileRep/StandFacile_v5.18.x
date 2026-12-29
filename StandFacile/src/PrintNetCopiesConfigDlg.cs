@@ -172,7 +172,7 @@ namespace StandFacile
             for (i = 0; i < NUM_SEP_PRINT_GROUPS; i++)
             {
                 if (i != (int)DEST_TYPE.DEST_SINGLE)
-                    _tt.SetToolTip(_pCheckBoxCopia[i], "Click attiva/disattiva la stampa di questo gruppo\nCtrl + click cambia il colore");
+                    _tt.SetToolTip(_pCheckBoxCopia[i], "Click attiva/disattiva la stampa di questa categoria\nCtrl + click cambia il colore");
 
                 if (i == (int)DEST_TYPE.DEST_SINGLE)
                 {
@@ -189,7 +189,7 @@ namespace StandFacile
                 _tt.SetToolTip(_pCheckBox_BCD[i], "stampa il barcode nella copia");
                 _tt.SetToolTip(_pCheckBoxEscPos[i], "utilizza il formato ESC/POS per la stampa");
                 _tt.SetToolTip(_pPrintersListCombo[i], "imposta la stampante per la copia");
-                _tt.SetToolTip(_pCheckBox_Risp[i], "imposta il risparmio carta per questo gruppo copie");
+                _tt.SetToolTip(_pCheckBox_Risp[i], "imposta il risparmio carta per questa categoria");
 
                 _pPrintCopyText[i].MaxLength = MAX_COPIES_TEXT_CHARS;
             }

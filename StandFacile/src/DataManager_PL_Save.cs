@@ -275,7 +275,7 @@ namespace StandFacile
                 uLocHashCode += Hash(sPrzRow);
 
                 fPrz.WriteLine(";");
-                fPrz.WriteLine("; Articolo ; prezzo unitario ; Gruppo stampa");
+                fPrz.WriteLine("; Articolo ; prezzo unitario ; Categoria stampa");
                 fPrz.WriteLine(";");
                 iRowIndex += 3;
 

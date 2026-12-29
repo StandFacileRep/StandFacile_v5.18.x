@@ -571,8 +571,8 @@ namespace StandFacile
             _gridStyle[0, 4].ForeColor = Color.Bisque; _gridStyle[0, 4].BackColor = Color.Teal;     // ALCOLICI
             _gridStyle[0, 5].ForeColor = Color.Aquamarine; _gridStyle[0, 5].BackColor = Color.Teal; // VARIE
             _gridStyle[0, 6].ForeColor = Color.LemonChiffon; _gridStyle[0, 6].BackColor = Color.Teal; // PANINI
-            _gridStyle[0, 7].ForeColor = Color.MistyRose; _gridStyle[0, 7].BackColor = Color.Teal;  // GRUPPO 8
-            _gridStyle[0, 8].ForeColor = Color.White; _gridStyle[0, 8].BackColor = Color.Teal;      // GRUPPO 9 NOWEB
+            _gridStyle[0, 7].ForeColor = Color.MistyRose; _gridStyle[0, 7].BackColor = Color.Teal;  // CATEGORIA 8
+            _gridStyle[0, 8].ForeColor = Color.White; _gridStyle[0, 8].BackColor = Color.Teal;      // CATEGORIA 9 NOWEB
             _gridStyle[0, 9].ForeColor = Color.White; _gridStyle[0, 9].BackColor = Color.Teal;      // COPIE SINGOLE
             _gridStyle[0, 10].ForeColor = Color.White; _gridStyle[0, 10].BackColor = Color.Teal;    // CONTATORI
             _gridStyle[0, 11].ForeColor = Color.White; _gridStyle[0, 11].BackColor = Color.Teal;    // BUONI SPESA

@@ -15,7 +15,7 @@ namespace StandFacile
     public struct Define
     {
         /// <summary>titolo</summary>
-        public const string TITLE = "Stand Ordini 2026";
+        public const string TITLE = "Stand Ordini 2027";
 
         /// <summary>nome dell'eseguibile</summary>
         public const string THE_APP = "StandOrdini.exe";
@@ -65,7 +65,7 @@ namespace StandFacile
             public String sEvent;
             /// <summary>TQueue_Obj: numero dello scontrino</summary>
             public int iNumTicket;
-            /// <summary>TQueue_Obj: numero del Gruppo</summary>
+            /// <summary>TQueue_Obj: numero della Categoria</summary>
             public int iGruppo;
 
             /// <summary>costruttore struct per la gestione degli eventi</summary>
