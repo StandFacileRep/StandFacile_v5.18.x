@@ -9,16 +9,17 @@
     SF_Data si può utilizzare di sicuro all'interno di WriteLocalCopy
  *********************************************************************************/
 
-using StandFacile;
 using System;
+using System.IO;
 using System.Drawing;
 using System.Drawing.Printing;
-using System.IO;
 using static StandCommonFiles.ComDef;
 using static StandCommonFiles.CommonCl;
-using static StandFacile.Config;
-using static StandFacile.Define;
+
+using StandFacile;
 using static StandFacile.glb;
+using static StandFacile.Define;
+using static StandFacile.Config;
 
 namespace StandCommonFiles
 {

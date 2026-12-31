@@ -56,17 +56,10 @@
             this.WP_labelDefault = new System.Windows.Forms.Label();
             this.WP_groupBoxLogoChoice = new System.Windows.Forms.GroupBox();
             this.WP_lblLogoPreview = new System.Windows.Forms.Label();
-            this.RadioBtnLogo_B = new System.Windows.Forms.RadioButton();
-            this.RadioBtnLogo_T = new System.Windows.Forms.RadioButton();
-            this.checkBox_escpos = new System.Windows.Forms.CheckBox();
-            this.checkBox_CashDrawer = new System.Windows.Forms.CheckBox();
-            ((System.ComponentModel.ISupportInitialize)(this.WP_logoImage)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numUpDownRcpZoom)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numUpDownRepZoom)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numUpDownLogoZoom)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numUpDown_RcpMargin)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numUpDown_RepMargin)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numUpDown_LogoCenter)).BeginInit();
+            this.WP_RadioBtnLogo_B = new System.Windows.Forms.RadioButton();
+            this.WP_RadioBtnLogo_T = new System.Windows.Forms.RadioButton();
+            this.WP_checkBox_escpos = new System.Windows.Forms.CheckBox();
+            this.WP_checkBox_CashDrawer = new System.Windows.Forms.CheckBox();
             this.WP_groupBoxLogoChoice.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -460,8 +453,8 @@
             // WP_groupBoxLogoChoice
             // 
             this.WP_groupBoxLogoChoice.Controls.Add(this.WP_lblLogoPreview);
-            this.WP_groupBoxLogoChoice.Controls.Add(this.RadioBtnLogo_B);
-            this.WP_groupBoxLogoChoice.Controls.Add(this.RadioBtnLogo_T);
+            this.WP_groupBoxLogoChoice.Controls.Add(this.WP_RadioBtnLogo_B);
+            this.WP_groupBoxLogoChoice.Controls.Add(this.WP_RadioBtnLogo_T);
             this.WP_groupBoxLogoChoice.Location = new System.Drawing.Point(276, 270);
             this.WP_groupBoxLogoChoice.Name = "WP_groupBoxLogoChoice";
             this.WP_groupBoxLogoChoice.Size = new System.Drawing.Size(250, 71);
@@ -478,59 +471,59 @@
             this.WP_lblLogoPreview.TabIndex = 14;
             this.WP_lblLogoPreview.Text = "Anteprima Logo :";
             // 
-            // RadioBtnLogo_B
+            // WP_RadioBtnLogo_B
             // 
-            this.RadioBtnLogo_B.AutoSize = true;
-            this.RadioBtnLogo_B.Location = new System.Drawing.Point(142, 16);
-            this.RadioBtnLogo_B.Name = "RadioBtnLogo_B";
-            this.RadioBtnLogo_B.Size = new System.Drawing.Size(89, 17);
-            this.RadioBtnLogo_B.TabIndex = 2;
-            this.RadioBtnLogo_B.TabStop = true;
-            this.RadioBtnLogo_B.Text = "Logo inferiore";
-            this.RadioBtnLogo_B.UseVisualStyleBackColor = true;
-            this.RadioBtnLogo_B.Click += new System.EventHandler(this.RadioBtnLogo_Click);
+            this.WP_RadioBtnLogo_B.AutoSize = true;
+            this.WP_RadioBtnLogo_B.Location = new System.Drawing.Point(142, 16);
+            this.WP_RadioBtnLogo_B.Name = "WP_RadioBtnLogo_B";
+            this.WP_RadioBtnLogo_B.Size = new System.Drawing.Size(89, 17);
+            this.WP_RadioBtnLogo_B.TabIndex = 2;
+            this.WP_RadioBtnLogo_B.TabStop = true;
+            this.WP_RadioBtnLogo_B.Text = "Logo inferiore";
+            this.WP_RadioBtnLogo_B.UseVisualStyleBackColor = true;
+            this.WP_RadioBtnLogo_B.Click += new System.EventHandler(this.RadioBtnLogo_Click);
             // 
-            // RadioBtnLogo_T
+            // WP_RadioBtnLogo_T
             // 
-            this.RadioBtnLogo_T.AutoSize = true;
-            this.RadioBtnLogo_T.Checked = true;
-            this.RadioBtnLogo_T.Location = new System.Drawing.Point(16, 16);
-            this.RadioBtnLogo_T.Name = "RadioBtnLogo_T";
-            this.RadioBtnLogo_T.Size = new System.Drawing.Size(95, 17);
-            this.RadioBtnLogo_T.TabIndex = 1;
-            this.RadioBtnLogo_T.TabStop = true;
-            this.RadioBtnLogo_T.Text = "Logo superiore";
-            this.RadioBtnLogo_T.UseVisualStyleBackColor = true;
-            this.RadioBtnLogo_T.Click += new System.EventHandler(this.RadioBtnLogo_Click);
+            this.WP_RadioBtnLogo_T.AutoSize = true;
+            this.WP_RadioBtnLogo_T.Checked = true;
+            this.WP_RadioBtnLogo_T.Location = new System.Drawing.Point(16, 16);
+            this.WP_RadioBtnLogo_T.Name = "WP_RadioBtnLogo_T";
+            this.WP_RadioBtnLogo_T.Size = new System.Drawing.Size(95, 17);
+            this.WP_RadioBtnLogo_T.TabIndex = 1;
+            this.WP_RadioBtnLogo_T.TabStop = true;
+            this.WP_RadioBtnLogo_T.Text = "Logo superiore";
+            this.WP_RadioBtnLogo_T.UseVisualStyleBackColor = true;
+            this.WP_RadioBtnLogo_T.Click += new System.EventHandler(this.RadioBtnLogo_Click);
             // 
-            // checkBox_escpos
+            // WP_checkBox_escpos
             // 
-            this.checkBox_escpos.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.checkBox_escpos.AutoSize = true;
-            this.checkBox_escpos.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.checkBox_escpos.Location = new System.Drawing.Point(35, 546);
-            this.checkBox_escpos.Name = "checkBox_escpos";
-            this.checkBox_escpos.Padding = new System.Windows.Forms.Padding(1);
-            this.checkBox_escpos.Size = new System.Drawing.Size(252, 20);
-            this.checkBox_escpos.TabIndex = 82;
-            this.checkBox_escpos.Text = "utilizza la stampa con protocollo ESC/POS";
-            this.checkBox_escpos.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.checkBox_escpos.UseVisualStyleBackColor = true;
-            this.checkBox_escpos.Click += new System.EventHandler(this.checkBox_escpos_Click);
+            this.WP_checkBox_escpos.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.WP_checkBox_escpos.AutoSize = true;
+            this.WP_checkBox_escpos.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.WP_checkBox_escpos.Location = new System.Drawing.Point(35, 546);
+            this.WP_checkBox_escpos.Name = "WP_checkBox_escpos";
+            this.WP_checkBox_escpos.Padding = new System.Windows.Forms.Padding(1);
+            this.WP_checkBox_escpos.Size = new System.Drawing.Size(252, 20);
+            this.WP_checkBox_escpos.TabIndex = 82;
+            this.WP_checkBox_escpos.Text = "utilizza la stampa con protocollo ESC/POS";
+            this.WP_checkBox_escpos.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.WP_checkBox_escpos.UseVisualStyleBackColor = true;
+            this.WP_checkBox_escpos.Click += new System.EventHandler(this.checkBox_escpos_Click);
             // 
-            // checkBox_CashDrawer
+            // WP_checkBox_CashDrawer
             // 
-            this.checkBox_CashDrawer.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.checkBox_CashDrawer.AutoSize = true;
-            this.checkBox_CashDrawer.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.checkBox_CashDrawer.Location = new System.Drawing.Point(35, 582);
-            this.checkBox_CashDrawer.Name = "checkBox_CashDrawer";
-            this.checkBox_CashDrawer.Padding = new System.Windows.Forms.Padding(1);
-            this.checkBox_CashDrawer.Size = new System.Drawing.Size(254, 20);
-            this.checkBox_CashDrawer.TabIndex = 83;
-            this.checkBox_CashDrawer.Text = "comanda apertura cassetto con ESC/POS";
-            this.checkBox_CashDrawer.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.checkBox_CashDrawer.UseVisualStyleBackColor = true;
+            this.WP_checkBox_CashDrawer.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.WP_checkBox_CashDrawer.AutoSize = true;
+            this.WP_checkBox_CashDrawer.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.WP_checkBox_CashDrawer.Location = new System.Drawing.Point(35, 582);
+            this.WP_checkBox_CashDrawer.Name = "WP_checkBox_CashDrawer";
+            this.WP_checkBox_CashDrawer.Padding = new System.Windows.Forms.Padding(1);
+            this.WP_checkBox_CashDrawer.Size = new System.Drawing.Size(254, 20);
+            this.WP_checkBox_CashDrawer.TabIndex = 83;
+            this.WP_checkBox_CashDrawer.Text = "comanda apertura cassetto con ESC/POS";
+            this.WP_checkBox_CashDrawer.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.WP_checkBox_CashDrawer.UseVisualStyleBackColor = true;
             // 
             // WinPrinterDlg
             // 
@@ -538,8 +531,8 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(543, 669);
-            this.Controls.Add(this.checkBox_CashDrawer);
-            this.Controls.Add(this.checkBox_escpos);
+            this.Controls.Add(this.WP_checkBox_CashDrawer);
+            this.Controls.Add(this.WP_checkBox_escpos);
             this.Controls.Add(this.WP_groupBoxLogoChoice);
             this.Controls.Add(this.WP_labelDefault);
             this.Controls.Add(this.WP_btnDefaults);
@@ -577,13 +570,6 @@
             this.Text = "Impostazioni stampante Scontrino Windows o ESC/POS";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.WinPrinterDlg_FormClosing);
             this.Click += new System.EventHandler(this.NumUpDown_Click);
-            ((System.ComponentModel.ISupportInitialize)(this.WP_logoImage)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numUpDownRcpZoom)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numUpDownRepZoom)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numUpDownLogoZoom)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numUpDown_RcpMargin)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numUpDown_RepMargin)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numUpDown_LogoCenter)).EndInit();
             this.WP_groupBoxLogoChoice.ResumeLayout(false);
             this.WP_groupBoxLogoChoice.PerformLayout();
             this.ResumeLayout(false);
@@ -620,10 +606,10 @@
         private System.Windows.Forms.Button WP_btnDefaults;
         private System.Windows.Forms.Label WP_labelDefault;
         private System.Windows.Forms.GroupBox WP_groupBoxLogoChoice;
-        private System.Windows.Forms.RadioButton RadioBtnLogo_T;
+        private System.Windows.Forms.RadioButton WP_RadioBtnLogo_T;
         private System.Windows.Forms.Label WP_lblLogoPreview;
-        private System.Windows.Forms.RadioButton RadioBtnLogo_B;
-        private System.Windows.Forms.CheckBox checkBox_escpos;
-        private System.Windows.Forms.CheckBox checkBox_CashDrawer;
+        private System.Windows.Forms.RadioButton WP_RadioBtnLogo_B;
+        private System.Windows.Forms.CheckBox WP_checkBox_escpos;
+        private System.Windows.Forms.CheckBox WP_checkBox_CashDrawer;
     }
 }

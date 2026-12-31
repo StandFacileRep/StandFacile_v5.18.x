@@ -34,7 +34,7 @@ namespace StandFacile
         {
             InitializeComponent();
 
-            _tt.SetToolTip(BtnCanc, "reimposta il contenuto del file config.ini ad un valore standard");
+            _tt.SetToolTip(BtnCanc, "reimposta il contenuto del file config.ini ad un valore di default");
             _tt.SetToolTip(BtnEdit, "abilita la modifica del contenuto");
             _tt.SetToolTip(BtnCancel, "esce senza salvare");
             _tt.SetToolTip(BtnSalva, "salve le modifiche effettuate sul file config.ini");

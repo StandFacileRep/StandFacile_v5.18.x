@@ -1,6 +1,6 @@
 ﻿/*******************************************************************************
 	NomeFile : StandCommonSrc/WinPrinterDlg.cs
-    Data	 : 10.10.2026
+    Data	 : 02.01.2027
 	Autore   : Mauro Artuso
 
 	Descrizione : classe per la gestione della Form per l'impostazione dei
@@ -134,8 +134,8 @@ namespace StandFacile
             // inizializzazione flags stampanti ESC POS, punto unico
             iGlbEscPosPrinterType = ReadRegistry(WIN_ESC_POS_MODEL_KEY, 0);
 
-            checkBox_escpos.Checked = IsBitSet(iGlbEscPosPrinterType, NUM_SEP_PRINT_GROUPS);
-            checkBox_CashDrawer.Checked = IsBitSet(iGlbEscPosPrinterType, NUM_SEP_PRINT_GROUPS + 3);
+            WP_checkBox_escpos.Checked = IsBitSet(iGlbEscPosPrinterType, NUM_SEP_PRINT_GROUPS);
+            WP_checkBox_CashDrawer.Checked = IsBitSet(iGlbEscPosPrinterType, NUM_SEP_PRINT_GROUPS + 3);
 
             AggiornaAspettoControlli(true);
 
@@ -389,7 +389,7 @@ namespace StandFacile
 
             if (_sWinPrinterParamsCopy.sRcpPrinterModel == _LEGACY_PRINTER)
                 Printer_Legacy.PrintSampleText(sGlbLegacyPrinterParams);
-            else if (checkBox_escpos.Checked)
+            else if (WP_checkBox_escpos.Checked)
                 Printer_ESCPOS.PrintSampleText(_sWinPrinterParamsCopy);
             else
                 Printer_Windows.PrintSampleText(_sWinPrinterParamsCopy);
@@ -408,7 +408,7 @@ namespace StandFacile
             pd.PrinterSettings.PrinterName = _sWinPrinterParamsCopy.sRcpPrinterModel;
 
             // se è una stampante ESC POS
-            if ((checkBox_escpos.Checked) || (_sWinPrinterParamsCopy.sRcpPrinterModel == _LEGACY_PRINTER))
+            if ((WP_checkBox_escpos.Checked) || (_sWinPrinterParamsCopy.sRcpPrinterModel == _LEGACY_PRINTER))
             {
                 iParam1 = Printer_ESCPOS._printerWidth;
                 iParam2 = (int)(297 * 203 / 25.4f);
@@ -527,7 +527,7 @@ namespace StandFacile
             numUpDown_RepMargin.Value = _sWinPrinterParamsCopy.iRepLeftMargin;
             numUpDown_LogoCenter.Value = _sWinPrinterParamsCopy.iLogoCenter;
 
-            if ((WP_logoImage.Size.Height > 50) && !String.IsNullOrEmpty(_sWinPrinterParamsCopy.sLogoName_T) && RadioBtnLogo_T.Checked)
+            if ((WP_logoImage.Size.Height > 50) && !String.IsNullOrEmpty(_sWinPrinterParamsCopy.sLogoName_T) && WP_RadioBtnLogo_T.Checked)
             {
                 String sTmp;
                 sTmp = String.Format("Anteprima Logo_T {0} x {1} px :\n", _sWinPrinterParamsCopy.iLogoWidth_T, _sWinPrinterParamsCopy.iLogoHeight_T);
@@ -543,28 +543,28 @@ namespace StandFacile
                 WP_lblLogoPreview.Text = "Anteprima Logo :";
 
             // abilita/disabilita alcuni controlli se è selezionata la stampante ESC POS
-            numUpDown_RcpMargin.Enabled = !checkBox_escpos.Checked;
-            numUpDown_RepMargin.Enabled = !checkBox_escpos.Checked;
-            WP_labelMarginRcp.Enabled = !checkBox_escpos.Checked;
-            WP_labelMarginRep.Enabled = !checkBox_escpos.Checked;
+            numUpDown_RcpMargin.Enabled = !WP_checkBox_escpos.Checked;
+            numUpDown_RepMargin.Enabled = !WP_checkBox_escpos.Checked;
+            WP_labelMarginRcp.Enabled = !WP_checkBox_escpos.Checked;
+            WP_labelMarginRep.Enabled = !WP_checkBox_escpos.Checked;
 
-            WP_labelCenterLogo.Enabled = !checkBox_escpos.Checked;
-            numUpDown_LogoCenter.Enabled = !checkBox_escpos.Checked;
+            WP_labelCenterLogo.Enabled = !WP_checkBox_escpos.Checked;
+            numUpDown_LogoCenter.Enabled = !WP_checkBox_escpos.Checked;
 
-            WP_btnRcpFontSelect.Enabled = !checkBox_escpos.Checked;
-            WP_labelZoomRcp.Enabled = !checkBox_escpos.Checked;
-            numUpDownRcpZoom.Enabled = !checkBox_escpos.Checked;
+            WP_btnRcpFontSelect.Enabled = !WP_checkBox_escpos.Checked;
+            WP_labelZoomRcp.Enabled = !WP_checkBox_escpos.Checked;
+            numUpDownRcpZoom.Enabled = !WP_checkBox_escpos.Checked;
 
-            WP_btnRepFontSelect.Enabled = !checkBox_escpos.Checked;
-            WP_labelZoomRep.Enabled = !checkBox_escpos.Checked;
-            numUpDownRepZoom.Enabled = !checkBox_escpos.Checked;
+            WP_btnRepFontSelect.Enabled = !WP_checkBox_escpos.Checked;
+            WP_labelZoomRep.Enabled = !WP_checkBox_escpos.Checked;
+            numUpDownRepZoom.Enabled = !WP_checkBox_escpos.Checked;
 
-            WP_lblRecap.Enabled = !checkBox_escpos.Checked;
-            Memo.Enabled = !checkBox_escpos.Checked;
+            WP_lblRecap.Enabled = !WP_checkBox_escpos.Checked;
+            Memo.Enabled = !WP_checkBox_escpos.Checked;
 
-            checkBox_CashDrawer.Enabled = checkBox_escpos.Checked;
+            WP_checkBox_CashDrawer.Enabled = WP_checkBox_escpos.Checked;
 
-            if (checkBox_escpos.Checked)
+            if (WP_checkBox_escpos.Checked)
                 PrintersListCombo.DropDownStyle = ComboBoxStyle.DropDown; // editabile
             else
                 PrintersListCombo.DropDownStyle = ComboBoxStyle.DropDownList;
@@ -629,7 +629,7 @@ namespace StandFacile
             sDir = DataManager.GetExeDir() + "\\";
 #endif
 
-            if (RadioBtnLogo_T.Checked)
+            if (WP_RadioBtnLogo_T.Checked)
             {
                 if (File.Exists(sDir + "Logo_T.jpg"))
                     File.Delete(sDir + "Logo_T.jpg");
@@ -675,7 +675,7 @@ namespace StandFacile
 #if STANDFACILE
                 sDir = DataManager.GetExeDir() + "\\";
 #endif
-                if (RadioBtnLogo_T.Checked)
+                if (WP_RadioBtnLogo_T.Checked)
                     sDestinationFile = "Logo_T" + sTmpDot;
                 else
                     sDestinationFile = "Logo_B" + sTmpDot;
@@ -706,7 +706,7 @@ namespace StandFacile
                         {
                             WP_logoImage.Image = new Bitmap(tmpImage);
 
-                            if (RadioBtnLogo_T.Checked)
+                            if (WP_RadioBtnLogo_T.Checked)
                             {
                                 _sWinPrinterParamsCopy.sLogoName_T = sDestinationFile;
                                 _sWinPrinterParamsCopy.iLogoWidth_T = tmpImage.Width;
@@ -751,7 +751,7 @@ namespace StandFacile
 
         private void BtnDeleteLogo_Click(object sender, EventArgs e)
         {
-            if (RadioBtnLogo_T.Checked)
+            if (WP_RadioBtnLogo_T.Checked)
                 _sWinPrinterParamsCopy.sLogoName_T = "";
             else
                 _sWinPrinterParamsCopy.sLogoName_B = "";
@@ -798,7 +798,7 @@ namespace StandFacile
                 tmpImage = new Bitmap(sDir + _sWinPrinterParamsCopy.sLogoName_T);
                 LogoImage_T = new Bitmap(tmpImage);
 
-                if (RadioBtnLogo_T.Checked)
+                if (WP_RadioBtnLogo_T.Checked)
                     WP_logoImage.Image = new Bitmap(tmpImage);
 
                 _sWinPrinterParamsCopy.iLogoWidth_T = tmpImage.Size.Width;
@@ -809,7 +809,7 @@ namespace StandFacile
                 // libera la risorsa file
                 tmpImage.Dispose();
             }
-            else if ((WP_logoImage.Image != null) && RadioBtnLogo_T.Checked)
+            else if ((WP_logoImage.Image != null) && WP_RadioBtnLogo_T.Checked)
             {
                 WP_logoImage.Image.Dispose();
                 WP_logoImage.Image = null;
@@ -823,7 +823,7 @@ namespace StandFacile
                 tmpImage = new Bitmap(sDir + _sWinPrinterParamsCopy.sLogoName_B);
                 LogoImage_B = new Bitmap(tmpImage);
 
-                if (RadioBtnLogo_B.Checked)
+                if (WP_RadioBtnLogo_B.Checked)
                     WP_logoImage.Image = new Bitmap(tmpImage);
 
                 _sWinPrinterParamsCopy.iLogoWidth_B = tmpImage.Size.Width;
@@ -834,7 +834,7 @@ namespace StandFacile
                 // libera la risorsa file
                 tmpImage.Dispose();
             }
-            else if ((WP_logoImage.Image != null) && RadioBtnLogo_B.Checked)
+            else if ((WP_logoImage.Image != null) && WP_RadioBtnLogo_B.Checked)
             {
                 WP_logoImage.Image.Dispose();
                 WP_logoImage.Image = null;
@@ -889,8 +889,8 @@ namespace StandFacile
 
             WriteRegistry(LOGO_WIN_CENTER_KEY, sGlbWinPrinterParams.iLogoCenter);
 
-            iGlbEscPosPrinterType = UpdateBit(iGlbEscPosPrinterType, checkBox_escpos.Checked, NUM_SEP_PRINT_GROUPS);
-            iGlbEscPosPrinterType = UpdateBit(iGlbEscPosPrinterType, checkBox_CashDrawer.Checked, NUM_SEP_PRINT_GROUPS + 3);
+            iGlbEscPosPrinterType = UpdateBit(iGlbEscPosPrinterType, WP_checkBox_escpos.Checked, NUM_SEP_PRINT_GROUPS);
+            iGlbEscPosPrinterType = UpdateBit(iGlbEscPosPrinterType, WP_checkBox_CashDrawer.Checked, NUM_SEP_PRINT_GROUPS + 3);
             WriteRegistry(WIN_ESC_POS_MODEL_KEY, iGlbEscPosPrinterType);
 
             Logger.Info("WinPrinterDlg : OKBtnClick");

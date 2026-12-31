@@ -548,7 +548,7 @@ namespace StandCommonFiles
             DEST_TIPO7,
             /// <summary>categoria generica es: caffetteria</summary>
             DEST_TIPO8,
-            /// <summary>categoria generica es: CATEGORIA 9 (no-web)</summary>
+            /// <summary>categoria generica es: categoria 9 (no-web)</summary>
             DEST_TIPO9_NOWEB,
             /// <summary>categoria destinazioni singole</summary>
             DEST_SINGLE,
@@ -567,10 +567,10 @@ namespace StandCommonFiles
         /// </summary>
         public static readonly int NUM_SEP_PRINT_GROUPS = NUM_COPIES_GRPS - 2;
 
-        /// <summary>numero=14 del "categoria di stampa virtuale" che identifica barcode di prevendita</summary>
+        /// <summary>numero=14 della "categoria di stampa virtuale" che identifica barcode di prevendita</summary>
         public static readonly int NUM_PRE_SALE_GRP = 14;
 
-        /// <summary>numero=15 del "categoria di stampa virtuale" che identifica barcode di vendita WEB</summary>
+        /// <summary>numero=15 della "categoria di stampa virtuale" che identifica barcode di vendita WEB</summary>
         public static readonly int NUM_WEB_SALE_GRP = 15;
 
         /// <summary>numero=9 delle categorie di Articoli con label editabile, sono le prime 9</summary>
@@ -1351,7 +1351,7 @@ namespace StandCommonFiles
                                                           "categoria 7", "categoria 8", "categoria 9 (no-web)", "Copie singole", "Contatori", "Buoni sconto" };
 
         /// <summary>testo short descrittivo delle categorie di Articoli</summary>
-        public static readonly String[] sConstCategoriesShort = { "G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8", "G9", "CS", "CN", "BS" };
+        public static readonly String[] sConstCategoriesShort = { "C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9", "CS", "CN", "BS" };
 
         /// <summary>testo esteso descrittivo delle categorie di Articoli</summary>
         public static readonly String[] sConstCategoriesGroupsText =

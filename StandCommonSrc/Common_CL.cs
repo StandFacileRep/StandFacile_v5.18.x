@@ -986,7 +986,7 @@ namespace StandCommonFiles
         }
 
         /// <summary>
-        /// ritorna il colore foregroung e background per le categorie di Articoli
+        /// ritorna il colore foreground e background per le categorie di Articoli
         /// </summary>
         static public Color[] GetColor(int iParam)
         {

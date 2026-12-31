@@ -63,11 +63,8 @@ namespace StandFacile
 
             # GS0..#GS5 testo specifico per le diverse categorie di stampa a cui gli
              Articoli possono appartenere che verrà stampato nelle copie, ad esempio :
-
-            "##### COPIA BIBITE #####",  "##### COPIA CUCINA #####",
-            "##### CATEGORIA N.1 #####", "##### CATEGORIA N.2 #####",
-            "##### CATEGORIA N.3 #####", "##### CATEGORIA N.4 #####"
-            "##### CONTATORI #####"
+            PRIMI, SECONDI, CONTORNI, ANALCOLICI
+            ALCOLICI, VARIE, PANINI,  DESSERT
 
             # GS indica Gruppo SET
             # GC indica Gruppo CLEAR
