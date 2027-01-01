@@ -134,7 +134,7 @@ namespace StandFacile
                 }
 
                 // salva tutti i testi delle copie
-                fPrz.WriteLine(";\n; descrizioni categorie copie");
+                fPrz.WriteLine(";\n; descrizioni categorie articoli");
                 iRowIndex += 2;
 
                 for (i = 0; i < NUM_EDIT_GROUPS; i++)
@@ -176,7 +176,7 @@ namespace StandFacile
                 Console.WriteLine("DataManager : uLocHashCode = {0}, uWebHashCode = {1}, sPrzRow = {2}", uLocHashCode, uWebHashCode, sPrzRow);
 
                 // salva tutti i testi dei colori
-                fPrz.WriteLine(";\n; descrizioni categorie per colore");
+                fPrz.WriteLine(";\n; descrizioni gruppi per colore");
                 iRowIndex += 2;
 
                 for (i = 0; i < NUM_GROUPS_COLORS - 1; i++)

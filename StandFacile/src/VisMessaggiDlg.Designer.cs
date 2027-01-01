@@ -201,12 +201,12 @@
             this.PrintersListCombo.Size = new System.Drawing.Size(211, 21);
             this.PrintersListCombo.TabIndex = 21;
             // 
-            // checkBox_escpos
+            // LC_checkBox_escpos
             // 
             this.checkBox_escpos.AutoSize = true;
             this.checkBox_escpos.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.checkBox_escpos.Location = new System.Drawing.Point(30, 400);
-            this.checkBox_escpos.Name = "checkBox_escpos";
+            this.checkBox_escpos.Name = "LC_checkBox_escpos";
             this.checkBox_escpos.Padding = new System.Windows.Forms.Padding(1);
             this.checkBox_escpos.Size = new System.Drawing.Size(256, 20);
             this.checkBox_escpos.TabIndex = 84;

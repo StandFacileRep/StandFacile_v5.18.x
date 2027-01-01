@@ -201,9 +201,9 @@
             this.ckBox_0.AutoSize = true;
             this.ckBox_0.Location = new System.Drawing.Point(369, 127);
             this.ckBox_0.Name = "ckBox_0";
-            this.ckBox_0.Size = new System.Drawing.Size(40, 17);
+            this.ckBox_0.Size = new System.Drawing.Size(39, 17);
             this.ckBox_0.TabIndex = 2;
-            this.ckBox_0.Text = "G1";
+            this.ckBox_0.Text = "C1";
             this.ckBox_0.UseVisualStyleBackColor = true;
             this.ckBox_0.Click += new System.EventHandler(this.CheckBox_Click);
             // 
@@ -212,9 +212,9 @@
             this.ckBox_1.AutoSize = true;
             this.ckBox_1.Location = new System.Drawing.Point(432, 127);
             this.ckBox_1.Name = "ckBox_1";
-            this.ckBox_1.Size = new System.Drawing.Size(40, 17);
+            this.ckBox_1.Size = new System.Drawing.Size(39, 17);
             this.ckBox_1.TabIndex = 3;
-            this.ckBox_1.Text = "G2";
+            this.ckBox_1.Text = "C2";
             this.ckBox_1.UseVisualStyleBackColor = true;
             this.ckBox_1.Click += new System.EventHandler(this.CheckBox_Click);
             // 
@@ -223,9 +223,9 @@
             this.ckBox_2.AutoSize = true;
             this.ckBox_2.Location = new System.Drawing.Point(495, 127);
             this.ckBox_2.Name = "ckBox_2";
-            this.ckBox_2.Size = new System.Drawing.Size(40, 17);
+            this.ckBox_2.Size = new System.Drawing.Size(39, 17);
             this.ckBox_2.TabIndex = 4;
-            this.ckBox_2.Text = "G3";
+            this.ckBox_2.Text = "C3";
             this.ckBox_2.UseVisualStyleBackColor = true;
             this.ckBox_2.Click += new System.EventHandler(this.CheckBox_Click);
             // 
@@ -234,9 +234,9 @@
             this.ckBox_3.AutoSize = true;
             this.ckBox_3.Location = new System.Drawing.Point(558, 128);
             this.ckBox_3.Name = "ckBox_3";
-            this.ckBox_3.Size = new System.Drawing.Size(40, 17);
+            this.ckBox_3.Size = new System.Drawing.Size(39, 17);
             this.ckBox_3.TabIndex = 5;
-            this.ckBox_3.Text = "G4";
+            this.ckBox_3.Text = "C4";
             this.ckBox_3.UseVisualStyleBackColor = true;
             this.ckBox_3.Click += new System.EventHandler(this.CheckBox_Click);
             // 
@@ -245,9 +245,9 @@
             this.ckBox_4.AutoSize = true;
             this.ckBox_4.Location = new System.Drawing.Point(369, 156);
             this.ckBox_4.Name = "ckBox_4";
-            this.ckBox_4.Size = new System.Drawing.Size(40, 17);
+            this.ckBox_4.Size = new System.Drawing.Size(39, 17);
             this.ckBox_4.TabIndex = 6;
-            this.ckBox_4.Text = "G5";
+            this.ckBox_4.Text = "C5";
             this.ckBox_4.UseVisualStyleBackColor = true;
             this.ckBox_4.Click += new System.EventHandler(this.CheckBox_Click);
             // 
@@ -256,9 +256,9 @@
             this.ckBox_5.AutoSize = true;
             this.ckBox_5.Location = new System.Drawing.Point(432, 156);
             this.ckBox_5.Name = "ckBox_5";
-            this.ckBox_5.Size = new System.Drawing.Size(40, 17);
+            this.ckBox_5.Size = new System.Drawing.Size(39, 17);
             this.ckBox_5.TabIndex = 7;
-            this.ckBox_5.Text = "G6";
+            this.ckBox_5.Text = "C6";
             this.ckBox_5.UseVisualStyleBackColor = true;
             this.ckBox_5.Click += new System.EventHandler(this.CheckBox_Click);
             // 
@@ -280,7 +280,7 @@
             this.DS_lblDiscountPerc.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.DS_lblDiscountPerc.Location = new System.Drawing.Point(257, 99);
             this.DS_lblDiscountPerc.Name = "DS_lblDiscountPerc";
-            this.DS_lblDiscountPerc.Size = new System.Drawing.Size(341, 14);
+            this.DS_lblDiscountPerc.Size = new System.Drawing.Size(306, 14);
             this.DS_lblDiscountPerc.TabIndex = 27;
             this.DS_lblDiscountPerc.Text = "perc. sconto e categorie sulle quali applicare lo sconto:";
             // 
@@ -300,9 +300,9 @@
             this.ckBox_6.AutoSize = true;
             this.ckBox_6.Location = new System.Drawing.Point(495, 156);
             this.ckBox_6.Name = "ckBox_6";
-            this.ckBox_6.Size = new System.Drawing.Size(40, 17);
+            this.ckBox_6.Size = new System.Drawing.Size(39, 17);
             this.ckBox_6.TabIndex = 28;
-            this.ckBox_6.Text = "G7";
+            this.ckBox_6.Text = "C7";
             this.ckBox_6.UseVisualStyleBackColor = true;
             this.ckBox_6.Click += new System.EventHandler(this.CheckBox_Click);
             // 
@@ -311,9 +311,9 @@
             this.ckBox_7.AutoSize = true;
             this.ckBox_7.Location = new System.Drawing.Point(558, 156);
             this.ckBox_7.Name = "ckBox_7";
-            this.ckBox_7.Size = new System.Drawing.Size(40, 17);
+            this.ckBox_7.Size = new System.Drawing.Size(39, 17);
             this.ckBox_7.TabIndex = 29;
-            this.ckBox_7.Text = "G8";
+            this.ckBox_7.Text = "C8";
             this.ckBox_7.UseVisualStyleBackColor = true;
             this.ckBox_7.Click += new System.EventHandler(this.CheckBox_Click);
             // 
@@ -356,9 +356,9 @@
             this.ckBox_8.AutoSize = true;
             this.ckBox_8.Location = new System.Drawing.Point(495, 185);
             this.ckBox_8.Name = "ckBox_8";
-            this.ckBox_8.Size = new System.Drawing.Size(40, 17);
+            this.ckBox_8.Size = new System.Drawing.Size(39, 17);
             this.ckBox_8.TabIndex = 33;
-            this.ckBox_8.Text = "G9";
+            this.ckBox_8.Text = "C9";
             this.ckBox_8.UseVisualStyleBackColor = true;
             this.ckBox_8.Click += new System.EventHandler(this.CheckBox_Click);
             // 

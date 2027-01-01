@@ -1,6 +1,6 @@
 ﻿/*******************************************************************************
 	NomeFile : StandCommonSrc\Printer_GenericDlg.cs
-    Data	 : 21.12.2025
+    Data	 : 01.01.2027
 	Autore   : Mauro Artuso/nicola02nb
 
 	Descrizione : classe per la gestione della Form per l'impostazione dei
@@ -54,23 +54,23 @@ namespace StandFacile
             if (DataManager.CheckIf_CassaSec_and_NDB())
             {
                 Height = 352;
-                ckBoxLocalSettings.Visible = true;
-                ckBoxLocalSettings.Checked = (ReadRegistry(GEN_PRINT_LOC_STORE_KEY, 0) == 1);
+                GP_ckBoxLocalSettings.Visible = true;
+                GP_ckBoxLocalSettings.Checked = (ReadRegistry(GEN_PRINT_LOC_STORE_KEY, 0) == 1);
 
                 CheckBoxLocalSettings_CheckedChanged(this, null);
             }
             else
             {
                 Height = 300;
-                ckBoxLocalSettings.Visible = false;
-                ckBoxLocalSettings.Checked = false;
+                GP_ckBoxLocalSettings.Visible = false;
+                GP_ckBoxLocalSettings.Checked = false;
             }
 
 #else
             // se STAND_MONITOR || STAND_CUCINA si può scegliere
             Height = 352;
-            ckBoxLocalSettings.Visible = true;
-            ckBoxLocalSettings.Checked = (ReadRegistry(GEN_PRINT_LOC_STORE_KEY, 0) == 1);
+            GP_ckBoxLocalSettings.Visible = true;
+            GP_ckBoxLocalSettings.Checked = (ReadRegistry(GEN_PRINT_LOC_STORE_KEY, 0) == 1);
 
             CheckBoxLocalSettings_CheckedChanged(this, null);
 #endif
@@ -90,7 +90,7 @@ namespace StandFacile
             int iGenericPrintOptions;
 
 
-            if (ckBoxLocalSettings.Checked)
+            if (GP_ckBoxLocalSettings.Checked)
             {
                 iGenericPrintOptions = ReadRegistry(GEN_PRINT_OPT_KEY, 1);
             }
@@ -112,16 +112,17 @@ namespace StandFacile
 #endif
 
             // caricato comunque dal Listino
-            checkBox_CopertiNelleCopie.Checked = IsBitSet(_iGenericPrintOptions_Copy, (int)GEN_PRINTER_OPTS.BIT_PLACESETTS_PRINT_ON_COPIES_REQUIRED);
-            checkBox_CassaInlineNumero.Checked = IsBitSet(_iGenericPrintOptions_Copy, (int)GEN_PRINTER_OPTS.BIT_CASSA_INLINE);
-            checkBox_CenterTableAndName.Checked = IsBitSet(_iGenericPrintOptions_Copy, (int)GEN_PRINTER_OPTS.BIT_CENTER_TABLE_AND_NAME);
-            checkBox_StarsOnUnderGroup.Checked = IsBitSet(_iGenericPrintOptions_Copy, (int)GEN_PRINTER_OPTS.BIT_STARS_ON_UNDER_GROUP);
+            GP_checkBox_CopertiNelleCopie.Checked = IsBitSet(_iGenericPrintOptions_Copy, (int)GEN_PRINTER_OPTS.BIT_PLACESETTS_PRINT_ON_COPIES_REQUIRED);
+            GP_checkBox_CassaInlineNumero.Checked = IsBitSet(_iGenericPrintOptions_Copy, (int)GEN_PRINTER_OPTS.BIT_CASSA_INLINE);
+            GP_checkBox_ShowUnitPriceOnReceipt.Checked = IsBitSet(_iGenericPrintOptions_Copy, (int)GEN_PRINTER_OPTS.BIT_UNIT_PRICE_MODE_ON_RECEIPT);
+            GP_checkBox_CenterTableAndName.Checked = IsBitSet(_iGenericPrintOptions_Copy, (int)GEN_PRINTER_OPTS.BIT_CENTER_TABLE_AND_NAME);
+            GP_checkBox_StarsOnUnderGroup.Checked = IsBitSet(_iGenericPrintOptions_Copy, (int)GEN_PRINTER_OPTS.BIT_STARS_ON_UNDER_GROUP);
 
             // caricato dal DB o da impostazioni locali
-            checkBox_LogoNelleCopie.Checked = IsBitSet(iGenericPrintOptions, (int)GEN_PRINTER_OPTS.BIT_LOGO_PRINT_ON_COPIES_REQUIRED);
+            GP_checkBox_LogoNelleCopie.Checked = IsBitSet(iGenericPrintOptions, (int)GEN_PRINTER_OPTS.BIT_LOGO_PRINT_ON_COPIES_REQUIRED);
 
-            numUpDown_RigheIniziali.Value = GetNumberOfSetBits(iGenericPrintOptions, (int)GEN_PRINTER_OPTS.BIT_EMPTY_ROWS_INITIAL, 4);
-            numUpDown_RigheFinali.Value = GetNumberOfSetBits(iGenericPrintOptions, (int)GEN_PRINTER_OPTS.BIT_EMPTY_ROWS_FINAL, 4);
+            GP_numUpDown_RigheIniziali.Value = GetNumberOfSetBits(iGenericPrintOptions, (int)GEN_PRINTER_OPTS.BIT_EMPTY_ROWS_INITIAL, 4);
+            GP_numUpDown_RigheFinali.Value = GetNumberOfSetBits(iGenericPrintOptions, (int)GEN_PRINTER_OPTS.BIT_EMPTY_ROWS_FINAL, 4);
 
             if (bShow)
                 ShowDialog();
@@ -133,44 +134,44 @@ namespace StandFacile
         /// </summary>
         private void CheckBoxLocalSettings_CheckedChanged(object sender, EventArgs e)
         {
-            if (ckBoxLocalSettings.Checked)
+            if (GP_ckBoxLocalSettings.Checked)
             {
 #if STANDFACILE
                 if (DataManager.CheckIf_CassaSec_and_NDB())
                 {
-                    checkBox_CopertiNelleCopie.Enabled = false;
-                    checkBox_CassaInlineNumero.Enabled = false;
-                    checkBox_CenterTableAndName.Enabled = false;
-                    checkBox_StarsOnUnderGroup.Enabled = false;
+                    GP_checkBox_CopertiNelleCopie.Enabled = false;
+                    GP_checkBox_CassaInlineNumero.Enabled = false;
+                    GP_checkBox_CenterTableAndName.Enabled = false;
+                    GP_checkBox_StarsOnUnderGroup.Enabled = false;
                 }
                 else
 #endif
                 {
-                    checkBox_CopertiNelleCopie.Enabled = true;
-                    checkBox_CassaInlineNumero.Enabled = true;
-                    checkBox_CenterTableAndName.Enabled = true;
-                    checkBox_StarsOnUnderGroup.Enabled = true;
+                    GP_checkBox_CopertiNelleCopie.Enabled = true;
+                    GP_checkBox_CassaInlineNumero.Enabled = true;
+                    GP_checkBox_CenterTableAndName.Enabled = true;
+                    GP_checkBox_StarsOnUnderGroup.Enabled = true;
                 }
 
-                checkBox_LogoNelleCopie.Enabled = true;
+                GP_checkBox_LogoNelleCopie.Enabled = true;
 
-                labelEmptyInitial.Enabled = true;
-                labelEmptyFinal.Enabled = true;
-                numUpDown_RigheIniziali.Enabled = true;
-                numUpDown_RigheFinali.Enabled = true;
+                GP_labelEmptyInitial.Enabled = true;
+                GP_labelEmptyFinal.Enabled = true;
+                GP_numUpDown_RigheIniziali.Enabled = true;
+                GP_numUpDown_RigheFinali.Enabled = true;
             }
             else
             {
-                checkBox_CopertiNelleCopie.Enabled = false;
-                checkBox_LogoNelleCopie.Enabled = false;
-                checkBox_CassaInlineNumero.Enabled = false;
-                checkBox_CenterTableAndName.Enabled = false;
-                checkBox_StarsOnUnderGroup.Enabled = false;
+                GP_checkBox_CopertiNelleCopie.Enabled = false;
+                GP_checkBox_LogoNelleCopie.Enabled = false;
+                GP_checkBox_CassaInlineNumero.Enabled = false;
+                GP_checkBox_CenterTableAndName.Enabled = false;
+                GP_checkBox_StarsOnUnderGroup.Enabled = false;
 
-                labelEmptyInitial.Enabled = false;
-                labelEmptyFinal.Enabled = false;
-                numUpDown_RigheIniziali.Enabled = false;
-                numUpDown_RigheFinali.Enabled = false;
+                GP_labelEmptyInitial.Enabled = false;
+                GP_labelEmptyFinal.Enabled = false;
+                GP_numUpDown_RigheIniziali.Enabled = false;
+                GP_numUpDown_RigheFinali.Enabled = false;
             }
 
             Init(false);
@@ -184,15 +185,16 @@ namespace StandFacile
 
             iGenPrinterOptionsCopy = 0;
 
-            iGenPrinterOptionsCopy = UpdateBit(iGenPrinterOptionsCopy, checkBox_CopertiNelleCopie.Checked, (int)GEN_PRINTER_OPTS.BIT_PLACESETTS_PRINT_ON_COPIES_REQUIRED);
-            iGenPrinterOptionsCopy = UpdateBit(iGenPrinterOptionsCopy, checkBox_LogoNelleCopie.Checked, (int)GEN_PRINTER_OPTS.BIT_LOGO_PRINT_ON_COPIES_REQUIRED);
+            iGenPrinterOptionsCopy = UpdateBit(iGenPrinterOptionsCopy, GP_checkBox_CopertiNelleCopie.Checked, (int)GEN_PRINTER_OPTS.BIT_PLACESETTS_PRINT_ON_COPIES_REQUIRED);
+            iGenPrinterOptionsCopy = UpdateBit(iGenPrinterOptionsCopy, GP_checkBox_LogoNelleCopie.Checked, (int)GEN_PRINTER_OPTS.BIT_LOGO_PRINT_ON_COPIES_REQUIRED);
 
-            iGenPrinterOptionsCopy = UpdateBit(iGenPrinterOptionsCopy, checkBox_CassaInlineNumero.Checked, (int)GEN_PRINTER_OPTS.BIT_CASSA_INLINE);
-            iGenPrinterOptionsCopy = UpdateBit(iGenPrinterOptionsCopy, checkBox_StarsOnUnderGroup.Checked, (int)GEN_PRINTER_OPTS.BIT_STARS_ON_UNDER_GROUP);
-            iGenPrinterOptionsCopy = UpdateBit(iGenPrinterOptionsCopy, checkBox_CenterTableAndName.Checked, (int)GEN_PRINTER_OPTS.BIT_CENTER_TABLE_AND_NAME);
+            iGenPrinterOptionsCopy = UpdateBit(iGenPrinterOptionsCopy, GP_checkBox_CassaInlineNumero.Checked, (int)GEN_PRINTER_OPTS.BIT_CASSA_INLINE);
+            iGenPrinterOptionsCopy = UpdateBit(iGenPrinterOptionsCopy, GP_checkBox_ShowUnitPriceOnReceipt.Checked, (int)GEN_PRINTER_OPTS.BIT_UNIT_PRICE_MODE_ON_RECEIPT);
+            iGenPrinterOptionsCopy = UpdateBit(iGenPrinterOptionsCopy, GP_checkBox_StarsOnUnderGroup.Checked, (int)GEN_PRINTER_OPTS.BIT_STARS_ON_UNDER_GROUP);
+            iGenPrinterOptionsCopy = UpdateBit(iGenPrinterOptionsCopy, GP_checkBox_CenterTableAndName.Checked, (int)GEN_PRINTER_OPTS.BIT_CENTER_TABLE_AND_NAME);
 
-            iGenPrinterOptionsCopy = SetNumberOfSetBits(iGenPrinterOptionsCopy, (int)numUpDown_RigheIniziali.Value, (int)GEN_PRINTER_OPTS.BIT_EMPTY_ROWS_INITIAL, 4);
-            iGenPrinterOptionsCopy = SetNumberOfSetBits(iGenPrinterOptionsCopy, (int)numUpDown_RigheFinali.Value, (int)GEN_PRINTER_OPTS.BIT_EMPTY_ROWS_FINAL, 4);
+            iGenPrinterOptionsCopy = SetNumberOfSetBits(iGenPrinterOptionsCopy, (int)GP_numUpDown_RigheIniziali.Value, (int)GEN_PRINTER_OPTS.BIT_EMPTY_ROWS_INITIAL, 4);
+            iGenPrinterOptionsCopy = SetNumberOfSetBits(iGenPrinterOptionsCopy, (int)GP_numUpDown_RigheFinali.Value, (int)GEN_PRINTER_OPTS.BIT_EMPTY_ROWS_FINAL, 4);
 
             if (SF_Data.iGenericPrintOptions != iGenPrinterOptionsCopy)
             {
@@ -205,9 +207,9 @@ namespace StandFacile
             AnteprimaDlg.rAnteprimaDlg.RedrawReceipt();
 #endif
 
-            WriteRegistry(GEN_PRINT_LOC_STORE_KEY, ckBoxLocalSettings.Checked ? 1 : 0);
+            WriteRegistry(GEN_PRINT_LOC_STORE_KEY, GP_ckBoxLocalSettings.Checked ? 1 : 0);
 
-            if (ckBoxLocalSettings.Checked)
+            if (GP_ckBoxLocalSettings.Checked)
                 WriteRegistry(GEN_PRINT_OPT_KEY, iGenPrinterOptionsCopy);
 
             Hide();

@@ -1,6 +1,6 @@
 ﻿/********************************************************************
   	NomeFile : StandFacile/AnteprimaDlg.cs
-	Data	 : 30.05.2026
+	Data	 : 01.01.2027
   	Autore   : Mauro Artuso
 
   Classe di visualizzazione dell'anteprima dello scontrino.
@@ -33,7 +33,7 @@ namespace StandFacile
         /// <summary>riferimento a AnteprimaDlg</summary>
         public static AnteprimaDlg rAnteprimaDlg;
 
-        static bool _bPagerMode, _bInit = false;
+        static bool _bInit = false;
 
         bool[] _bScontoGruppo = new bool[NUM_SEP_PRINT_GROUPS];
 
@@ -167,10 +167,10 @@ namespace StandFacile
         /// </summary>
         public int RedrawReceipt(bool bRepaint = true)
         {
-            bool bCassaInline, bBuoniApplicatiParz, bLogo;
+            bool bCassaInline, bBuoniApplicatiParz, bLogo, bPagerMode, bShowUnitPriceOnReceipt;
             int i, j;
             int iTotaleParz, iBuoniApplicatiParz, iScontoStdTicket, iScontoFissoTicket;
-            String sTmp, sIncassoParz, sCashdeskAndReceiptNum;
+            String sTmp, sTotaleParz, sCashdeskAndReceiptNum;
 
             bBuoniApplicatiParz = false;
 
@@ -180,9 +180,10 @@ namespace StandFacile
             iScontoStdTicket = 0;
             iScontoFissoTicket = SF_Data.iScontoFissoReceipt;
 
-            _bPagerMode = IsBitSet(SF_Data.iGeneralProgOptions, (int)GEN_PROGRAM_OPTIONS.BIT_SHOW_PAGER_EDIT);
+            bPagerMode = IsBitSet(SF_Data.iGeneralProgOptions, (int)GEN_PROGRAM_OPTIONS.BIT_SHOW_PAGER_EDIT);
+            bShowUnitPriceOnReceipt = IsBitSet(SF_Data.iGenericPrintOptions, (int)GEN_PRINTER_OPTS.BIT_UNIT_PRICE_MODE_ON_RECEIPT);
 
-            if (_bPagerMode)
+            if (bPagerMode)
             {
                 bCassaInline = true;
 
@@ -300,7 +301,7 @@ namespace StandFacile
                 PrintCanvas(pg, "");
             }
 
-            if (bCassaInline && !_bPagerMode)
+            if (bCassaInline && !bPagerMode)
                 sTmp = GetDateTimeString();
             else
                 sTmp = String.Format("{0,-22}C.{1}", GetDateTimeString(), SF_Data.iNumCassa);
@@ -375,13 +376,24 @@ namespace StandFacile
                         {
                             iTotaleParz = SF_Data.Articolo[j].iQuantitaOrdine * SF_Data.Articolo[j].iPrezzoUnitario;
                             _iTotaleReceipt += iTotaleParz;
-                            sIncassoParz = IntToEuro(iTotaleParz);
+                            sTotaleParz = IntToEuro(iTotaleParz);
                         }
                         else
-                            sIncassoParz = "";
+                            sTotaleParz = "";
 
-                        sTmp = String.Format(_RCP_FMT_32_RCPT, SF_Data.Articolo[j].iQuantitaOrdine, SF_Data.Articolo[j].sTipo, sIncassoParz);
-                        PrintCanvas(pg, sTmp);
+                        if (bShowUnitPriceOnReceipt)
+                        {
+                            sTmp = String.Format(_RCP_FMT_UNIT_PRICE_ON_RCPT1, SF_Data.Articolo[j].iQuantitaOrdine, IntToEuro(SF_Data.Articolo[j].iPrezzoUnitario));
+                            PrintCanvas(pg, sTmp);
+
+                            sTmp = String.Format(_RCP_FMT_UNIT_PRICE_ON_RCPT2, SF_Data.Articolo[j].sTipo, sTotaleParz);
+                            PrintCanvas(pg, sTmp);
+                        }
+                        else
+                        {
+                            sTmp = String.Format(_RCP_FMT_32_RCPT, SF_Data.Articolo[j].iQuantitaOrdine, SF_Data.Articolo[j].sTipo, sTotaleParz);
+                            PrintCanvas(pg, sTmp);
+                        }
 
                         if (!String.IsNullOrEmpty(SF_Data.Articolo[j].sNotaArt))
                         {
@@ -409,11 +421,21 @@ namespace StandFacile
 
                             iTotaleParz = SF_Data.Articolo[j].iQuantitaOrdine * SF_Data.Articolo[j].iPrezzoUnitario;
                             _iTotaleReceipt += iTotaleParz;
-                            sIncassoParz = IntToEuro(iTotaleParz);
+                            sTotaleParz = IntToEuro(iTotaleParz);
 
-                            // larghezza 28
-                            sTmp = String.Format(_RCP_FMT_32_RCPT, SF_Data.Articolo[j].iQuantitaOrdine, SF_Data.Articolo[j].sTipo, sIncassoParz);
-                            PrintCanvas(pg, sTmp);
+                            if (bShowUnitPriceOnReceipt)
+                            {
+                                sTmp = String.Format(_RCP_FMT_UNIT_PRICE_ON_RCPT1, SF_Data.Articolo[j].iQuantitaOrdine, IntToEuro(SF_Data.Articolo[j].iPrezzoUnitario));
+                                PrintCanvas(pg, sTmp);
+
+                                sTmp = String.Format(_RCP_FMT_UNIT_PRICE_ON_RCPT2, SF_Data.Articolo[j].sTipo, sTotaleParz);
+                                PrintCanvas(pg, sTmp);
+                            }
+                            else
+                            {
+                                sTmp = String.Format(_RCP_FMT_32_RCPT, SF_Data.Articolo[j].iQuantitaOrdine, SF_Data.Articolo[j].sTipo, sTotaleParz);
+                                PrintCanvas(pg, sTmp);
+                            }
 
                             if (!String.IsNullOrEmpty(SF_Data.Articolo[j].sNotaArt))
                             {
@@ -453,12 +475,21 @@ namespace StandFacile
                             bBuoniApplicatiParz = true;
                         }
 
-                        sIncassoParz = "-" + IntToEuro(iBuoniApplicatiParz);
+                        sTotaleParz = "-" + IntToEuro(iBuoniApplicatiParz);
 
-                        // 89 123456789012345678 9876.00  width=28
-                        sTmp = String.Format(_RCP_FMT_32_RCPT, SF_Data.Articolo[j].iQuantitaOrdine, SF_Data.Articolo[j].sTipo, sIncassoParz);
-                        PrintCanvas(pg, sTmp);
-                        //PrintCanvas(pg, "");
+                        if (bShowUnitPriceOnReceipt)
+                        {
+                            sTmp = String.Format(_RCP_FMT_UNIT_PRICE_ON_RCPT1, SF_Data.Articolo[j].iQuantitaOrdine, IntToEuro(SF_Data.Articolo[j].iPrezzoUnitario));
+                            PrintCanvas(pg, sTmp);
+
+                            sTmp = String.Format(_RCP_FMT_UNIT_PRICE_ON_RCPT2, SF_Data.Articolo[j].sTipo, sTotaleParz);
+                            PrintCanvas(pg, sTmp);
+                        }
+                        else
+                        {
+                            sTmp = String.Format(_RCP_FMT_32_RCPT, SF_Data.Articolo[j].iQuantitaOrdine, SF_Data.Articolo[j].sTipo, sTotaleParz);
+                            PrintCanvas(pg, sTmp);
+                        }
 
                         if (bBuoniApplicatiParz)
                         {

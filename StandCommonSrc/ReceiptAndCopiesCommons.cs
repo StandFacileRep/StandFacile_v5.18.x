@@ -1,6 +1,6 @@
 ﻿/*********************************************************************************
  	NomeFile : StandCommonSrc/ReceiptAndCopiesCommons.cs
-    Data	 : 16.10.2026
+    Data	 : 01.01.2027
  	Autore	 : Mauro Artuso
 
 	Classi di uso comune a DataManager.Receipt(), ViewOrdersDlg.ReceiptRebuild()<br/>
@@ -43,7 +43,7 @@ namespace StandCommonFiles
         static bool _bLocalPricesRequested, _bPrintSelectedOnly, _bAvoidPrintOtherGroups;
 #endif
 
-        static bool _bLogoNelleCopie, _bCassaInline, _bStarsOnUnderGroup, _bPagerMode;
+        static bool _bLogoNelleCopie, _bCassaInline, _bStarsOnUnderGroup, _bPagerMode, _bShowUnitPriceOnReceipt;
 
         static String _sNomeFileReceiptPrt;
         static StreamWriter _fPrint;
@@ -295,6 +295,7 @@ namespace StandCommonFiles
             _bCassaInline = IsBitSet(SF_Data.iGenericPrintOptions, (int)GEN_PRINTER_OPTS.BIT_CASSA_INLINE);
             _bStarsOnUnderGroup = IsBitSet(SF_Data.iGenericPrintOptions, (int)GEN_PRINTER_OPTS.BIT_STARS_ON_UNDER_GROUP);
             _bLogoNelleCopie = IsBitSet(SF_Data.iGenericPrintOptions, (int)GEN_PRINTER_OPTS.BIT_LOGO_PRINT_ON_COPIES_REQUIRED);
+            _bShowUnitPriceOnReceipt = IsBitSet(SF_Data.iGenericPrintOptions, (int)GEN_PRINTER_OPTS.BIT_UNIT_PRICE_MODE_ON_RECEIPT);
 
             // più robusto con !String.IsNullOrEmpty(dataIdParam.sPager)
             _bPagerMode = IsBitSet(dataIdParam.iGeneralProgOptions, (int)GEN_PROGRAM_OPTIONS.BIT_SHOW_PAGER_EDIT) || !String.IsNullOrEmpty(dataIdParam.sPager);
@@ -509,8 +510,20 @@ namespace StandCommonFiles
                                 else
                                     sTotaleParz = "";
 
-                                sTmp = String.Format(_RCP_FMT_32_RCPT, dataIdParam.Articolo[j].iQuantitaOrdine, dataIdParam.Articolo[j].sTipo, sTotaleParz);
-                                _fPrint.WriteLine("{0}", sTmp);
+                                if (_bShowUnitPriceOnReceipt)
+                                {
+                                    sTmp = String.Format(_RCP_FMT_UNIT_PRICE_ON_RCPT1, dataIdParam.Articolo[j].iQuantitaOrdine, IntToEuro(dataIdParam.Articolo[j].iPrezzoUnitario));
+                                    _fPrint.WriteLine("{0}", sTmp);
+
+                                    sTmp = String.Format(_RCP_FMT_UNIT_PRICE_ON_RCPT2, dataIdParam.Articolo[j].sTipo, sTotaleParz);
+                                    _fPrint.WriteLine("{0}", sTmp);
+                                }
+                                else
+                                {
+                                    // 89 123456789012345678 9876.00  width=28
+                                    sTmp = String.Format(_RCP_FMT_32_RCPT, dataIdParam.Articolo[j].iQuantitaOrdine, dataIdParam.Articolo[j].sTipo, sTotaleParz);
+                                    _fPrint.WriteLine("{0}", sTmp);
+                                }
 
                                 if (!String.IsNullOrEmpty(dataIdParam.Articolo[j].sNotaArt))
                                 {
@@ -539,9 +552,20 @@ namespace StandCommonFiles
                                     dataIdParam.iTotaleReceipt += iTotaleParz;
                                     sTotaleParz = IntToEuro(iTotaleParz);
 
-                                    // 89 123456789012345678 9876.00  width=28
-                                    sTmp = String.Format(_RCP_FMT_32_RCPT, dataIdParam.Articolo[j].iQuantitaOrdine, dataIdParam.Articolo[j].sTipo, sTotaleParz);
-                                    _fPrint.WriteLine("{0}", sTmp);
+                                    if (_bShowUnitPriceOnReceipt)
+                                    {
+                                        sTmp = String.Format(_RCP_FMT_UNIT_PRICE_ON_RCPT1, dataIdParam.Articolo[j].iQuantitaOrdine, IntToEuro(dataIdParam.Articolo[j].iPrezzoUnitario));
+                                        _fPrint.WriteLine("{0}", sTmp);
+
+                                        sTmp = String.Format(_RCP_FMT_UNIT_PRICE_ON_RCPT2, dataIdParam.Articolo[j].sTipo, sTotaleParz);
+                                        _fPrint.WriteLine("{0}", sTmp);
+                                    }
+                                    else
+                                    {
+                                        // 89 123456789012345678 9876.00  width=28
+                                        sTmp = String.Format(_RCP_FMT_32_RCPT, dataIdParam.Articolo[j].iQuantitaOrdine, dataIdParam.Articolo[j].sTipo, sTotaleParz);
+                                        _fPrint.WriteLine("{0}", sTmp);
+                                    }
 
                                     if (!String.IsNullOrEmpty(dataIdParam.Articolo[j].sNotaArt))
                                     {
@@ -584,9 +608,20 @@ namespace StandCommonFiles
 
                                 sTotaleParz = "-" + IntToEuro(iBuoniApplicatiParz);
 
-                                // 89 123456789012345678 9876.00  width=28
-                                sTmp = String.Format(_RCP_FMT_32_RCPT, dataIdParam.Articolo[j].iQuantitaOrdine, dataIdParam.Articolo[j].sTipo, sTotaleParz);
-                                _fPrint.WriteLine("{0}", sTmp);
+                                if (_bShowUnitPriceOnReceipt)
+                                {
+                                    sTmp = String.Format(_RCP_FMT_UNIT_PRICE_ON_RCPT1, dataIdParam.Articolo[j].iQuantitaOrdine, IntToEuro(dataIdParam.Articolo[j].iPrezzoUnitario));
+                                    _fPrint.WriteLine("{0}", sTmp);
+
+                                    sTmp = String.Format(_RCP_FMT_UNIT_PRICE_ON_RCPT2, dataIdParam.Articolo[j].sTipo, sTotaleParz);
+                                    _fPrint.WriteLine("{0}", sTmp);
+                                }
+                                else
+                                {
+                                    // 89 123456789012345678 9876.00  width=28
+                                    sTmp = String.Format(_RCP_FMT_32_RCPT, dataIdParam.Articolo[j].iQuantitaOrdine, dataIdParam.Articolo[j].sTipo, sTotaleParz);
+                                    _fPrint.WriteLine("{0}", sTmp);
+                                }
 
                                 if (bBuoniApplicatiParz)
                                 {
@@ -891,7 +926,7 @@ namespace StandCommonFiles
             int iNumCoperti = 0;
             int iDebug = 0;
 
-            String sTmp, sGroup, sNomeFileTicketNpPrt, sNomeFileSummaryLocalCopy;
+            String sTmp, sTotaleParz, sGroup, sNomeFileTicketNpPrt, sNomeFileSummaryLocalCopy;
             String sHeader1_ToPrintBeforeCut, sHeader2_ToPrintBeforeCut;
 
             bool[] bSomethingInto_GrpToPrint = new bool[NUM_COPIES_GRPS];
@@ -1287,12 +1322,30 @@ namespace StandCommonFiles
                                     // valutare se eliminare !bReceiptGroups_CutRequired
                                     if ((iNumCoperti > 0) && (!(bIsSummaryParam || bReceiptGroups_CutRequired) && _bPlaceSettingsOnCopies || (iCatReorderPtr[i] == (int)DEST_TYPE.DEST_COUNTER)))
                                     {
-                                        if (_bLocalPricesRequested)
-                                            sTmp = String.Format(_RCP_FMT_32_RCPT, iNumCoperti, _COPERTO, IntToEuro(iNumCoperti * dataIdParam.Articolo[MAX_ITEMS_NUM - 1].iPrezzoUnitario));
-                                        else
-                                            sTmp = String.Format(_RCP_FMT_32_CPY, iNumCoperti, _COPERTO);
+                                        sTotaleParz = IntToEuro(iNumCoperti * dataIdParam.Articolo[MAX_ITEMS_NUM - 1].iPrezzoUnitario);
 
-                                        _fPrint.WriteLine("{0}", sTmp);
+                                        if (_bLocalPricesRequested)
+                                        {
+                                            if (_bShowUnitPriceOnReceipt && bIsSummaryParam)
+                                            {
+                                                sTmp = String.Format(_RCP_FMT_UNIT_PRICE_ON_RCPT1, iNumCoperti, IntToEuro(dataIdParam.Articolo[MAX_ITEMS_NUM - 1].iPrezzoUnitario));
+                                                _fPrint.WriteLine("{0}", sTmp);
+
+                                                sTmp = String.Format(_RCP_FMT_UNIT_PRICE_ON_RCPT2, _COPERTO, sTotaleParz);
+                                                _fPrint.WriteLine("{0}", sTmp);
+                                            }
+                                            else
+                                            {
+                                                // 89 123456789012345678 9876.00  width=28
+                                                sTmp = String.Format(_RCP_FMT_32_RCPT, iNumCoperti, _COPERTO, sTotaleParz);
+                                                _fPrint.WriteLine("{0}", sTmp);
+                                            }
+                                        }
+                                        else
+                                        {
+                                            sTmp = String.Format(_RCP_FMT_32_CPY, iNumCoperti, _COPERTO);
+                                            _fPrint.WriteLine("{0}", sTmp);
+                                        }
 
                                         // spazio aggiuntivo
                                         if (iCatReorderPtr[i] != (int)DEST_TYPE.DEST_COUNTER) // && (iCatReorderPtr[i] != (int)DEST_TYPE.DEST_TIPO1))
@@ -1302,13 +1355,30 @@ namespace StandCommonFiles
 
                                 if ((dataIdParam.Articolo[j].iIndexListino != MAX_ITEMS_NUM - 1) || (dataIdParam.Articolo[j].iCategoriaArticoli != (int)DEST_TYPE.DEST_COUNTER))
                                 {
-                                    if (_bLocalPricesRequested)
-                                        sTmp = String.Format(_RCP_FMT_32_RCPT, dataIdParam.Articolo[j].iQuantitaOrdine, dataIdParam.Articolo[j].sTipo,
-                                            IntToEuro(dataIdParam.Articolo[j].iQuantitaOrdine * dataIdParam.Articolo[j].iPrezzoUnitario));
-                                    else
-                                        sTmp = String.Format(_RCP_FMT_32_CPY, dataIdParam.Articolo[j].iQuantitaOrdine, dataIdParam.Articolo[j].sTipo);
+                                    sTotaleParz = IntToEuro(dataIdParam.Articolo[j].iQuantitaOrdine * dataIdParam.Articolo[j].iPrezzoUnitario);
 
-                                    _fPrint.WriteLine("{0}", sTmp);
+                                    if (_bLocalPricesRequested)
+                                    {
+                                        if (_bShowUnitPriceOnReceipt && bIsSummaryParam)
+                                        {
+                                            sTmp = String.Format(_RCP_FMT_UNIT_PRICE_ON_RCPT1, dataIdParam.Articolo[j].iQuantitaOrdine, IntToEuro(dataIdParam.Articolo[j].iPrezzoUnitario));
+                                            _fPrint.WriteLine("{0}", sTmp);
+
+                                            sTmp = String.Format(_RCP_FMT_UNIT_PRICE_ON_RCPT2, dataIdParam.Articolo[j].sTipo, sTotaleParz);
+                                            _fPrint.WriteLine("{0}", sTmp);
+                                        }
+                                        else
+                                        {
+                                            // 89 123456789012345678 9876.00  width=28
+                                            sTmp = String.Format(_RCP_FMT_32_RCPT, dataIdParam.Articolo[j].iQuantitaOrdine, dataIdParam.Articolo[j].sTipo, sTotaleParz);
+                                            _fPrint.WriteLine("{0}", sTmp);
+                                        }
+                                    }
+                                    else
+                                    {
+                                        sTmp = String.Format(_RCP_FMT_32_CPY, dataIdParam.Articolo[j].iQuantitaOrdine, dataIdParam.Articolo[j].sTipo);
+                                        _fPrint.WriteLine("{0}", sTmp);
+                                    }
                                 }
 
                                 if (!String.IsNullOrEmpty(dataIdParam.Articolo[j].sNotaArt))

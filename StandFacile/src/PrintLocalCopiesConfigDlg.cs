@@ -73,16 +73,16 @@ namespace StandFacile
             _tt.SetToolTip(BtnGenPrinterOptions, "impostazioni Generiche stampa");
             _tt.SetToolTip(BtnLegacy, "imposta stampante Legacy: COM, LPT");
 
-            _pCheckBoxCopia[0] = checkBoxCopia_0;
-            _pCheckBoxCopia[1] = checkBoxCopia_1;
-            _pCheckBoxCopia[2] = checkBoxCopia_2;
-            _pCheckBoxCopia[3] = checkBoxCopia_3;
-            _pCheckBoxCopia[4] = checkBoxCopia_4;
-            _pCheckBoxCopia[5] = checkBoxCopia_5;
-            _pCheckBoxCopia[6] = checkBoxCopia_6;
-            _pCheckBoxCopia[7] = checkBoxCopia_7;
-            _pCheckBoxCopia[8] = checkBoxCopia_8;
-            _pCheckBoxCopia[9] = checkBoxCopia_9;
+            _pCheckBoxCopia[0] = checkBoxCategoria_0;
+            _pCheckBoxCopia[1] = checkBoxCategoria_1;
+            _pCheckBoxCopia[2] = checkBoxCategoria_2;
+            _pCheckBoxCopia[3] = checkBoxCategoria_3;
+            _pCheckBoxCopia[4] = checkBoxCategoria_4;
+            _pCheckBoxCopia[5] = checkBoxCategoria_5;
+            _pCheckBoxCopia[6] = checkBoxCategoria_6;
+            _pCheckBoxCopia[7] = checkBoxCategoria_7;
+            _pCheckBoxCopia[8] = checkBoxCategoria_8;
+            _pCheckBoxCopia[9] = checkBoxCategoria_9;
 
             Init(false);
         }
@@ -128,9 +128,9 @@ namespace StandFacile
 
             // inizializzazione stampanti ESC POS
             _iEscPosPrinterLocType = iGlbEscPosPrinterType;
-            checkBox_escpos.Checked = IsBitSet(_iEscPosPrinterLocType, NUM_SEP_PRINT_GROUPS + 1);
+            LC_checkBox_escpos.Checked = IsBitSet(_iEscPosPrinterLocType, NUM_SEP_PRINT_GROUPS + 1);
 
-            checkBox_escpos_Click(this, EventArgs.Empty);
+            LC_checkBox_escpos_Click(this, EventArgs.Empty);
 
             if (PrintersListCombo.Items.Count > 0)
             {
@@ -245,12 +245,12 @@ namespace StandFacile
             LC_checkBox_AvoidPrintGroups.Enabled = LC_checkBoxLocalCopy.Checked && LC_checkBoxSelectedOnly.Checked && (LC_checkBoxSingleRowItems.Checked || LC_checkBoxUnitItems.Checked);
 
             PrintersListCombo.Enabled = LC_checkBoxRiepilogo.Checked;
-            checkBox_escpos.Enabled = LC_checkBoxRiepilogo.Checked;
+            LC_checkBox_escpos.Enabled = LC_checkBoxRiepilogo.Checked;
             BtnPrintCheck.Enabled = LC_checkBoxRiepilogo.Checked;
             LC_label4.Enabled = LC_checkBoxRiepilogo.Checked;
             LC_label5.Enabled = LC_checkBoxRiepilogo.Checked;
 
-            if (checkBox_escpos.Checked)
+            if (LC_checkBox_escpos.Checked)
                 PrintersListCombo.DropDownStyle = ComboBoxStyle.DropDown; // editabile
             else
                 PrintersListCombo.DropDownStyle = ComboBoxStyle.DropDownList;
@@ -277,11 +277,11 @@ namespace StandFacile
 
             sFileToPrint = BuildSampleText(PRINTER_TYPE.STAMPANTE_USB_ETH, sGlbWinPrinterParams);
 
-            PrintFileToDestination(sFileToPrint, checkBox_escpos.Checked, PrintersListCombo.Text, (int)PRINT_QUEUE_ACTION.PRINT_NOW);
+            PrintFileToDestination(sFileToPrint, LC_checkBox_escpos.Checked, PrintersListCombo.Text, (int)PRINT_QUEUE_ACTION.PRINT_NOW);
 
             //if (PrintNetCopiesConfigDlg.GetNetPrinterTypeIsWindows(PrintersListCombo.Text))
             //{
-            //    if (checkBox_escpos.Checked)
+            //    if (LC_checkBox_escpos.Checked)
             //        Printer_ESCPOS.PrintFile(sFileToPrint, sGlbWinPrinterParams, 0, PrintersListCombo.Text);
             //    else
             //        PrintFile(sFileToPrint, sGlbWinPrinterParams, 0, PrintersListCombo.Text);
@@ -294,9 +294,9 @@ namespace StandFacile
 
         }
 
-        private void checkBox_escpos_Click(object sender, EventArgs e)
+        private void LC_checkBox_escpos_Click(object sender, EventArgs e)
         {
-            if (checkBox_escpos.Checked)
+            if (LC_checkBox_escpos.Checked)
                 PrintersListCombo.DropDownStyle = ComboBoxStyle.DropDown; // editabile
             else
                 PrintersListCombo.DropDownStyle = ComboBoxStyle.DropDownList;
@@ -351,7 +351,7 @@ namespace StandFacile
                 WriteRegistry(WIN_SUM_PRINTER_MODEL_KEY, sGlbWinPrinterParams.sSumPrinterModel);
             }
 
-            _iEscPosPrinterLocType = UpdateBit(_iEscPosPrinterLocType, checkBox_escpos.Checked, NUM_SEP_PRINT_GROUPS + 1);
+            _iEscPosPrinterLocType = UpdateBit(_iEscPosPrinterLocType, LC_checkBox_escpos.Checked, NUM_SEP_PRINT_GROUPS + 1);
 
             if (iGlbEscPosPrinterType != _iEscPosPrinterLocType)
             {

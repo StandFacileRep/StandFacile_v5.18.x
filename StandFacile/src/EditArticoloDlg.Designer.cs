@@ -216,7 +216,7 @@
             // EA_lbRem
             // 
             this.EA_lbRem.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.EA_lbRem.Location = new System.Drawing.Point(180, 40);
+            this.EA_lbRem.Location = new System.Drawing.Point(170, 40);
             this.EA_lbRem.Name = "EA_lbRem";
             this.EA_lbRem.Size = new System.Drawing.Size(130, 25);
             this.EA_lbRem.TabIndex = 3;
@@ -239,21 +239,21 @@
             // 
             this.lbl3.AutoSize = true;
             this.lbl3.Font = new System.Drawing.Font("Tahoma", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lbl3.Location = new System.Drawing.Point(17, 215);
+            this.lbl3.Location = new System.Drawing.Point(15, 215);
             this.lbl3.Name = "lbl3";
-            this.lbl3.Size = new System.Drawing.Size(124, 16);
+            this.lbl3.Size = new System.Drawing.Size(129, 16);
             this.lbl3.TabIndex = 7;
-            this.lbl3.Text = "Categoria di Stampa";
+            this.lbl3.Text = "Categoria di Stampa:";
             // 
             // lbl2
             // 
             this.lbl2.AutoSize = true;
             this.lbl2.Font = new System.Drawing.Font("Tahoma", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lbl2.Location = new System.Drawing.Point(17, 93);
+            this.lbl2.Location = new System.Drawing.Point(81, 92);
             this.lbl2.Name = "lbl2";
-            this.lbl2.Size = new System.Drawing.Size(110, 16);
+            this.lbl2.Size = new System.Drawing.Size(50, 16);
             this.lbl2.TabIndex = 4;
-            this.lbl2.Text = "Prezzo Standard :";
+            this.lbl2.Text = "Prezzo:";
             // 
             // lb1
             // 
@@ -261,14 +261,14 @@
             this.lb1.Font = new System.Drawing.Font("Tahoma", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lb1.Location = new System.Drawing.Point(16, 18);
             this.lb1.Name = "lb1";
-            this.lb1.Size = new System.Drawing.Size(119, 16);
+            this.lb1.Size = new System.Drawing.Size(115, 16);
             this.lb1.TabIndex = 0;
-            this.lb1.Text = "Nome dell\'Articolo :";
+            this.lb1.Text = "Nome dell\'Articolo:";
             // 
             // PrzEdit
             // 
             this.PrzEdit.Font = new System.Drawing.Font("Tahoma", 9F);
-            this.PrzEdit.Location = new System.Drawing.Point(150, 90);
+            this.PrzEdit.Location = new System.Drawing.Point(140, 90);
             this.PrzEdit.MaxLength = 6;
             this.PrzEdit.Name = "PrzEdit";
             this.PrzEdit.Size = new System.Drawing.Size(60, 22);
@@ -279,7 +279,7 @@
             // TipoEdit
             // 
             this.TipoEdit.Font = new System.Drawing.Font("Tahoma", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.TipoEdit.Location = new System.Drawing.Point(149, 15);
+            this.TipoEdit.Location = new System.Drawing.Point(139, 15);
             this.TipoEdit.MaxLength = 22;
             this.TipoEdit.Name = "TipoEdit";
             this.TipoEdit.Size = new System.Drawing.Size(237, 22);

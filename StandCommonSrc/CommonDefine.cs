@@ -1,6 +1,6 @@
 ﻿/************************************************************
     NomeFile : StandCommonSrc/CommonDefine.cs
-    Data	 : 02.11.2026
+    Data	 : 01.01.2027
     Autore	 : Mauro Artuso
  ************************************************************/
 
@@ -187,6 +187,12 @@ namespace StandCommonFiles
 
         /// <summary>stringa per formattazione receipt base 32 char</summary>
         public const String _RCP_FMT_32_RCPT = "{0,2} {1,-22}{2,7}";
+
+        /// <summary>stringa per formattazione receipt base 32 char</summary>
+        public const String _RCP_FMT_UNIT_PRICE_ON_RCPT1 = " {0} X {1}";
+
+        /// <summary>stringa per formattazione receipt base 32 char</summary>
+        public const String _RCP_FMT_UNIT_PRICE_ON_RCPT2 = "   {0,-22}{1,7}";
 
         /// <summary>stringa per formattazione copie base 32 char</summary>
         public const String _RCP_FMT_32_CPY = "{0,3} {1,-22}";
@@ -723,7 +729,10 @@ namespace StandCommonFiles
             BIT_LOGO_PRINT_ON_COPIES_REQUIRED,
 
             /// <summary>bit di iGeneralPrinterOptions per gestione stampa dei coperti anche nelle copie</summary>
-            BIT_PLACESETTS_PRINT_ON_COPIES_REQUIRED
+            BIT_PLACESETTS_PRINT_ON_COPIES_REQUIRED,
+
+            /// <summary>bit di iGeneralPrinterOptions per visualizzare il prezzo unitario nella Receipt</summary>
+            BIT_UNIT_PRICE_MODE_ON_RECEIPT
         }
 
         /****************************************************************

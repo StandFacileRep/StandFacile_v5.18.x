@@ -261,7 +261,7 @@ namespace StandFacile
         /// <summary>timeout per il reset del bottone di stampa scontrino</summary>
         public const int TIMEOUT_PRINT_RESET = 4 * 5;
 
-        /// <summary>massima dimensione delle stringhe come 'CATEGORIA N.1' ...</summary>
+        /// <summary>minima dimensione delle stringhe come 'CATEGORIA N.1' ...</summary>
         public const int MIN_COPIES_CHARS = 5;
 
         /// <summary>max caratteri delle intestazioni TABs</summary>
